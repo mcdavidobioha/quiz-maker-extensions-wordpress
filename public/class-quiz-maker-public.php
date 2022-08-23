@@ -137,12 +137,13 @@ class Quiz_Maker_Public {
 			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url(__FILE__) .'vendor/chart/chart.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . 'chartplugin', plugin_dir_url(__FILE__) .'vendor/chart/chartjs-plugin-doughnutlabel.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . '-slider', plugin_dir_url(__FILE__) .'vendor/sliderjquery/bootstrap-slider.min.js', array('jquery'), time(), true );
-			wp_enqueue_script( $this->plugin_name . '-yd-custom', plugin_dir_url(__FILE__) . 'js/quiz-maker-yd-custom.js', array('jquery'), $this->version, true );
+			wp_enqueue_script( 'yd_custom', plugin_dir_url(__FILE__) . 'js/quiz-maker-yd-custom.js', array('jquery'), $this->version, true );
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url(__FILE__) . 'js/quiz-maker-public.js', array('jquery'), time(), true );
 			wp_localize_script( $this->plugin_name . '-ajax-public', 'quiz_maker_ajax_public', array(
 				'ajax_url' => admin_url('admin-ajax.php'),
 				'warningIcon' => plugin_dir_url(__FILE__) . "images/warning.svg",
 			));
+			wp_localize_script(  'yd_custom', 'yd_custom_ajax', array( 'ajaxurl' => admin_url( 'admin-ajax.php' )));
 
 			$this->buttons_texts = Quiz_Maker_Data::ays_set_quiz_texts( $this->plugin_name, $this->settings );
 
@@ -4713,7 +4714,6 @@ class Quiz_Maker_Public {
 		foreach($container as $key => $question){
 			$answer_container = '';
 			$use_html = Quiz_Maker_Data::in_question_use_html($question['questionID']);
-			var_dump($question["questionType"]);
 			switch ($question["questionType"]) {
 				case "select":
 					$ans_options = array(
@@ -5170,7 +5170,6 @@ class Quiz_Maker_Public {
                         {$questions_counter}
                         <div class='ays-abs-fs'>
                             {$question_category}
-                            {$buttons_div}
                             {$question_html}
                             <div class='ays-quiz-answers $answer_view_class $max_selection_number_class $min_selection_number_class'>";
 
@@ -7086,6 +7085,10 @@ class Quiz_Maker_Public {
 		return $answer_container;
 	}
 
+	public function send_questions_with_slider(){
+	echo 'show_answers_numbering';
+}
+
 	protected function ays_slider_answer_html($question_id, $quiz_id, $answers, $options){
 
 
@@ -7106,15 +7109,20 @@ class Quiz_Maker_Public {
 			$answers_arr[] = htmlspecialchars(stripslashes($answer["answer"]));
 			$answer_container .= "<option data-nkar='{$answer_image}' data-chisht='{$answer["correct"]}' value='{$answer["id"]}'>" . $numering_value . do_shortcode(htmlspecialchars(stripslashes($answer["answer"]))) . "</option>";
 		}
+		$push_answers = json_encode($answers_arr);
 		$answer_container = "<div class='range-container'>";
-
-		$answer_container .= "<input type='text'
+		$answer_container .= "
+<input hidden value='$push_answers' id='slider-answers'>
+<input hidden value='$push_answers' id='slider-value'>
+<input type='text'
        name='range-slider'
        type='text' 
-       data-slider-ticks-labels='".$answers_arr."'
        id='slider-answer'>";
 		$answer_container .= "</div>";
-echo $answers_arr;
+		foreach ($answers as $answer) {
+			$answer_container .= "<input type='hidden' name='ays_answer_correct[]' value='{$answer["correct"]}'/>";
+		}
+
 		return $answer_container;
 
 	}

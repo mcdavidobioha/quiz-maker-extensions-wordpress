@@ -148,3 +148,66 @@
     font-weight: 600;
     font-size: 16px;
 }
+
+
+/*SLider  Settings*/
+.slider-selection.tick-slider-selection {
+    background-color: var(--default--color) !important;
+    background-image: -moz-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: -webkit-gradient(linear, 0 0, 0 100%, from(var(--default--color)), to(var(--default--color))) !important;
+    background-image: -webkit-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: -o-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: linear-gradient(to bottom, var(--default--color), var(--default--color)) !important;
+    background-repeat: repeat-x;
+}
+
+.slider-handle {
+    background-color: var(--default--color) !important;
+    background-image: -moz-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: -webkit-gradient(linear, 0 0, 0 100%, from(var(--default--color)), to(var(--default--color))) !important;
+    background-image: -webkit-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: -o-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: linear-gradient(to bottom, var(--default--color), var(--default--color)) !important;
+    background-repeat: repeat-x;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#0480BE', endColorstr='#036fa5',GradientType=0);
+    -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.05);
+    -moz-box-shadow: inset 0 1px 0 rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.05);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.05);
+    position: absolute;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background-color:  var(--default--color) !important;
+    border: 0px solid transparent;
+}
+.slider-tick.in-selection {
+    background-color: var(--default--color) !important;
+    background-image: -moz-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: -webkit-gradient(linear, 0 0, 0 100%, from(var(--default--color)), to(var(--default--color))) !important;
+    background-image: -webkit-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: -o-linear-gradient(top, var(--default--color), var(--default--color)) !important;
+    background-image: linear-gradient(to bottom, var(--default--color), var(--default--color)) !important;
+    background-repeat: repeat-x;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#52c5ff', endColorstr='#3abcfd',GradientType=0);
+    opacity: 1;
+}
+.slider.slider-horizontal {
+    width: 100% !important;
+    height: 20px;
+}
+
+.slider.slider-horizontal .slider-tick-label-container {
+    white-space: nowrap;
+    margin-top: 20px;
+    display: flex;
+    flex-flow:row;
+    justify-content: space-between;
+}
+.slider.slider-horizontal .slider-tick-label-container .slider-tick-label {
+    display: inline-block;
+    text-align: center;
+}
+
+.slider-tick-label-container {
+    margin-left: 50px !important;
+}
