@@ -7085,9 +7085,6 @@ class Quiz_Maker_Public {
 		return $answer_container;
 	}
 
-	public function send_questions_with_slider(){
-	echo 'show_answers_numbering';
-}
 
 	protected function ays_slider_answer_html($question_id, $quiz_id, $answers, $options){
 
@@ -7095,6 +7092,9 @@ class Quiz_Maker_Public {
 		$show_answers_numbering = $options['show_answers_numbering'];
 		$numering_type = Quiz_Maker_Data::ays_answer_numbering( $show_answers_numbering );
 		$answers_arr = [];
+		$answers_id = [];
+		$answers_weight = [];
+		$correct_answer = [];
 		foreach ($answers as $key => $answer) {
 			$answer_image = "";
 			if(isset($answer['image']) && $answer['image'] != ''){
@@ -7107,13 +7107,18 @@ class Quiz_Maker_Public {
 			}
 
 			$answers_arr[] = htmlspecialchars(stripslashes($answer["answer"]));
-			$answer_container .= "<option data-nkar='{$answer_image}' data-chisht='{$answer["correct"]}' value='{$answer["id"]}'>" . $numering_value . do_shortcode(htmlspecialchars(stripslashes($answer["answer"]))) . "</option>";
+			$answers_id[] =$answer["id"];
+			$answers_weight[] =$answer["weight"];
+			$correct_answer[] = $answer["correct"];
 		}
 		$push_answers = json_encode($answers_arr);
+		$push_id = json_encode($answers_id);
+		$push_weight = json_encode($answers_weight);
 		$answer_container = "<div class='range-container'>";
 		$answer_container .= "
 <input hidden value='$push_answers' id='slider-answers'>
-<input hidden value='$push_answers' id='slider-value'>
+<input hidden value='$push_id' id='slider-value'>
+<input hidden value='$push_weight' id='slider-weight'>
 <input type='text'
        name='range-slider'
        type='text' 

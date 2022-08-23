@@ -358,7 +358,7 @@ $question_number_error_message = ( isset($options['question_number_error_message
                                     echo __('Choose the type of question.',$this->plugin_name) .
                                     "<ul style='list-style-type: circle;padding-left: 20px;'>".
                                         "<li>Radio - ". __('Multiple choice question with one Correct answer.',$this->plugin_name) ."</li>".
-                                        "<li>Slider - ". __('Slide through answers.',$this->plugin_name) ."</li>".
+                                        "<li>Slider - ". __('Answer with ranges.',$this->plugin_name) ."</li>".
                                         "<li>Checkbox - ". __('Multiple choice question with multiple Correct answers.',$this->plugin_name) ."</li>".
                                         "<li>Dropdown - ". __('Multiple choice questions with one Correct answer, which will be displayed as Dropdown.',$this->plugin_name) ."</li>".
                                         "<li>Text</li>".

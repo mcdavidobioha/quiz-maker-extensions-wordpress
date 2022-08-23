@@ -1,15 +1,28 @@
 (function ($) {
-    let answers = $('#slider-answers').val()
+    let answers = $('#slider-answers').val(), id = JSON.parse(document.querySelector('#slider-value').value), weight = JSON.parse(document.querySelector('#slider-weight').value), parseId= id=>id.map(Number)
+
+    let weightgain = []
+
+    for (let x=0; x< parseId(weight); x++){
+
+        console.log(x)
+    }
+
     let slider = new Slider("#slider-answer", {
-        ticks: [10, 50, 100, 150, 200],
+        ticks: parseId(weight),
         ticks_labels: JSON.parse(answers),
         ticks_snap_bounds: 30,
-        value:[1,2,3]
+        value:   parseId(id),
     })
 
-     let value = slider.getValue()
+    slider.on('slideStart', (event)=> {
+        // console.log(event)
+    })
+    slider.on('slideStop', (event)=> {
+        console.log(event)
+        slider.getValue()
+    })
 
-    console.log(value)
 
 
 })( jQuery )
