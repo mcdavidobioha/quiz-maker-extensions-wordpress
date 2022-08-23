@@ -76,10 +76,6 @@ function activate_quiz_maker_extended()
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-quiz-maker-deactivator.php
  */
-add_action('wp_enqueue_scripts','yd_custom_style');
-function yd_custom_style(){
-	wp_enqueue_style('yd_custom',dirname(plugin_dir_url(__FILE__)) . '/css/yd-custom.css', array(), time(), 'all');
-}
 function deactivate_quiz_maker_extended()
 {
     require_once plugin_dir_path(__FILE__) . 'includes/class-quiz-maker-deactivator.php';

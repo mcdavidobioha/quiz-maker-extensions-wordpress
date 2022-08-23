@@ -1,0 +1,149 @@
+:root {
+    --default--color: #18B588;
+    --active--tab--color:#82369a;
+    --inactive--tab-color:#f6f6f6;
+}
+/**
+ * Tabs Block
+ */
+.tabs-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/**
+ * Tabs
+ */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+
+}
+
+.tab {
+    display: flex;
+    flex-flow:row wrap;
+    justify-content: center;
+}
+
+.tabs label {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    margin-right: 1rem;
+    cursor: pointer;
+    background-color:var(--inactive--tab-color) ;
+    color: #666565;
+    font-family: inherit;
+    font-weight: 600;
+    transition: background-color ease 0.3s;
+    border-radius: 40px;
+}
+
+/*Tab Body*/
+.tabs .tab {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: start;
+    flex-flow:row wrap;
+    padding: 20px;
+    text-align: left !important;
+    color: #000;
+    background-color: #fff;
+
+}
+
+.tabs .tab > *:not(:last-child) {
+    margin-bottom: 0.8rem;
+}
+
+.tabs [type=radio] {
+    display: none;
+}
+
+.tabs [type=radio]:checked + label {
+
+    border-radius: 40px;
+    background-color: var(--active--tab--color) ;;
+    color: #ffffff;
+}
+
+.tabs [type=radio]:checked + label + .tab {
+    display: block;
+}
+
+.tab > .grid-wrapper > .grid-item {
+    text-align: left;
+    display: flex;
+    flex-flow: column wrap !important;
+    justify-content: start !important;
+}
+.tab > .grid-wrapper > .grid-item p {
+    text-align: left;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: start;
+    text-align: left !important;
+    align-items:left;
+    margin: 0 !important;
+}
+
+@media (min-width: 768px) {
+
+    body {
+        font-size: 1.125rem;
+    }
+
+
+    .tabs label {
+        order: 1;
+        width: auto;
+    }
+
+    .tabs .tab {
+        order: 9;
+    }
+
+    .tabs [type=radio]:checked + label {
+        border-bottom: none;
+    }
+}
+
+/*Grid Settings*/
+.yd_result_wrapper, .grid-wrapper{
+    display: grid;
+    grid-template-columns: auto auto;
+    padding: 10px;
+}
+.grid-item {
+    display:flex !important;
+    flex-flow:column wrap !important;
+    justify-content:space-evenly;
+}
+
+
+/*Chart Settings*/
+
+.chart-container {
+    width: 300px;
+    height: 300px;
+}
+.cat_score_title {
+    font-weight: 600;
+    color: var(--active--tab--color);
+}
+.cat_score_title_avg {
+    font-weight: 600;
+    color: var(--default--color) ;;
+}
+.recommend_title {
+    font-weight: 600;
+    font-size: 16px;
+}

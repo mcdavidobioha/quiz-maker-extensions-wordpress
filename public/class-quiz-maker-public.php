@@ -89,7 +89,9 @@ class Quiz_Maker_Public {
 		wp_enqueue_style($this->plugin_name.'-animations', plugin_dir_url(__FILE__) . 'css/animations.css', array(), $this->version, 'all');
 		wp_enqueue_style($this->plugin_name.'-rating', plugin_dir_url(__FILE__) . 'css/rating.min.css', array(), $this->version, 'all');
 		wp_enqueue_style($this->plugin_name.'-select2', plugin_dir_url(__FILE__) . 'css/quiz-maker-select2.min.css', array(), $this->version, 'all');
-		wp_enqueue_style($this->plugin_name.'-loaders', plugin_dir_url(__FILE__) . 'css/loaders.css', array(), $this->version, 'all');wp_enqueue_style($this->plugin_name.'-custom', plugin_dir_url(__FILE__) . 'css/yd-custom.css', array(), $this->version, 'all');
+		wp_enqueue_style($this->plugin_name.'-loaders', plugin_dir_url(__FILE__) . 'css/loaders.css', array(), $this->version, 'all');
+		wp_enqueue_style($this->plugin_name.'yd-custom', plugin_dir_url(__FILE__) . 'css/yd-custom.css', array(), $this->version, 'all');
+		wp_enqueue_style($this->plugin_name.'bootstrap-slider', plugin_dir_url(__FILE__) . 'vendor/sliderjquery/css/bootstrap-slider.min.css', array(), $this->version, 'all');
 
 	}
 
@@ -133,8 +135,10 @@ class Quiz_Maker_Public {
 			wp_enqueue_script( $this->plugin_name . '-functions.js', plugin_dir_url(__FILE__) . 'js/quiz-maker-functions.js', array('jquery'), $this->version, true );
 			wp_enqueue_script( $this->plugin_name . '-ajax-public', plugin_dir_url(__FILE__) . 'js/quiz-maker-public-ajax.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url(__FILE__) .'js/chart.min.js', array('jquery'), time(), true );
-			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url(__FILE__) .'js/chartjs-plugin-doughnutlabel.js', array('jquery'), time(), true );
+			wp_enqueue_script( $this->plugin_name . 'chartplugin', plugin_dir_url(__FILE__) .'js/chartjs-plugin-doughnutlabel.js', array('jquery'), time(), true );
+			wp_enqueue_script( $this->plugin_name . 'bootstrap-slider', plugin_dir_url(__FILE__) .'vendor/sliderjquery/bootstrap-slider.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url(__FILE__) . 'js/quiz-maker-public.js', array('jquery'), time(), true );
+			wp_enqueue_script( $this->plugin_name, plugin_dir_url(__FILE__) . 'js/yd-custom.js', array('jquery'), time(), true );
 			wp_localize_script( $this->plugin_name . '-ajax-public', 'quiz_maker_ajax_public', array(
 				'ajax_url' => admin_url('admin-ajax.php'),
 				'warningIcon' => plugin_dir_url(__FILE__) . "images/warning.svg",
@@ -2317,168 +2321,6 @@ class Quiz_Maker_Public {
 			$show_average = "<p class='ays_average'>" . __('The average score is', $this->plugin_name) . " " . $result . "%</p>";
 		}
 
-
-		$tab_inactive_color ='#f6f6f6';
-		$tab_active_color ='#82369a';
-		/*
-         * Passed quiz score
-         *
-         * Checking enabled or diabled
-         */
-		$show_question_result= " <style>
- 
-/**
- * Tabs Container
- */
-
-
-/**
- * Tabs Block
- */
-.tabs-block {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-
-}
-
-/**
- * Tabs
- */
-.tabs {
-	display: flex;
-	flex-wrap: wrap;
-	width: 100%;
-
-}
-
-.tab {
-display: flex;
-flex-flow:row wrap;
-justify-content: center;
-}
-
-.tabs label {
-	width: 100%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 1rem 2rem;
-	margin-right: 1rem;
-	cursor: pointer;
-	background-color:$tab_inactive_color ;
-	color: #666565;
-	font-family: inherit;
-	font-weight: 600;
-	transition: background-color ease 0.3s;
-	border-radius: 40px;
-}
-
-/*Tab Body*/
-.tabs .tab {
-	flex-grow: 1;
-	width: 100%;
-	height: 100%;
-	display: none;
-	justify-content: start;
-	flex-flow:row wrap;
-	padding: 20px;
-	text-align: left !important;
-	color: #000;
-	background-color: #fff;
-
-}
-
-.tabs .tab > *:not(:last-child) {
-	margin-bottom: 0.8rem;
-}
-
-.tabs [type=radio] {
-	display: none;
-}
-
-.tabs [type=radio]:checked + label {
-
-border-radius: 40px;
-	background-color: $tab_active_color;
-	color: #ffffff;
-}
-
-.tabs [type=radio]:checked + label + .tab {
-	display: block;
-}
-
-.tab > .grid-wrapper > .grid-item {
-text-align: left;
-display: flex;
-flex-flow: column wrap !important;
-justify-content: start !important;
-}
-.tab > .grid-wrapper > .grid-item p {
-text-align: left;
-display: flex;
-flex-flow: row wrap;
-justify-content: start;
-text-align: left !important;
-align-items:left;
-margin: 0 !important;
-}
-
-@media (min-width: 768px) {
-
-	body {
-		font-size: 1.125rem;
-	}
-
-
-	.tabs label {
-		order: 1;
-		width: auto;
-	}
-
-	.tabs .tab {
-		order: 9;
-	}
-
-	.tabs [type=radio]:checked + label {
-		border-bottom: none;
-	}
-}
-
-/*Grid Settings*/
-.yd_result_wrapper, .grid-wrapper{
- display: grid;
-  grid-template-columns: auto auto;
-  padding: 10px;
-}
-.grid-item {
-display:flex !important;
-flex-flow:column wrap !important;
-justify-content:start;
-justify-content:space-evenly;
-}
-
-
-/*Chart Settings*/
-
-.chart-container {
-width: 300px;
-height: 300px;
-}
-.cat_score_title {
-font-weight: 600;
-color: $tab_active_color;
-}
-.cat_score_title_avg {
-font-weight: 600;
-color: #18B588;
-}
-.recommend_title {
-font-weight: 600;
-font-size: 16px;
-}
-
-</style>";
 		$result_wrapper = "<div class='yd_result_wrapper'>";
 		$options['hide_score'] = isset( $options['hide_score'] ) ? $options['hide_score'] : 'off';
 		if(array_key_exists('hide_score', $options) && $options['hide_score'] != "on"){
@@ -4871,6 +4713,7 @@ font-size: 16px;
 		foreach($container as $key => $question){
 			$answer_container = '';
 			$use_html = Quiz_Maker_Data::in_question_use_html($question['questionID']);
+			var_dump($question["questionType"]);
 			switch ($question["questionType"]) {
 				case "select":
 					$ans_options = array(
@@ -4917,6 +4760,14 @@ font-size: 16px;
 					$answer_container .= $this->ays_date_answer_html($question['questionID'], $quiz_id, $question['questionAnswers'], $ans_options);
 					break;
 				case "custom":
+					break;
+					case "slider":
+						$ans_options = array(
+							'correction' => $options['correction'],
+							'answersViewClass' => $options['answersViewClass'],
+							'show_answers_numbering' => $options['show_answers_numbering'],
+						);
+						$answer_container .= $this->ays_slider_answer_html($question['questionID'], $quiz_id, $question['questionAnswers'], $ans_options);
 					break;
 				case "true_or_false":
 				default:
@@ -4990,18 +4841,10 @@ font-size: 16px;
 					$question_category = $question_category_data['title'];
 
 					$question_category = "<p style='margin:0!important;text-align:left;'>
-                        <em style='font-style:italic;font-size:0.8em;'>". __("My Category", $this->plugin_name) .":</em>
+                        <em style='font-style:italic;font-size:0.8em;'>". __("Category", $this->plugin_name) .":</em>
                         <strong style='font-size:0.8em;'>{$question_category}</strong>
                     </p>";
 
-					$buttons_div = "<div class='ays_buttons_div'>
-                        {$clear_answer}
-                        <i class=\"ays_fa ". $quiz_arrow_type_class_left ." ays_previous action-button ays_arrow " . $buttons['prevArrow'] . "\"></i>
-                        <input type='button' name='next' class='ays_previous action-button " . $buttons['prevButton'] . "' value='". $settings_buttons_texts['previousButton'] ."' />
-                        " . $early_finish . "
-                        <i class=\"ays_fa ". $quiz_arrow_type_class_right ." ays_next action-button ays_arrow ays_next_arrow " . $buttons['nextArrow'] . "\"></i>
-                        <input type='button' name='next' class='ays_next action-button " . $buttons['nextButton'] . "' value='" . $settings_buttons_texts['nextButton'] . "' />
-                    </div>";
 				}
 				$question_options = json_decode($question['options'], true) !== null ? json_decode($question['options'], true) : array();
 				if( !is_array( $question_options ) ){
@@ -7243,6 +7086,43 @@ font-size: 16px;
 		return $answer_container;
 	}
 
+	protected function ays_slider_answer_html($question_id, $quiz_id, $answers, $options){
+
+
+		$show_answers_numbering = $options['show_answers_numbering'];
+		$numering_type = Quiz_Maker_Data::ays_answer_numbering( $show_answers_numbering );
+		$answer_container = "<div class='range-container'>";
+//
+//		foreach ($answers as $key => $answer) {
+//			$answer_image = "";
+//			if(isset($answer['image']) && $answer['image'] != ''){
+//				//$answer_image = Quiz_Maker_Data::ays_get_image_thumbnauil($answer['image']);
+//				$answer_image = $answer['image'];
+//			}
+//
+//			$numering_value = "";
+//			if( isset( $numering_type[$key] ) && $numering_type[$key] != '' ){
+//				$numering_value = $numering_type[$key] . " ";
+//			}
+		$answer_container .= "<input type='text'
+       name='range-slider'
+       data-provide='slider'
+       data-slider-ticks='[1, 2, 3]'
+       data-slider-ticks-labels='['short', 'medium', 'long']'
+       data-slider-min='1'
+       data-slider-max='3'
+       data-slider-step='1'
+       data-slider-value='3'
+       data-slider-tooltip='hide' id='input'>";
+
+//		}
+		$answer_container .= "</div>";
+
+
+		return $answer_container;
+
+	}
+
 	protected function ays_short_text_answer_html($question_id, $quiz_id, $answers, $options){
 		$enable_correction = $options['correction'] ? "display:inline-block;white-space: nowrap;" : "display:none";
 		$is_enable_question_max_length = Quiz_Maker_Data::ays_quiz_is_enable_question_max_length( $question_id, 'short_text' );
@@ -7315,7 +7195,6 @@ font-size: 16px;
 
 		return $answer_container;
 	}
-
 	protected function ays_dropdown_answer_html($question_id, $quiz_id, $answers, $options){
 
 		$answer_container = "<div class='ays-field ays-select-field'>            
@@ -8047,7 +7926,6 @@ font-size: 16px;
 		$busname = isset($args['busname']) ? $args['busname'] : "";
 		$score = isset($args['score']) ? $args['score'] : "";
 		$double_optin = isset( $args['double_optin'] ) ? $args['double_optin'] : false;
-        var_dump($args);
 		$api_prefix = explode("-",$api_key)[1];
 		$contact_status = "subscribed";
 		if( $double_optin === true ){

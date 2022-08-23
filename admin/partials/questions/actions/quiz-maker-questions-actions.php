@@ -144,6 +144,7 @@ if (isset($options['bg_image']) && $options['bg_image'] != '') {
 
 $question_types = array(
     "radio" => __("Radio", $this->plugin_name),
+    "slider" => __("Slider", $this->plugin_name),
     "checkbox" => __("Checkbox( Multiple )", $this->plugin_name),
     "select" => __("Dropdown", $this->plugin_name),
     "text" => __("Text", $this->plugin_name),
@@ -156,6 +157,7 @@ $question_types = array(
 
 $question_types_icon_url = array(
     "radio"             => AYS_QUIZ_ADMIN_URL ."/images/QuestionTypes/quiz-maker-radio-type.svg",
+    "slider"             => AYS_QUIZ_ADMIN_URL ."/images/QuestionTypes/quiz-maker-slider-type.svg",
     "checkbox"          => AYS_QUIZ_ADMIN_URL ."/images/QuestionTypes/quiz-maker-checkbox-type.svg",
     "select"            => AYS_QUIZ_ADMIN_URL ."/images/QuestionTypes/quiz-maker-dropdown-type.svg",
     "text"              => AYS_QUIZ_ADMIN_URL ."/images/QuestionTypes/quiz-maker-text-type.svg",
@@ -356,6 +358,7 @@ $question_number_error_message = ( isset($options['question_number_error_message
                                     echo __('Choose the type of question.',$this->plugin_name) .
                                     "<ul style='list-style-type: circle;padding-left: 20px;'>".
                                         "<li>Radio - ". __('Multiple choice question with one Correct answer.',$this->plugin_name) ."</li>".
+                                        "<li>Slider - ". __('Slide through answers.',$this->plugin_name) ."</li>".
                                         "<li>Checkbox - ". __('Multiple choice question with multiple Correct answers.',$this->plugin_name) ."</li>".
                                         "<li>Dropdown - ". __('Multiple choice questions with one Correct answer, which will be displayed as Dropdown.',$this->plugin_name) ."</li>".
                                         "<li>Text</li>".
