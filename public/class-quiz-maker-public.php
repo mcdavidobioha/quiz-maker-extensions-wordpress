@@ -136,9 +136,9 @@ class Quiz_Maker_Public {
 			wp_enqueue_script( $this->plugin_name . '-ajax-public', plugin_dir_url(__FILE__) . 'js/quiz-maker-public-ajax.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url(__FILE__) .'js/chart.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . 'chartplugin', plugin_dir_url(__FILE__) .'js/chartjs-plugin-doughnutlabel.js', array('jquery'), time(), true );
-			wp_enqueue_script( $this->plugin_name . 'bootstrap-slider', plugin_dir_url(__FILE__) .'vendor/sliderjquery/bootstrap-slider.min.js', array('jquery'), time(), true );
+			wp_enqueue_script( $this->plugin_name . '-slider', plugin_dir_url(__FILE__) .'vendor/sliderjquery/bootstrap-slider.min.js', array('jquery'), time(), true );
+			wp_enqueue_script( $this->plugin_name . '-yd-custom', plugin_dir_url(__FILE__) . 'js/quiz-maker-yd-custom.js', array('jquery'), $this->version, true );
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url(__FILE__) . 'js/quiz-maker-public.js', array('jquery'), time(), true );
-			wp_enqueue_script( $this->plugin_name, plugin_dir_url(__FILE__) . 'js/yd-custom.js', array('jquery'), time(), true );
 			wp_localize_script( $this->plugin_name . '-ajax-public', 'quiz_maker_ajax_public', array(
 				'ajax_url' => admin_url('admin-ajax.php'),
 				'warningIcon' => plugin_dir_url(__FILE__) . "images/warning.svg",
@@ -7091,34 +7091,30 @@ class Quiz_Maker_Public {
 
 		$show_answers_numbering = $options['show_answers_numbering'];
 		$numering_type = Quiz_Maker_Data::ays_answer_numbering( $show_answers_numbering );
+		$answers_arr = [];
+		foreach ($answers as $key => $answer) {
+			$answer_image = "";
+			if(isset($answer['image']) && $answer['image'] != ''){
+				//$answer_image = Quiz_Maker_Data::ays_get_image_thumbnauil($answer['image']);
+				$answer_image = $answer['image'];
+			}
+			$numering_value = "";
+			if( isset( $numering_type[$key] ) && $numering_type[$key] != '' ){
+				$numering_value = $numering_type[$key] . " ";
+			}
+
+			$answers_arr[] = htmlspecialchars(stripslashes($answer["answer"]));
+			$answer_container .= "<option data-nkar='{$answer_image}' data-chisht='{$answer["correct"]}' value='{$answer["id"]}'>" . $numering_value . do_shortcode(htmlspecialchars(stripslashes($answer["answer"]))) . "</option>";
+		}
 		$answer_container = "<div class='range-container'>";
-//
-//		foreach ($answers as $key => $answer) {
-//			$answer_image = "";
-//			if(isset($answer['image']) && $answer['image'] != ''){
-//				//$answer_image = Quiz_Maker_Data::ays_get_image_thumbnauil($answer['image']);
-//				$answer_image = $answer['image'];
-//			}
-//
-//			$numering_value = "";
-//			if( isset( $numering_type[$key] ) && $numering_type[$key] != '' ){
-//				$numering_value = $numering_type[$key] . " ";
-//			}
+
 		$answer_container .= "<input type='text'
        name='range-slider'
-       data-provide='slider'
-       data-slider-ticks='[1, 2, 3]'
-       data-slider-ticks-labels='['short', 'medium', 'long']'
-       data-slider-min='1'
-       data-slider-max='3'
-       data-slider-step='1'
-       data-slider-value='3'
-       data-slider-tooltip='hide' id='input'>";
-
-//		}
+       type='text' 
+       data-slider-ticks-labels='".$answers_arr."'
+       id='slider-answer'>";
 		$answer_container .= "</div>";
-
-
+echo $answers_arr;
 		return $answer_container;
 
 	}

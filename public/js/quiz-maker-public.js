@@ -1,6 +1,5 @@
 (function ($) {
     'use strict';
-    console.log('use strict')
     $(document).ready(function () {
         $.fn.goTo = function(myOptions) {
             var QuizAnimationTop = (myOptions.quiz_animation_top && myOptions.quiz_animation_top != 0) ? parseInt(myOptions.quiz_animation_top) : 100;
