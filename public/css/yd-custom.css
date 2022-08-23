@@ -132,8 +132,9 @@
 /*Chart Settings*/
 
 .chart-container {
-    width: 300px;
-    height: 300px;
+    position: relative;
+    height:500px;
+    width:500px;
 }
 .cat_score_title {
     font-weight: 600;

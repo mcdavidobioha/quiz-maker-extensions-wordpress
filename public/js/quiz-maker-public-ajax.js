@@ -1135,59 +1135,68 @@
 
                 //chart data & config
 
-                let config = {
-                        elements: {
-                            center: {
-                                text: 'Red is 2/3 the total numbers',
-                                color: '#FF6384', // Default is #000000
-                                fontStyle: 'Arial', // Default is Arial
-                                sidePadding: 20, // Default is 20 (as a percentage)
-                                minFontSize: 20, // Default is 20 (in px), set to false and text will not wrap.
-                                lineHeight: 25 // Default is 25 (in px), used for when text wraps
+                let  score_total = 100, config = {
+                        plugins: {
+                            doughnutlabel: {
+                                labels: [
+                                    {
+                                        text: clean_percent_score,
+                                        font: {
+                                            size: '50'
+                                        }
+                                    },
+                                ]
                             }
                         }
                     },
                     data = {
+                        labels: [
+                            `${cat_score[x].categoryName} Score`
+                        ],
                         datasets: [{
                             label:cat_score[x].categoryName,
-                            data: [clean_percent_score],
+                            data: [clean_percent_score, score_total - clean_percent_score],
                             backgroundColor: [
                                 'rgb(130, 54, 154)',
                             ],
-                            hoverOffset: 4
                         }]
                     };
 
                 setTimeout(() => {
                     let score_chart = document.getElementById(`cat_total_score${x}`)
                     buildPiechart(score_chart, 'doughnut', data, config)
-                    console.log(score_chart)
                 }, 3000)
 
             }
             tab += `</div></div></div>`
             //Average Score Chart
             setTimeout(() => {
-                let score_chart = document.getElementById("ays_avg_score_chart")
-
+                let score_chart = document.getElementById("ays_avg_score_chart"), score_total = 100
                 let data = {
+                    labels: [
+                        'Average Score'
+                    ],
                     datasets: [{
                         label: 'Average Score',
-                        data: [quizScore],
+                        data: [quizScore, score_total - quizScore],
                         backgroundColor: [
                             'rgb(24, 181, 136)'
-                        ],
-                        hoverOffset: 4
+                        ]
                     }]
                 }, config = {
-                    elements: {
-                        center: {
-                            text: 'Red is 2/3 the total numbers',
-                            color: '#FF6384', // Default is #000000
-                            fontStyle: 'Arial', // Default is Arial
-                            sidePadding: 20, // Default is 20 (as a percentage)
-                            minFontSize: 20, // Default is 20 (in px), set to false and text will not wrap.
-                            lineHeight: 25 // Default is 25 (in px), used for when text wraps
+                    plugins: {
+                        doughnutlabel: {
+                            labels: [
+                                {
+                                    text: quizScore,
+                                    font: {
+                                        size: '40'
+                                    }
+                                },
+                            ]
+                        },
+                        labels: {
+                            display: false,
                         }
                     }
                 }

@@ -10,4 +10,5 @@
      let value = slider.getValue()
     console.log(value)
 
+
 })( jQuery )

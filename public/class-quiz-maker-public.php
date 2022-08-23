@@ -134,8 +134,8 @@ class Quiz_Maker_Public {
 			wp_enqueue_script( $this->plugin_name . '-rate-quiz', plugin_dir_url(__FILE__) . 'js/rating.min.js', array('jquery'), $this->version, true );
 			wp_enqueue_script( $this->plugin_name . '-functions.js', plugin_dir_url(__FILE__) . 'js/quiz-maker-functions.js', array('jquery'), $this->version, true );
 			wp_enqueue_script( $this->plugin_name . '-ajax-public', plugin_dir_url(__FILE__) . 'js/quiz-maker-public-ajax.js', array('jquery'), time(), true );
-			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url(__FILE__) .'js/chart.min.js', array('jquery'), time(), true );
-			wp_enqueue_script( $this->plugin_name . 'chartplugin', plugin_dir_url(__FILE__) .'js/chartjs-plugin-doughnutlabel.js', array('jquery'), time(), true );
+			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url(__FILE__) .'vendor/chart/chart.min.js', array('jquery'), time(), true );
+			wp_enqueue_script( $this->plugin_name . 'chartplugin', plugin_dir_url(__FILE__) .'vendor/chart/chartjs-plugin-doughnutlabel.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . '-slider', plugin_dir_url(__FILE__) .'vendor/sliderjquery/bootstrap-slider.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . '-yd-custom', plugin_dir_url(__FILE__) . 'js/quiz-maker-yd-custom.js', array('jquery'), $this->version, true );
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url(__FILE__) . 'js/quiz-maker-public.js', array('jquery'), time(), true );
