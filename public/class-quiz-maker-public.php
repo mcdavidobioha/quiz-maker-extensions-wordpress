@@ -6199,6 +6199,7 @@ class Quiz_Maker_Public {
 					'start_date' => esc_sql($_REQUEST['start_date']),
 					'end_date' => esc_sql($_REQUEST['end_date']),
 					'answered' => $correctness_and_answers,
+					'range_score' => $_REQUEST['slider_answer'],
 					'score' => $final_score,
 					'quiz_id' => absint(intval($_REQUEST["quiz_id"])),
 					'user_explanation' => $user_explanation,
@@ -7284,6 +7285,7 @@ class Quiz_Maker_Public {
 		$options['passed_time'] = Quiz_Maker_Data::get_time_difference($start_date, $end_date);
 		$options['user_points'] = $data['user_points'];
 		$options['max_points'] = $data['max_points'];
+		$options['range_score'] = $data['range_score'];
 		$duration = strtotime($end_date) - strtotime($start_date);
 		$user_points = $data['user_points'];
 		$max_points = $data['max_points'];

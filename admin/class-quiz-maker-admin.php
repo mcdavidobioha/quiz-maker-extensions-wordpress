@@ -3665,7 +3665,7 @@ class Quiz_Maker_Admin
                     $is_text_type = $this->question_is_text_type($question_id);
                     $text_type = $this->text_answer_is($question_id);
                     $not_multiple_text_types = array("number", "date");
-
+                    var_dump($qoptions);
                     if($is_text_type){
                         $user_answered = $this->get_user_text_answered($options->user_answered, $key);
                         $user_answered_images = '';
