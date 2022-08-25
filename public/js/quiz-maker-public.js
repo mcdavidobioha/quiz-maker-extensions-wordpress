@@ -1813,6 +1813,13 @@
                    buttonsDiv.find('input.ays_next').addClass('ays_display_none');
                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
+                if(nextQuestionType === 'slider' && enableArrows){
+                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
+                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                }
+                if(nextQuestionType === 'slider' && nextArrowIsDisabled && nextButtonIsDisabled){
+                    buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                }
                 if(nextQuestionType === 'date' && nextArrowIsDisabled && nextButtonIsDisabled){
                    buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
                 }
@@ -1823,6 +1830,7 @@
                 
                 var isRequiredQuestion = (myOptions.make_questions_required && myOptions.make_questions_required == "on") ? true : false;
 
+                console.log(isRequiredQuestion)
                 if(isRequiredQuestion === true){
                     if(next_siblings.find('.information_form').length === 0){
                         var existsEmtpyQuestions = ays_quiz_is_question_required( current_fs );

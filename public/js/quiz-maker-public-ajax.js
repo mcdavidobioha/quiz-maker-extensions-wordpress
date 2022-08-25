@@ -230,6 +230,7 @@
             var aysQuestionCountPerPage = $(this).parents('form').find('.ays_question_count_per_page');
             var next_sibilings_count = aysQuestionCountPerPage.length > 0 ? parseInt(aysQuestionCountPerPage.val()) : null;
 
+            console.log(aysQuestionCountPerPage.val())
             if (!$(this).hasClass('ays-quiz-after-timer-end')) {
                 if (isRequiredQuestion === true && next_sibilings_count !== null) {
                     ays_quiz_is_question_required(ays_quiz_container.find('.step'));
@@ -238,7 +239,6 @@
                     }
                 }
             }
-
             var emailValivatePattern = /^[a-zA-Z0-9\._-]+@[a-zA-Z0-9\._-]+\.\w{2,}$/;
 
             if (!($(this).hasClass('start_button'))) {

@@ -271,7 +271,6 @@ $not_finished_res_url = add_query_arg( array(
                 <span class="ays-close">&times;</span>
                 <h2><?=__('Export Filter', $this->plugin_name)?></h2>
             </div>
-
           <!-- Modal body -->
             <div class="ays-modal-body">
                 <form method="post" id="ays_export_answers_filter">

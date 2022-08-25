@@ -482,12 +482,14 @@ function ays_countdown_datetime(sec, showMessage, quizId) {
 function ays_quiz_is_question_required( requiredQuestions ){
      animating = false;
 
+     console.log(requiredQuestions)
      if ( requiredQuestions.length !== 0) {
          var empty_inputs = 0;
          var errorMessage;
          requiredQuestions.removeClass('ays-has-error');
          for (var i = 0; i < requiredQuestions.length; i++) {
              var item = requiredQuestions.eq(i);
+             console.log(item)
              if( item.data('type') == 'text' || item.data('type') == 'short_text' || item.data('type') == 'number' ){
                  if( item.find( '.ays-text-field .ays-text-input' ).val() == '' ){
                      errorMessage = '<img src="' + quiz_maker_ajax_public.warningIcon + '" alt="error">';
@@ -540,6 +542,25 @@ function ays_quiz_is_question_required( requiredQuestions ){
 
              if ( item.data('type') == 'date' ) {
                  if( item.find('input[type="date"]').val() == '' ){
+                     errorMessage = '<img src="' + quiz_maker_ajax_public.warningIcon + '" alt="error">';
+                     errorMessage += '<span>' + quizLangObj.requiredError + '</span>';
+                     item.addClass('ays-has-error');
+                     item.find('.ays-quiz-question-validation-error').html(errorMessage);
+                     goToTop( item );
+                     empty_inputs++;
+                     break;
+                 }else{
+                     continue;
+                 }
+             }
+
+             if ( item.data('type') == 'slider' ) {
+
+                 if( item.find('slider_answer').val().length == 0 ){
+                     errorFlag = true;
+                 }
+
+                 if( errorFlag ){
                      errorMessage = '<img src="' + quiz_maker_ajax_public.warningIcon + '" alt="error">';
                      errorMessage += '<span>' + quizLangObj.requiredError + '</span>';
                      item.addClass('ays-has-error');

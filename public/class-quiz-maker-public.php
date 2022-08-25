@@ -4764,8 +4764,7 @@ class Quiz_Maker_Public {
 					case "slider":
 						$ans_options = array(
 							'correction' => $options['correction'],
-							'answersViewClass' => $options['answersViewClass'],
-							'show_answers_numbering' => $options['show_answers_numbering'],
+							'answersViewClass' => $options['answersViewClass']
 						);
 						$answer_container .= $this->ays_slider_answer_html($question['questionID'], $quiz_id, $question['questionAnswers'], $ans_options);
 					break;
@@ -4889,6 +4888,7 @@ class Quiz_Maker_Public {
 						$min_selection_number_class = 'enable_min_selection_number';
 					}
 				}
+
 
 				$enable_case_sensitive_text = false;
 				if ( $question["type"] == 'text' || $question["type"] == 'short_text' ) {
@@ -5161,7 +5161,21 @@ class Quiz_Maker_Public {
                             {$additional_css}
                         </div>
                     </div>";
-				}else{
+				}elseif ($question['type'] === 'slider') {
+					$container_first_part = "
+                        <div class='step ays-custom-step ".$question_bg_class."'
+                             data-question-id='" . $question["id"] . "'
+                             data-type='" . $question["type"] . "'>
+                            <div class='ays-abs-fs'>
+                                {$question_html}";
+
+					$container_last_part = "
+                            {$buttons_div}
+                            {$additional_css}
+                        </div>
+                    </div>";
+				}
+				else{
 					$container_first_part = "<div class='step ".$question_bg_class." ".$not_influence_to_score_class."'
                         data-question-id='" . $question["id"] . "'
                         data-type='" . $question["type"] . "'
@@ -7122,6 +7136,7 @@ class Quiz_Maker_Public {
 <input hidden value='$push_weight' id='slider-weight'>
 <input type='text'
        name='range-slider'
+       value='$push_id'
        type='text' 
        id='slider-answer'>";
 		$answer_container .= "</div>";

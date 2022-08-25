@@ -23,15 +23,20 @@
         ticks_labels: JSON.parse(answers),
         ticks_snap_bounds: 0,
         ticks_positions: [25, 50, 75, 100],
-        value: parseId(id),
+        // value: parseId(id),
 
 
         })
 
-    console.log(slider.tickLabels)
+    slider.setValue(parseId(id))
+    console.log(slider)
+    console.log(parseId(id))
 
     slider.on('slideStart', (event)=> {
         // console.log(event)
+    })
+    slider.on('slide', (event)=> {
+        console.log(event)
     })
     slider.on('slideStop', (event)=> {
         let endScore = document.createElement('input')
