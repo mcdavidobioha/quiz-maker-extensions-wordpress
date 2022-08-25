@@ -5163,7 +5163,7 @@ class Quiz_Maker_Public {
                     </div>";
 				}elseif ($question['type'] === 'slider') {
 					$container_first_part = "
-                        <div class='step ays-custom-step ".$question_bg_class."'
+                        <div class='step ays-slider".$question_bg_class."'
                              data-question-id='" . $question["id"] . "'
                              data-type='" . $question["type"] . "'>
                             <div class='ays-abs-fs'>
@@ -5607,7 +5607,15 @@ class Quiz_Maker_Public {
 					$is_checkbox = Quiz_Maker_Data::is_checkbox_answer($question_id);
 					$answer_max_weights[$question_id] = Quiz_Maker_Data::get_answers_max_weight($question_id, $is_checkbox);
 
-					$user_answered["question_id_" . $question_id] = $questions_answer;
+
+					if (in_array($question_id, $_REQUEST['slider-question'])) {
+						for ($x=0;$x<count($_REQUEST['range-slider']);$x++) {
+							$user_answered[ "question_id_" . $question_id ] = $_REQUEST['range-slider'][$x];
+						}
+					}else {
+						$user_answered["question_id_" . $question_id] = $questions_answer;
+					}
+
 
 					if($is_checkbox){
 						$has_multiple = true;
@@ -6070,7 +6078,6 @@ class Quiz_Maker_Public {
 					}
 				}
 
-
 				$correctness_and_answers = array(
 					'correctness' => $correctness_results,
 					'user_answered' => $user_answered
@@ -6204,6 +6211,16 @@ class Quiz_Maker_Public {
 				}else{
 					$user_ip = Quiz_Maker_Data::get_user_ip();
 				}
+				$range_score ='';
+				if (isset($_REQUEST['range-slider'])){
+					$range_question_id = $_REQUEST['slider-question'];
+					 $range_score = array(
+						 'score'=> $_REQUEST['range-slider'],
+						 'question_id'=>$range_question_id,
+					 );
+				 
+
+				}
 
 				$data = array(
 					'user_ip' => $user_ip,
@@ -6213,7 +6230,7 @@ class Quiz_Maker_Public {
 					'start_date' => esc_sql($_REQUEST['start_date']),
 					'end_date' => esc_sql($_REQUEST['end_date']),
 					'answered' => $correctness_and_answers,
-					'range_score' => $_REQUEST['slider_answer'],
+					'range_score' => $range_score,
 					'score' => $final_score,
 					'quiz_id' => absint(intval($_REQUEST["quiz_id"])),
 					'user_explanation' => $user_explanation,
@@ -6780,6 +6797,7 @@ class Quiz_Maker_Public {
 						"scoreMessage" => $final_score_message,
 						"company" => $_POST["quiz_attr_1"],
 						"recommendMessage" => $recommend_message,
+						"rangeScore" => $range_score,
 						"mailchimp" => $mresult,
 						"scoreMessageByCategory" =>  $score_by_cats,
 						"displayScore" => $display_score,
@@ -7134,8 +7152,9 @@ class Quiz_Maker_Public {
 <input hidden value='$push_answers' id='slider-answers'>
 <input hidden value='$push_id' id='slider-value'>
 <input hidden value='$push_weight' id='slider-weight'>
+<input hidden value='$question_id' name='slider-question[]' id='slider-question'>
 <input type='text'
-       name='range-slider'
+       name='range-slider[]'
        value='$push_id'
        type='text' 
        id='slider-answer'>";

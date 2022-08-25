@@ -1853,6 +1853,16 @@
                                 buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
                             }
                         }
+                        if ( next_siblings.eq( next_siblings.length - 1 ).hasClass('ays-slider') ) {
+                            var sliderQuestionStep = next_siblings.eq( next_siblings.length - 1 );
+                            if(enableArrows){
+                                sliderQuestionStep.find('i.ays_next_arrow').removeAttr('disabled');
+                                buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                            }else{
+                                sliderQuestionStep.find('input.ays_next').removeAttr('disabled');
+                                buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                            }
+                        }
 
                         if( existsEmtpyQuestions === false ){
                             return false;
@@ -2063,6 +2073,9 @@
                 if ( next_fs.hasClass('ays-custom-step') ) {
                     nextQuestionType = 'custom';
                 }
+                if ( next_fs.hasClass('ays-slider') ) {
+                    nextQuestionType = 'slider';
+                }
 
                 switch (nextQuestionType){
                     case "radio":
@@ -2101,6 +2114,11 @@
                     case "custom":
                         checkUserAnswered = true;
                     break;
+                    case "slider":
+                        let ques = next_fs.find('.range-container input[name="range-slider[]"]')
+                     checkUserAnswered =   true
+
+                    break;
                     default:
                         checkUserAnswered = next_fs.find('.ays-quiz-answers .ays-field input[type="'+ nextQuestionType +'"]').prop('ckecked');
                     break;
@@ -2122,6 +2140,27 @@
                                 buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
                             }else{
                                 if( nextQuestionType == 'custom' ){
+                                    buttonsDiv.find('input.ays_next').removeAttr('disabled');
+                                    buttonsDiv.find('input.ays_finish').removeAttr('disabled');
+                                }
+                                buttonsDiv.find('input.ays_early_finish').removeAttr('disabled');
+                            }
+                        }
+                        if(enableArrows){
+                            if (! checkUserAnswered) {
+                                buttonsDiv.find('i.ays_next_arrow').attr('disabled', 'disabled');
+                            }else{
+                                if( nextQuestionType == 'slider' ){
+                                    buttonsDiv.find('i.ays_next').removeAttr('disabled');
+                                    buttonsDiv.find('i.ays_finish').removeAttr('disabled');
+                                }
+                                buttonsDiv.find('i.ays_early_finish').removeAttr('disabled');
+                            }
+                        }else{
+                            if (! checkUserAnswered) {
+                                buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
+                            }else{
+                                if( nextQuestionType == 'slider' ){
                                     buttonsDiv.find('input.ays_next').removeAttr('disabled');
                                     buttonsDiv.find('input.ays_finish').removeAttr('disabled');
                                 }
@@ -2196,6 +2235,13 @@
             var enableArrows = (myOptions.enable_arrows && myOptions.enable_arrows == 'on') ? true : false;
             if(enableNextButton){
                 if(next_fs.hasClass('ays-custom-step')){
+                    if (enableArrows) {
+                        next_fs.find('.ays_buttons_div i.ays_next.action-button.ays_arrow').removeClass('ays_display_none');
+                    }else{
+                        next_fs.find('.ays_buttons_div input.ays_next.action-button').removeClass('ays_display_none');
+                    }
+                }
+                if(next_fs.hasClass('ays-slider')){
                     if (enableArrows) {
                         next_fs.find('.ays_buttons_div i.ays_next.action-button.ays_arrow').removeClass('ays_display_none');
                     }else{
