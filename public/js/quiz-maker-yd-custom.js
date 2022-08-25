@@ -11,42 +11,48 @@
         console.log(x)
     }
 
-    let slider = new Slider("#slider-answer", {
 
-        // max:100,
-        selection:'before',
-        step:1,
-        enabled:true,
-        range:true,
-        focus: true,
-        ticks: parseId(weight),
-        ticks_labels: JSON.parse(answers),
-        ticks_snap_bounds: 0,
-        ticks_positions: [25, 50, 75, 100],
-        // value: parseId(id),
+    let selector = document.querySelectorAll("#slider-answer");
+
+    selector.forEach((value, index)=>{
+        console.log(value, index)
+        let slider = new Slider(value, {
+
+            // max:100,
+            selection: 'before',
+            step: 1,
+            enabled: true,
+            range: true,
+            focus: true,
+            ticks: parseId(weight),
+            ticks_labels: JSON.parse(answers),
+            ticks_snap_bounds: 0,
+            ticks_positions: [25, 50, 75, 100],
+            // value: parseId(id),
 
 
         })
 
-    slider.setValue(parseId(id))
-    console.log(slider)
-    console.log(parseId(id))
+        slider.setValue(parseId(id))
+        console.log(slider)
+        console.log(parseId(id))
 
-    slider.on('slideStart', (event)=> {
-        // console.log(event)
-    })
-    slider.on('slide', (event)=> {
-        console.log(event)
-    })
-    slider.on('slideStop', (event)=> {
-        let endScore = document.createElement('input')
-        endScore.value = event
-        endScore.id = 'slider_answer'
-        endScore.setAttribute('type','hidden')
-        endScore.setAttribute('name','slider_answer')
-        form.find('div.range-container').append(endScore)
-    })
+        slider.on('slideStart', (event) => {
+            // console.log(event)
+        })
+        slider.on('slide', (event) => {
+            console.log(event)
+        })
+        slider.on('slideStop', (event) => {
+            let endScore = document.createElement('input')
+            endScore.value = event
+            endScore.id = 'slider_answer_'+index
+            endScore.setAttribute('type', 'hidden')
+            endScore.setAttribute('name', `slider_answer_${index}`)
+            form.find('div.range-container').append(endScore)
+        })
 
+    })
 
 
 })( jQuery )
