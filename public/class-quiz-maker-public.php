@@ -6590,6 +6590,18 @@ class Quiz_Maker_Public {
 						}
 					}
 				}
+				$suscore = '';
+				$edscore = '';
+				$wellscore = '';
+				for ($x=0; $x<$score_by_cats;$x++){
+					if ($score_by_cats[$x]->categoryName =='Sustainability'){
+						$suscore = $score_by_cats[$x]->score;
+					}elseif($score_by_cats[$x]->categoryName =='Organisational Wellbeing'){
+						$wellscore=$score_by_cats[$x]->score;
+					}elseif($score_by_cats[$x]->categoryName =='Equality, Diversity & Inclusion'){
+					$edscore =	$score_by_cats[$x]->score;
+					}
+				}
 
 				if($enable_mailchimp && $mailchimp_list != ""){
 					if($mailchimp_username != "" && $mailchimp_api_key != ""){
@@ -6599,6 +6611,9 @@ class Quiz_Maker_Public {
 							"lname" => $mailchimp_lname,
 							"busname" => $_POST["quiz_attr_1"],
 							"score" => $score,
+							"susscore" => $suscore,
+							"edscore" => $edscore,
+							"wellscore" => $wellscore,
 							"double_optin" => $enable_double_opt_in
 						);
 						$mresult = $this->ays_add_mailchimp_transaction($mailchimp_username, $mailchimp_api_key, $mailchimp_list, $args);
@@ -7978,6 +7993,9 @@ class Quiz_Maker_Public {
 		$lname = isset($args['lname']) ? $args['lname'] : "";
 		$busname = isset($args['busname']) ? $args['busname'] : "";
 		$score = isset($args['score']) ? $args['score'] : "";
+		$suscore = isset($args['susscore']) ? $args['susscore'] : "";
+		$wellscore = isset($args['wellscore']) ? $args['wellscore'] : "";
+		$eduscore = isset($args['eduscore']) ? $args['eduscore'] : "";
 		$double_optin = isset( $args['double_optin'] ) ? $args['double_optin'] : false;
 		$api_prefix = explode("-",$api_key)[1];
 		$contact_status = "subscribed";
@@ -7993,6 +8011,9 @@ class Quiz_Maker_Public {
 				"LNAME" => $lname,
 				"BUSNAME" => $busname,
 				"SCORE" => $score,
+				"SUSSCORE" => $suscore,
+				"WELLSCORE" => $wellscore,
+				"EDUSCORE" => $eduscore,
 			)
 		);
 		$curl = curl_init();
