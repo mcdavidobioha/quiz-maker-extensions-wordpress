@@ -6078,6 +6078,7 @@ class Quiz_Maker_Public {
 					}
 				}
 
+
 				$correctness_and_answers = array(
 					'correctness' => $correctness_results,
 					'user_answered' => $user_answered
@@ -6214,9 +6215,11 @@ class Quiz_Maker_Public {
 				$range_score ='';
 				if (isset($_REQUEST['range-slider'])){
 					$range_question_id = $_REQUEST['slider-question'];
+					$range_ans_id = $_REQUEST['slider-answers'];
 					 $range_score = array(
 						 'score'=> $_REQUEST['range-slider'],
 						 'question_id'=>$range_question_id,
+						 'answer_id'=>$range_ans_id,
 					 );
 				 
 
@@ -7140,17 +7143,18 @@ class Quiz_Maker_Public {
 			}
 
 			$answers_arr[] = htmlspecialchars(stripslashes($answer["answer"]));
-			$answers_id[] =$answer["id"];
+			$answers_id[] = $answer["id"];
 			$answers_weight[] =$answer["weight"];
 			$correct_answer[] = $answer["correct"];
 		}
 		$push_answers = json_encode($answers_arr);
 		$push_id = json_encode($answers_id);
 		$push_weight = json_encode($answers_weight);
+		$push_weight = json_encode($answers_weight);
 		$answer_container = "<div class='range-container'>";
 		$answer_container .= "
 <input hidden value='$push_answers' id='slider-answers'>
-<input hidden value='$push_id' id='slider-value'>
+<input hidden value='$push_id' id='slider-value' >
 <input hidden value='$push_weight' id='slider-weight'>
 <input hidden value='$question_id' name='slider-question[]' id='slider-question'>
 <input type='text'
@@ -7158,9 +7162,13 @@ class Quiz_Maker_Public {
        value='$push_id'
        type='text' 
        id='slider-answer'>";
+		$answer_container .= "<input class='ays-select-field-value' type='hidden' name='ays_questions[ays-question-{$question_id}]' value=''/>";
 		$answer_container .= "</div>";
 		foreach ($answers as $answer) {
-			$answer_container .= "<input type='hidden' name='ays_answer_correct[]' value='{$answer["correct"]}'/>";
+			$answer_container .=
+				"
+<input hidden value='{$answer["id"]}' name='slider-answers[]'>
+<input type='hidden' name='ays_answer_correct[]' value='{$answer["correct"]}'/>";
 		}
 
 		return $answer_container;

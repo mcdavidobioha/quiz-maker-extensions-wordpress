@@ -57,7 +57,9 @@ $report = $wpdb->get_results( $sql, ARRAY_A );
 if(! empty($report)){
     foreach ($report as $key){
         $report = json_decode($key["options"]);
+        var_dump($report);
         $questions = $report->correctness;
+        var_dump($questions);
         foreach ($questions as $i => $v){
             $q = (int) substr($i,12);
             if(isset($questions_ids[$q])) {

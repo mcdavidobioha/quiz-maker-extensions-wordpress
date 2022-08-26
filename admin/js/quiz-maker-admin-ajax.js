@@ -846,6 +846,7 @@
                     action: action
                 },
                 success: function(response){
+                    console.log(response)
                     if(response.status === true){
                         $('div#ays-results-body').html(response.rows);
                         $(document).find('div.ays-quiz-preloader').css('display', 'none');
