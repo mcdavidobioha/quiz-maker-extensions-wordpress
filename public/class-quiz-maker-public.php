@@ -6593,7 +6593,7 @@ class Quiz_Maker_Public {
 				$suscore = '';
 				$edscore = '';
 				$wellscore = '';
-				for ($x=0; $x<$score_by_cats;$x++){
+				for ($x=0; $x<count($score_by_cats);$x++){
 					if ($score_by_cats[$x]->categoryName =='Sustainability'){
 						$suscore = $score_by_cats[$x]->score;
 					}elseif($score_by_cats[$x]->categoryName =='Organisational Wellbeing'){
