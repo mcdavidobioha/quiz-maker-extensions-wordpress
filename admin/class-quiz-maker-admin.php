@@ -106,7 +106,7 @@ class Quiz_Maker_Admin
         // You need styling for the datepicker. For simplicity I've linked to the jQuery UI CSS on a CDN.
         // wp_register_style( 'jquery-ui', 'https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css' );
         // wp_enqueue_style( 'jquery-ui' );
-        
+
         wp_enqueue_style($this->plugin_name . '-animate.css', plugin_dir_url(__FILE__) . 'css/animate.css', array(), $this->version, 'all');
         wp_enqueue_style($this->plugin_name . '-ays-animations.css', plugin_dir_url(__FILE__) . 'css/animations.css', array(), $this->version, 'all');
         wp_enqueue_style($this->plugin_name . '-font-awesome', AYS_QUIZ_PUBLIC_URL . '/css/quiz-maker-font-awesome.min.css', array(), $this->version, 'all');
@@ -138,20 +138,20 @@ class Quiz_Maker_Admin
      * @since    1.0.0
      */
     public function enqueue_scripts($hook_suffix){
-        
+
         if (false !== strpos($hook_suffix, "plugins.php")){
             wp_enqueue_script($this->plugin_name . '-sweetalert-js', AYS_QUIZ_PUBLIC_URL . '/js/quiz-maker-sweetalert2.all.min.js', array('jquery'), $this->version, true );
             wp_enqueue_script($this->plugin_name . '-admin', plugin_dir_url(__FILE__) . 'js/admin.js', array('jquery'), $this->version, true);
             wp_localize_script($this->plugin_name . '-admin',  'quiz_maker_admin_ajax', array('ajax_url' => admin_url('admin-ajax.php')));
         }
-        
+
         if (false === strpos($hook_suffix, $this->plugin_name))
             return;
-        
-        /* 
-        ========================================== 
-            Scripts for charts 
-        ========================================== 
+
+        /*
+        ==========================================
+            Scripts for charts
+        ==========================================
         */
         if (strpos($hook_suffix, 'results') || strpos($hook_suffix, 'orders') || strpos($hook_suffix, 'each-result')) {
             wp_enqueue_script($this->plugin_name.'-apm-charts-core', plugin_dir_url(__FILE__) . 'js/core.js', array('jquery'), $this->version, true);
@@ -183,12 +183,12 @@ class Quiz_Maker_Admin
             wp_enqueue_script('ays-wp-load-scripts', plugin_dir_url(__FILE__) . 'js/ays-wp-load-scripts.js', array(), $this->version, true);
         }
 
-        /* 
-        ========================================== 
+        /*
+        ==========================================
            * Bootstrap
            * select2
            * jQuery DataTables
-        ========================================== 
+        ==========================================
         */
         wp_enqueue_script( $this->plugin_name."-ays_quiz_popper", plugin_dir_url(__FILE__) . 'js/popper.min.js', array('jquery'), $this->version, true);
         wp_enqueue_script( $this->plugin_name."-ays_quiz_bootstrap", plugin_dir_url(__FILE__) . 'js/bootstrap.min.js', array('jquery'), $this->version, true);
@@ -197,23 +197,23 @@ class Quiz_Maker_Admin
         wp_enqueue_script( $this->plugin_name.'-datatable-min', AYS_QUIZ_PUBLIC_URL . '/js/quiz-maker-datatable.min.js', array('jquery'), $this->version, true);
 		wp_enqueue_script( $this->plugin_name."-db4.min.js", plugin_dir_url( __FILE__ ) . 'js/dataTables.bootstrap4.min.js', array( 'jquery' ), $this->version, true );
 		wp_enqueue_script( $this->plugin_name."-jquery.datetimepicker.js", plugin_dir_url( __FILE__ ) . 'js/jquery-ui-timepicker-addon.js', array( 'jquery' ), $this->version, true );
-        
-        /* 
-        ========================================== 
+
+        /*
+        ==========================================
            File exporters
            * SCV
            * xlsx
-        ========================================== 
+        ==========================================
         */
 		wp_enqueue_script( $this->plugin_name."-CSVExport.js", plugin_dir_url( __FILE__ ) . 'js/CSVExport.js', array( 'jquery' ), $this->version, true );
 		wp_enqueue_script( $this->plugin_name."-xlsx.core.min.js", plugin_dir_url( __FILE__ ) . 'js/xlsx.core.min.js', array( 'jquery' ), $this->version, true );
 		wp_enqueue_script( $this->plugin_name."-fileSaver.js", plugin_dir_url( __FILE__ ) . 'js/FileSaver.js', array( 'jquery' ), $this->version, true );
 		wp_enqueue_script( $this->plugin_name."-jhxlsx.js", plugin_dir_url( __FILE__ ) . 'js/jhxlsx.js', array( 'jquery' ), $this->version, true );
-        
-        /* 
-        ========================================== 
+
+        /*
+        ==========================================
            Quiz admin dashboard scripts
-        ========================================== 
+        ==========================================
         */
 
         $quiz_page = explode('_', $hook_suffix);
@@ -316,11 +316,11 @@ class Quiz_Maker_Admin
         wp_localize_script( $this->plugin_name, 'aysQuizCatObj', array(
             'category' => $question_categories,
         ) );
-                
-        /* 
-        ========================================== 
+
+        /*
+        ==========================================
           Quiz admin dashboard scripts for AJAX
-        ========================================== 
+        ==========================================
         */
         wp_enqueue_script( $this->plugin_name . '-ajax', plugin_dir_url(__FILE__) . 'js/quiz-maker-admin-ajax.js', array('jquery'), $this->version, true);
         wp_localize_script( $this->plugin_name . '-ajax', 'quiz_maker_ajax', array('ajax_url' => admin_url('admin-ajax.php')));
@@ -364,17 +364,17 @@ class Quiz_Maker_Admin
         global $wpdb;
         $unread_results_count = Results_List_Table::unread_records_count();
         $menu_item = ($unread_results_count == 0) ? 'Quiz Maker Extended' : 'Quiz Maker Extended' . '<span class="ays_menu_badge" id="ays_results_bage">' . $unread_results_count . '</span>';
-        
+
         $this->capability = $this->quiz_maker_capabilities();
         $this->current_user_can_edit = Quiz_Maker_Data::quiz_maker_capabilities_for_editing();
-                
+
         add_menu_page(
             'Quiz Maker Extended',
-            $menu_item, 
+            $menu_item,
             $this->capability,
             $this->plugin_name,
-            array($this, 'display_plugin_quiz_page'), 
-            AYS_QUIZ_ADMIN_URL . '/images/icons/icon-128x128.png', 
+            array($this, 'display_plugin_quiz_page'),
+            AYS_QUIZ_ADMIN_URL . '/images/icons/icon-128x128.png',
             '6.20'
         );
 
@@ -486,7 +486,7 @@ class Quiz_Maker_Admin
         );
 
         add_action("load-$hook_results", array($this, 'screen_option_results'));
-        
+
         $hook_each_result = add_submenu_page(
             'each_result_slug',
             __('Each', $this->plugin_name),
@@ -551,7 +551,7 @@ class Quiz_Maker_Admin
             __('General Settings', $this->plugin_name),
             'manage_options',
             $this->plugin_name . '-settings',
-            array($this, 'display_plugin_settings_page') 
+            array($this, 'display_plugin_settings_page')
         );
         add_action("load-$hook_settings", array($this, 'screen_option_settings'));
     }
@@ -562,7 +562,7 @@ class Quiz_Maker_Admin
             __('Our Products', $this->plugin_name),
             $this->capability,
             $this->plugin_name . '-our-products',
-            array($this, 'display_plugin_featured_plugins_page') 
+            array($this, 'display_plugin_featured_plugins_page')
         );
     }
 
@@ -590,7 +590,7 @@ class Quiz_Maker_Admin
 
         return $file;
     }
-    
+
     public function quiz_maker_select_question_cats_submenu($file) {
         global $plugin_page;
         if ("quiz-maker-question-tags" == $plugin_page) {
@@ -604,7 +604,7 @@ class Quiz_Maker_Admin
         global $wpdb;
         $sql = "SELECT meta_value FROM {$wpdb->prefix}aysquiz_settings WHERE `meta_key` = 'user_roles'";
         $result = $wpdb->get_var($sql);
-        
+
         $capability = 'ays_quiz_manage_options';
         if($result !== null){
             $ays_user_roles = json_decode($result, true);
@@ -729,17 +729,17 @@ class Quiz_Maker_Admin
 
         include_once('partials/results/quiz-maker-results-display.php');
     }
-    
+
     public function display_plugin_each_results_page(){
         include_once 'partials/results/quiz-maker-each-results-display.php';
     }
-    
+
     public function display_plugin_orders_page(){
 
         include_once('partials/orders/quiz-maker-orders-display.php');
     }
-    
-    public function display_plugin_settings_page(){        
+
+    public function display_plugin_settings_page(){
         include_once('partials/settings/quiz-maker-settings.php');
     }
 
@@ -885,7 +885,7 @@ class Quiz_Maker_Admin
         add_screen_option($option, $args);
         $this->each_result_obj = new Quiz_Each_Results_List_Table($this->plugin_name);
     }
-    
+
     public function screen_option_not_finished_results() {
         $option = 'per_page';
         $args = array(
@@ -909,7 +909,7 @@ class Quiz_Maker_Admin
         add_screen_option($option, $args);
         $this->orders_obj = new Quiz_Orders_List_Table($this->plugin_name);
     }
-    
+
     public function screen_option_settings(){
         $this->settings_obj = new Quiz_Maker_Settings_Actions($this->plugin_name);
     }
@@ -1079,7 +1079,7 @@ class Quiz_Maker_Admin
             wp_die();
         }
     }
-    
+
     protected function get_question_answers( $question_id ) {
         global $wpdb;
 
@@ -1089,7 +1089,7 @@ class Quiz_Maker_Admin
 
         return $result;
     }
-    
+
     public function ays_questions_export_filter(){
         global $wpdb;
         $this->current_user_can_edit = Quiz_Maker_Data::quiz_maker_capabilities_for_editing();
@@ -1235,7 +1235,7 @@ class Quiz_Maker_Admin
                 $results = $this->ays_questions_export_csv($questions);
                 break;
         }
-        
+
 //        $data = array();
 //        $data['progress_label'] = '';
 
@@ -1484,7 +1484,7 @@ class Quiz_Maker_Admin
                     'enable_min_selection_number'       => $enable_min_selection_number,
                     'min_selection_number'              => $min_selection_number,
                 );
-                
+
                 foreach ($options_data_arr as $option_key => $option_value) {
                     $options[] = $option_key . "=" . $option_value;
                 }
@@ -1544,7 +1544,7 @@ class Quiz_Maker_Admin
         $quests = array();
 		foreach ( $questions as &$question ) {
 			$answers = json_encode($this->get_question_answers($question['id']));
-            
+
             $q = array(
                 'category_id' => $question['category_id'],
                 'question' => htmlentities((str_replace("\n", "", wpautop($question['question'])))),
@@ -1558,7 +1558,7 @@ class Quiz_Maker_Admin
                 'user_explanation' => ($question['user_explanation'] == null) ? '' : $question['user_explanation'],
                 'answers' => $answers
             );
-            
+
             $quests[] = $q;
 		}
 
@@ -1634,7 +1634,7 @@ class Quiz_Maker_Admin
             }else{
                 $options = '';
             }
-            
+
             $q = array(
                 array( 'text' => $category ),
                 array( 'text' => $question_content ),
@@ -1653,7 +1653,7 @@ class Quiz_Maker_Admin
                 array( 'text' => $answers ),
                 array( 'text' => $options )
             );
-            
+
             $quests[] = $q;
 		}
 
@@ -1767,7 +1767,7 @@ class Quiz_Maker_Admin
 		);
 		return $response;
 	}
-    
+
     public function ays_questions_statistics_export() {
         error_reporting(0);
         global $wpdb;
@@ -2771,7 +2771,7 @@ class Quiz_Maker_Admin
                         `status` = 'finished'
                     ORDER BY id DESC";
         }
-        
+
         $results = $wpdb->get_row($sql);
 
         ob_end_clean();
@@ -2779,7 +2779,7 @@ class Quiz_Maker_Admin
         echo json_encode($results);
         wp_die();
     }
-    
+
     public function ays_results_export_file($path){
         global $wpdb;
         error_reporting(0);
@@ -2800,7 +2800,7 @@ class Quiz_Maker_Admin
             $gusets_in_sql1 = ' WHERE user_id = 0 ';
             $gusets_in_sql2 = ' AND rp.user_id = 0 ';
         }
-        
+
         $user_id_sql = "SELECT user_id FROM {$wpdb->prefix}aysquiz_reports" . $gusets_in_sql1;
         $quiz_id_sql = "SELECT quiz_id FROM {$wpdb->prefix}aysquiz_reports";
         $current_user = get_current_user_id();
@@ -2816,7 +2816,7 @@ class Quiz_Maker_Admin
                                 ON r.quiz_id = q.id
                             WHERE r.status = 'finished' AND q.author_id = ".$current_user;
         }
-        
+
         $user_id = (isset($_REQUEST['user_id']) && $_REQUEST['user_id'] != null) ? implode(',', $_REQUEST['user_id']) : $user_id_sql;
         $quiz_id = (isset($_REQUEST['quiz_id']) && $_REQUEST['quiz_id'] != null) ? implode(',', $_REQUEST['quiz_id']) : $quiz_id_sql;
         $date_from = isset($_REQUEST['date_from']) && $_REQUEST['date_from'] != '' ? $_REQUEST['date_from'] : '2000-01-01';
@@ -2878,15 +2878,15 @@ class Quiz_Maker_Admin
                 $export_data = $this->ays_results_export_json($results, $attributes);
             break;
         }
-        
+
         ob_end_clean();
         $ob_get_clean = ob_get_clean();
         echo json_encode($export_data);
         wp_die();
     }
-    
+
     public function ays_results_export_csv($results, $attributes){
-        
+
         global $wpdb;
         error_reporting(0);
         $export_file_fields = array('user','user_ip','user_role','quiz_name','start_date','end_date','score','points','duration','rate','review','name','email','phone');
@@ -2967,12 +2967,12 @@ class Quiz_Maker_Admin
         }
         return $export_data;
     }
-    
+
     public function ays_results_export_xlsx($results, $attributes){
-        
+
 		global $wpdb;
 		error_reporting(0);
-        
+
         $results_array = array();
 		$results_headers = array(
             array( 'text' => "user" ),
@@ -2989,12 +2989,12 @@ class Quiz_Maker_Admin
             array( 'text' => "name" ),
             array( 'text' => "email" ),
             array( 'text' => "phone" )
-		);        
+		);
         foreach ($attributes as $attribute){
             $results_headers[] = array( 'text' => $attribute->name );
         }
         $results_array[] = $results_headers;
-        
+
         foreach ($results as $key => $result){
             $result = (array)$result;
             $result_option = (array)json_decode($result['options']);
@@ -3038,7 +3038,7 @@ class Quiz_Maker_Admin
                 array( 'text' => (isset($result['user_email']) && $result['user_email'] != null) ? $result['user_email'] : '' ),
                 array( 'text' => (isset($result['user_phone']) && $result['user_phone'] != null) ? $result['user_phone'] : '' ),
             );
-            
+
             foreach ($attributes as $attribute){
                 $attribute = (array)$attribute;
                 if(isset($result_attributes[$attribute['name']]) && $result_attributes[$attribute['name']] != null){
@@ -3049,7 +3049,7 @@ class Quiz_Maker_Admin
             }
             $results_array[] = $res_array;
         }
-        
+
 		$response = array(
 			'status' => true,
 			'data'   => $results_array,
@@ -3057,12 +3057,12 @@ class Quiz_Maker_Admin
 		);
 		return $response;
     }
-    
+
     public function ays_results_export_json($results, $attributes){
-        
+
 		global $wpdb;
 		error_reporting(0);
-        
+
         $results_array = array();
         foreach ($results as $key => $result){
             $result = (array)$result;
@@ -3108,21 +3108,21 @@ class Quiz_Maker_Admin
                 'review' => (isset($rate_result['review']) && $rate_result['review'] != null) ? stripslashes(htmlspecialchars(str_replace("\n", "", (strip_tags($rate_result['review']))))) : '',
                 'name' => (isset($result['user_name']) && $result['user_name'] != null) ? $result['user_name'] : '',
                 'email' => (isset($result['user_email']) && $result['user_email'] != null) ? $result['user_email'] : '',
-                'phone' => (isset($result['user_phone']) && $result['user_phone'] != null) ? $result['user_phone'] : '',                
+                'phone' => (isset($result['user_phone']) && $result['user_phone'] != null) ? $result['user_phone'] : '',
             );
             foreach ($result_attributes as $attr_name => $value){
                 $res_array[$attr_name] = $value;
             }
             $results_array[] = $res_array;
         }
-        
+
 		$response = array(
 			'status' => true,
 			'data'   => $results_array,
 			"type"   => 'json'
 		);
 		return $response;
-    }    
+    }
 
     public function ays_quick_start(){
         global $wpdb;
@@ -3347,7 +3347,7 @@ class Quiz_Maker_Admin
         ));
         wp_die();
     }
-    
+
     public static function get_max_id($table) {
         global $wpdb;
         $quiz_table = $wpdb->prefix . 'aysquiz_'.$table;
@@ -3358,7 +3358,7 @@ class Quiz_Maker_Admin
 
         return $result;
     }
-    
+
     public static function get_published_questions_used(){
         global $wpdb;
         /*$sql1 = "SELECT GROUP_CONCAT(question_ids SEPARATOR ',') AS ids
@@ -3432,9 +3432,9 @@ class Quiz_Maker_Admin
             $results = $wpdb->get_row("SELECT * FROM {$results_table} WHERE id={$id} AND `status` = 'finished'", "ARRAY_A");
             $user_id = intval($results['user_id']);
             $quiz_id = intval($results['quiz_id']);
-            
+
             $user = get_user_by('id', $user_id);
-            
+
             $user_ip = $results['user_ip'];
             $options = json_decode($results['options']);
             $user_attributes = $options->attributes_information;
@@ -3446,27 +3446,27 @@ class Quiz_Maker_Admin
             $correctness = (array)$options->correctness;
             $answers_keyword_counts = (array)$options->answers_keyword_counts;
             $quiz_coupon = isset($options->quiz_coupon) ? $options->quiz_coupon : '';
-            
+
             if(!isset($options->user_points)){
                 $options->user_points = array_sum($correctness);
             }
-            
+
             $user_max_weight = isset($options->user_points) ? $options->user_points : '-';
-            
+
             $quiz_max_weight = isset($options->max_points) ? $options->max_points : '-';
             $score = $calc_method == 'by_points' ? $user_max_weight . ' / ' . $quiz_max_weight : $results['score'] . '%';
 
-            
+
             $json = json_decode(file_get_contents("http://ipinfo.io/{$user_ip}/json"));
             $country = $json->country;
             $region = $json->region;
             $city = $json->city;
             $from = $city . ', ' . $region . ', ' . $country . ', ' . $user_ip;
-            
+
             $note_text = ( isset($options->note_text) && $options->note_text != '' ) ? sanitize_text_field( stripslashes( $options->note_text ) ) : '';
 
             $row = "<table id='ays-results-table'>";
-            
+
             $row .= '<tr class="ays_result_element">
                         <td colspan="5">
                             <div class="ays-quiz-admin-note">
@@ -3508,7 +3508,7 @@ class Quiz_Maker_Admin
                             <td colspan="3">' . $from . '</td>
                         </tr>';
             }
-            
+
             $user_name = $user_id === 0 ? __( "Guest", $this->plugin_name ) : $user->data->display_name;
             if($user_id !== 0){
                 $row .= '<tr class="ays_result_element">
@@ -3520,7 +3520,7 @@ class Quiz_Maker_Admin
                     <td>'.__('User',$this->plugin_name).'</td>
                     <td colspan="3">' . $user_name . '</td>
                 </tr>';
-            
+
             if(isset($results['user_email']) && $results['user_email'] !== ''){
                 $row .= "<tr class=\"ays_result_element\">
                         <td>".__('Email',$this->plugin_name)."</td>
@@ -3541,25 +3541,25 @@ class Quiz_Maker_Admin
             }
             if ($user_attributes !== null) {
                 $user_attributes = (array)$user_attributes;
-            
+
                 foreach ($user_attributes as $name => $value) {
                     if(stripslashes($value) == ''){
                         $attr_value = '-';
                     }else{
                         $attr_value = stripslashes($value);
                     }
-                    
+
                     if($attr_value == 'on'){
                         $attr_value = __('Checked',$this->plugin_name);
                     }
-                    
+
                     $row .= '<tr class="ays_result_element">
                             <td>' . stripslashes($name) . '</td>
                             <td colspan="3">' . $attr_value . '</td>
                         </tr>';
                 }
             }
-            
+
             $row .= '<tr class="ays_result_element">';
                 $row .=  '<td>'.__( 'Admin note', $this->plugin_name ).'</td>';
                 $admin_note_text = '';
@@ -3649,13 +3649,12 @@ class Quiz_Maker_Admin
             $row .= '<tr class="ays_result_element">
                         <td colspan="4"><h1>' . __('Questions',$this->plugin_name) . '</h1></td>
                     </tr>';
-            
+
             $index = 1;
             $user_exp = array();
             if($results['user_explanation'] != '' || $results['user_explanation'] !== null){
                 $user_exp = json_decode($results['user_explanation'], true);
             }
-            $rows = "<p>";
             if(!empty($options->range_score)) {
 	            $score = (array)$options->range_score->score;
 	            $ans_id = (array)$options->range_score->answer_id;
@@ -3685,152 +3684,149 @@ class Quiz_Maker_Admin
 
 	                        $ques = $wpdb->get_row("SELECT {$answer_table}.*, {$questions_table}.question FROM {$answer_table} left join {$questions_table} on {$questions_table}.id={$answer_table}.question_id WHERE {$answer_table}.id={$ansid} " , "ARRAY_A");
 
-		                if ( strpos( $key, 'question_id_' ) !== false ) {
-			                $question_id             = absint( intval( explode( '_', $key )[2] ) );
-			                $question                = $wpdb->get_row( "SELECT * FROM {$questions_table} WHERE id={$question_id}", "ARRAY_A" );
-			                $qoptions                = isset( $question['options'] ) && $question['options'] != '' ? json_decode( $question['options'], true ) : array();
-			                $use_html                = isset( $qoptions['use_html'] ) && $qoptions['use_html'] == 'on' ? true : false;
-			                $correct_answers         = $this->get_correct_answers( $question_id );
-			                $correct_answer_images   = $this->get_correct_answer_images( $question_id );
-			                $is_text_type            = $this->question_is_text_type( $question_id );
-			                $text_type               = $this->text_answer_is( $question_id );
-			                $not_multiple_text_types = array( "number", "date" );
-			                wp_send_json( $qoptions );
-			                if ( $is_text_type ) {
-				                $user_answered        = $this->get_user_text_answered( $options->user_answered, $key );
-				                $user_answered_images = '';
-			                } else {
-				                $user_answered        = $this->get_user_answered( $options->user_answered, $key );
-				                $user_answered_images = $this->get_user_answered_images( $options->user_answered, $key );
-			                }
-			                $ans_point       = $option;
-			                $ans_point_class = 'success';
-			                if ( is_array( $user_answered ) ) {
-				                $user_answered   = $user_answered['message'];
-				                $ans_point       = '-';
-				                $ans_point_class = 'error';
-			                }
+
+//			                $question_id             = absint( intval( explode( '_', $key )[2] ) );
+//			                $question                = $wpdb->get_row( "SELECT * FROM {$questions_table} WHERE id={$question_id}", "ARRAY_A" );
+//			                $qoptions                = isset( $question['options'] ) && $question['options'] != '' ? json_decode( $question['options'], true ) : array();
+//			                $use_html                = isset( $qoptions['use_html'] ) && $qoptions['use_html'] == 'on' ? true : false;
+//			                $correct_answers         = $this->get_correct_answers( $question_id );
+//			                $correct_answer_images   = $this->get_correct_answer_images( $question_id );
+//			                $is_text_type            = $this->question_is_text_type( $question_id );
+//			                $text_type               = $this->text_answer_is( $question_id );
+//			                $not_multiple_text_types = array( "number", "date" );
+//			                wp_send_json( $qoptions );
+//			                if ( $is_text_type ) {
+//				                $user_answered        = $this->get_user_text_answered( $options->user_answered, $key );
+//				                $user_answered_images = '';
+//			                } else {
+//				                $user_answered        = $this->get_user_answered( $options->user_answered, $key );
+//				                $user_answered_images = $this->get_user_answered_images( $options->user_answered, $key );
+//			                }
+////			                $ans_point       = $option;
+//			                $ans_point_class = 'success';
+//			                if ( is_array( $user_answered ) ) {
+//				                $user_answered   = $user_answered['message'];
+//				                $ans_point       = '-';
+//				                $ans_point_class = 'error';
+//			                }
 
 			                $tr_class = "ays_result_element";
-			                if ( isset( $user_exp[ $question_id ] ) ) {
-				                $tr_class = "";
-			                }
+//			                if ( isset( $user_exp[ $question_id ] ) ) {
+//				                $tr_class = "";
+//			                }
+//
+//			                $not_influence_to_score = isset( $question['not_influence_to_score'] ) && $question['not_influence_to_score'] == 'on' ? true : false;
+//			                if ( $not_influence_to_score ) {
+//				                $not_influance_check_td = ' colspan="2" ';
+//			                } else {
+//				                $not_influance_check_td = '';
+//			                }
 
-			                $not_influence_to_score = isset( $question['not_influence_to_score'] ) && $question['not_influence_to_score'] == 'on' ? true : false;
-			                if ( $not_influence_to_score ) {
-				                $not_influance_check_td = ' colspan="2" ';
-			                } else {
-				                $not_influance_check_td = '';
-			                }
+//			                $question_image = isset( $question["question_image"] ) && $question["question_image"] != '' ? $question["question_image"] : '';
+//			                if ( $calc_method == 'by_correctness' ) {
+	                $row .= '<tr class="' . $tr_class . '">
+                           <td>' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
+	                if ( $question_image != '' ) {
+		                $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';		                }
+	                $row .= ( stripslashes( $ques["question"] ) ) .
+	                        '</td>';
 
-			                $question_image = isset( $question["question_image"] ) && $question["question_image"] != '' ? $question["question_image"] : '';
-			                if ( $calc_method == 'by_correctness' ) {
-				                $row .= '<tr class="' . $tr_class . '">
-                            <td>' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
-				                if ( $question_image != '' ) {
-					                $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
-				                }
-				                $row .= ( stripslashes( $question["question"] ) ) .
-				                        '</td>';
 
-				                $status_class                 = 'error';
-				                $correct_answers_status_class = 'success';
-				                if ( $option == true ) {
-					                $status_class = 'success';
-				                }
+//				                $status_class                 = 'error';
+//				                $correct_answers_status_class = 'success';
+//				                if ( $option == true ) {
+//					                $status_class = 'success';
+//				                }
 
-				                if ( $not_influence_to_score ) {
-					                $status_class                 = 'no_status';
-					                $correct_answers_status_class = 'no_status';
-				                }
+//				                if ( $not_influence_to_score ) {
+//					                $status_class                 = 'no_status';
+//					                $correct_answers_status_class = 'no_status';
+//				                }
 
-				                if ( $is_text_type && ! in_array( $text_type, $not_multiple_text_types ) ) {
-					                $c_answers = explode( '%%%', $correct_answers );
-					                $c_answer  = $c_answers[0];
-					                foreach ( $c_answers as $c_ans ) {
-						                if ( mb_strtolower( trim( $user_answered ) ) == mb_strtolower( trim( $c_ans ) ) ) {
-							                $c_answer = $c_ans;
-							                break;
-						                }
-					                }
-					                $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>';
-					                $row .= '<p class="success">' . stripslashes( esc_attr( $c_answer ) ) . '<br>' . $correct_answer_images . '</p>';
-					                $row .= '</td>';
-				                } else {
-					                if ( $text_type == 'date' ) {
-						                $correct_answers = date( 'm/d/Y', strtotime( $correct_answers ) );
-					                }
-					                $correct_answer_content = esc_attr( $correct_answers );
-					                if ( $use_html ) {
-						                $correct_answer_content = stripslashes( $correct_answers );
-					                }
+//				                if ( $is_text_type && ! in_array( $text_type, $not_multiple_text_types ) ) {
+//					                $c_answers = explode( '%%%', $correct_answers );
+//					                $c_answer  = $c_answers[0];
+//					                foreach ( $c_answers as $c_ans ) {
+//						                if ( mb_strtolower( trim( $user_answered ) ) == mb_strtolower( trim( $c_ans ) ) ) {
+//							                $c_answer = $c_ans;
+//							                break;
+//						                }
+//					                }
+//					                $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>';
+//					                $row .= '<p class="success">' . stripslashes( esc_attr( $c_answer ) ) . '<br>' . $correct_answer_images . '</p>';
+//					                $row .= '</td>';
+//				                } else {
+//					                if ( $text_type == 'date' ) {
+//						                $correct_answers = date( 'm/d/Y', strtotime( $correct_answers ) );
+//					                }
+//					                $correct_answer_content = esc_attr( $correct_answers );
+//					                if ( $use_html ) {
+//						                $correct_answer_content = stripslashes( $correct_answers );
+//					                }
+//
+//					                $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>
+//                                <p class="' . $correct_answers_status_class . '">' . $correct_answer_content . '<br>' . $correct_answer_images . '</p>
+//                            </td>';
+//				                }
 
-					                $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>
-                                <p class="' . $correct_answers_status_class . '">' . $correct_answer_content . '<br>' . $correct_answer_images . '</p>
-                            </td>';
-				                }
+//				                if ( $text_type == 'date' ) {
+//					                if ( self::validateDate( $user_answered, 'Y-m-d' ) ) {
+//						                $user_answered = date( 'm/d/Y', strtotime( $user_answered ) );
+//					                }
+//				                }
+//				                $user_answer_content = stripslashes( esc_attr( $user_answered ) );
+//				                if ( $use_html ) {
+//					                $user_answer_content = stripslashes( $user_answered );
+//				                }
 
-				                if ( $text_type == 'date' ) {
-					                if ( self::validateDate( $user_answered, 'Y-m-d' ) ) {
-						                $user_answered = date( 'm/d/Y', strtotime( $user_answered ) );
-					                }
-				                }
-				                $user_answer_content = stripslashes( esc_attr( $user_answered ) );
-				                if ( $use_html ) {
-					                $user_answer_content = stripslashes( $user_answered );
-				                }
-
-				                $row .= '<td ' . $not_influance_check_td . ' class="ays-report-user-answer">' . __( 'User answered', $this->plugin_name ) . ':<br/>
-                            <p class="' . $status_class . '">' . $user_answer_content . '</p>
+				                $row .= '<td  class="ays-report-user-answer">' . __( 'User answered', $this->plugin_name ) . ':<br/>
+                            <p class="success">' . $ques["answer"] . '</p>
                         </td>';
 
-				                if ( ! $not_influence_to_score ) {
-					                if ( $option == true ) {
-						                $row .= '<td class="ays-report-status-icon">
-                                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
-                                            <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
-                                            <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
-                                        </svg>
-                                        <p class="success">' . __( 'Succeed', $this->plugin_name ) . '!</p>
-                                    </td>';
-					                } else {
-						                $row .= '<td class="ays-report-status-icon">
-                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
-                                        <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
-                                        <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
-                                        <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
-                                    </svg>
-                                    <p class="error">' . __( 'Failed', $this->plugin_name ) . '!</p>
-                                </td>';
-					                }
-				                }
+//				                if ( ! $not_influence_to_score ) {
+//					                if ( $option == true ) {
+//						                $row .= '<td class="ays-report-status-icon">
+//                                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+//                                            <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+//                                            <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+//                                        </svg>
+//                                        <p class="success">' . __( 'Succeed', $this->plugin_name ) . '!</p>
+//                                    </td>';
+//					                } else {
+//						                $row .= '<td class="ays-report-status-icon">
+//                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+//                                        <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+//                                        <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+//                                        <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+//                                    </svg>
+//                                    <p class="error">' . __( 'Failed', $this->plugin_name ) . '!</p>
+//                                </td>';
+//					                }
+//				                }
 
 				                $row .= '</tr>';
 
-			                } elseif ( $calc_method == 'by_points' ) {
-				                $row .= '<tr class="' . $tr_class . '">
-                            <td colspan="2">' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
-				                if ( $question_image != '' ) {
-					                $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
-				                }
-				                $row .= ( stripslashes( $question["question"] ) ) .
-				                        '</td>';
-				                $row .= '<td class="ays-report-user-answer ays-report-user-answer-by-points">' . __( 'User answered', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( stripslashes( $user_answered ) ) . '</p></td>
-                                <td class="ays-report-answer-point">' . __( 'Answer point', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( $ans_point ) . '</p></td>
-                            </tr>';
-
-			                }
-			                $index ++;
-			                if ( isset( $user_exp[ $question_id ] ) ) {
-				                $row .= '<tr class="ays_result_element">
-                            <td>' . __( 'User explanation for this question', $this->plugin_name ) . '</td>
-                            <td colspan="3">' . stripslashes( $user_exp[ $question_id ] ) . '</td>
-                        </tr>';
-			                }
+//			                }
+//                            elseif ( $calc_method == 'by_points' ) {
+//				                $row .= '<tr class="' . $tr_class . '">
+//                            <td colspan="2">' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
+//				                if ( $question_image != '' ) {
+//					                $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
+//				                }
+//				                $row .= ( stripslashes( $question["question"] ) ) .
+//				                        '</td>';
+//				                $row .= '<td class="ays-report-user-answer ays-report-user-answer-by-points">' . __( 'User answered', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( stripslashes( $user_answered ) ) . '</p></td>
+//                                <td class="ays-report-answer-point">' . __( 'Answer point', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( $ans_point ) . '</p></td>
+//                            </tr>';
+//
+//			                }
+//			                if ( isset( $user_exp[ $question_id ] ) ) {
+//				                $row .= '<tr class="ays_result_element">
+//                            <td>' . __( 'User explanation for this question', $this->plugin_name ) . '</td>
+//                            <td colspan="3">' . stripslashes( $user_exp[ $question_id ] ) . '</td>
+//                        </tr>';
+//			                }
 		                }
-	                }
-
-
 
             }else {
 	            foreach ( $options->correctness as $key => $option ) {
@@ -4233,10 +4229,10 @@ class Quiz_Maker_Admin
         }else{
             $choices = trim($user_choice->$key);
         }
-        
+
         return $choices;
     }
-    
+
     public function question_is_text_type($question_id){
         global $wpdb;
         $questions_table = $wpdb->prefix . "aysquiz_questions";
@@ -4283,7 +4279,7 @@ class Quiz_Maker_Admin
         $quiz = $wpdb->get_row("SELECT * FROM {$quizzes_table} WHERE id={$id}", ARRAY_A);
         return $quiz;
     }
-    
+
     public static function ays_get_quiz_options(){
         global $wpdb;
         $table_name = $wpdb->prefix . 'aysquiz_quizes';
@@ -4420,7 +4416,7 @@ class Quiz_Maker_Admin
             }
         }
     }
-    
+
     public function deactivate_plugin_option(){
         error_reporting(0);
         $request_value = $_REQUEST['upgrade_plugin'];
@@ -4439,7 +4435,7 @@ class Quiz_Maker_Admin
     public static function ays_restriction_string($type, $x, $length){
         $output = "";
         switch($type){
-            case "char":                
+            case "char":
                 if(strlen($x)<=$length){
                     $output = $x;
                 } else {
@@ -4458,7 +4454,7 @@ class Quiz_Maker_Admin
         }
         return $output;
     }
-    
+
     public static function validateDate($date, $format = 'Y-m-d H:i:s'){
         $d = DateTime::createFromFormat($format, $date);
         return $d && $d->format($format) == $date;
@@ -4466,28 +4462,28 @@ class Quiz_Maker_Admin
 
     //widget
     public function load_quiz_maker_widget(){
-        
+
         require_once AYS_QUIZ_DIR . "/widget/quiz-maker-widget.php";
         register_widget('Quiz_Maker_Widget');
 
     }
-    
+
     // Title change function in dashboard
     public function change_dashboard_title( $admin_title ) {
-        
+
         global $current_screen;
         global $wpdb;
-        
+
         if(strpos($current_screen->id, $this->plugin_name) === false){
             return $admin_title;
         }
-        $action = (isset($_GET['action'])) ? sanitize_text_field($_GET['action']) : '';        
+        $action = (isset($_GET['action'])) ? sanitize_text_field($_GET['action']) : '';
         $quiz_id = (isset($_GET['quiz'])) ? absint(intval($_GET['quiz'])) : null;
         $question_id = (isset($_GET['question'])) ? absint(intval($_GET['question'])) : null;
         $question_cat_id = (isset($_GET['question_category'])) ? absint(intval($_GET['question_category'])) : null;
         $quiz_cat_id = (isset($_GET['quiz_category'])) ? absint(intval($_GET['quiz_category'])) : null;
         $quiz_attribute_id = (isset($_GET['quiz_attribute'])) ? absint(intval($_GET['quiz_attribute'])) : null;
-        
+
         if($quiz_id !== null){
             $id = $quiz_id;
         }elseif($question_id !== null){
@@ -4501,7 +4497,7 @@ class Quiz_Maker_Admin
         }else{
             $id = null;
         }
-        
+
         $current = explode($this->plugin_name, $current_screen->id);
         $current = trim($current[count($current)-1], "-");
         $sql = '';
@@ -4579,9 +4575,9 @@ class Quiz_Maker_Admin
                             $title = Quiz_Maker_Admin::ays_restriction_string("word", $title, 10);
                             $title = esc_attr( $title );
                         }
-                    }elseif($current == "quiz-attributes"){                        
+                    }elseif($current == "quiz-attributes"){
                         $title = stripslashes( $results['name'] );
-                    }else{                        
+                    }else{
                         $title = stripslashes( $results['title'] );
                     }
                     $title = strip_tags($title);
@@ -4599,11 +4595,11 @@ class Quiz_Maker_Admin
         if($change_title === null){
             $change_title = $admin_title;
         }
-        
+
         return $change_title;
 
     }
-    
+
     // Mailchimp - Get mailchimp lists
     public function ays_get_mailchimp_lists($username, $api_key){
         error_reporting(0);
@@ -4617,9 +4613,9 @@ class Quiz_Maker_Admin
                 'total_items' => 0
             );
         }
-        
+
         $api_prefix = explode("-",$api_key)[1];
-        
+
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
@@ -4650,7 +4646,7 @@ class Quiz_Maker_Admin
             return json_decode($response, true);
         }
     }
-    
+
     // Mailchimp - Get mailchimp list
     public static function ays_get_mailchimp_list($username, $api_key, $list_id){
         error_reporting(0);
@@ -4890,7 +4886,7 @@ class Quiz_Maker_Admin
 			return json_decode($response, true);
 		}
 	}
-    
+
     // EXPORT FILTERS
     public function ays_show_filters(){
         error_reporting(0);
@@ -4903,7 +4899,7 @@ class Quiz_Maker_Admin
         $this->current_user_can_edit = Quiz_Maker_Data::quiz_maker_capabilities_for_editing();
 
         if (isset($_REQUEST['action']) && $_REQUEST['action'] == 'ays_show_filters') {
-            
+
             $user_sql = "SELECT
                     $results_table.user_id,
                     {$db_prefix}users.display_name
@@ -4912,7 +4908,7 @@ class Quiz_Maker_Admin
                     ON $results_table.user_id = {$db_prefix}users.ID
                 GROUP BY
                     $results_table.user_id";
-            
+
             if( ! $this->current_user_can_edit ){
                 $user_sql = "SELECT
                         r.user_id,
@@ -5027,7 +5023,7 @@ class Quiz_Maker_Admin
             wp_die();
         }
     }
-    
+
     // EXPORT FILTERS
     public function ays_show_questions_filters(){
         error_reporting(0);
@@ -5146,7 +5142,7 @@ class Quiz_Maker_Admin
         $capability = $this->quiz_maker_capabilities();
         if( current_user_can( $capability ) ){
             wp_add_dashboard_widget(
-                'quiz-maker', 
+                'quiz-maker',
                 __( 'Quiz Maker Status', $this->plugin_name ),
                 array( $this, 'quiz_maker_dashboard_widget' )
             );
@@ -5154,23 +5150,23 @@ class Quiz_Maker_Admin
             // Globalize the metaboxes array, this holds all the widgets for wp-admin
             global $wp_meta_boxes;
 
-            // Get the regular dashboard widgets array 
+            // Get the regular dashboard widgets array
             // (which has our new widget already but at the end)
             $normal_dashboard = $wp_meta_boxes['dashboard']['normal']['core'];
 
             // Backup and delete our new dashboard widget from the end of the array
-            $example_widget_backup = array( 
-                'quiz-maker' => $normal_dashboard['quiz-maker'] 
+            $example_widget_backup = array(
+                'quiz-maker' => $normal_dashboard['quiz-maker']
             );
             unset( $normal_dashboard['example_dashboard_widget'] );
 
             // Merge the two arrays together so our widget is at the beginning
             $sorted_dashboard = array_merge( $example_widget_backup, $normal_dashboard );
 
-            // Save the sorted array back into the original metaboxes 
+            // Save the sorted array back into the original metaboxes
             $wp_meta_boxes['dashboard']['normal']['core'] = $sorted_dashboard;
         }
-    } 
+    }
 
     /**
      * Create the function to output the contents of our Dashboard Widget.
@@ -5180,11 +5176,11 @@ class Quiz_Maker_Admin
         $questions_count = Questions_List_Table::record_count_for_dashboard();
         $quizzes_count = Quizes_List_Table::record_count();
         $results_count = Results_List_Table::unread_records_count();
-        
+
         $questions_label = intval($questions_count) == 1 ? __( "question", $this->plugin_name ) : __( "questions", $this->plugin_name );
         $quizzes_label = intval($quizzes_count) == 1 ? __( "quiz", $this->plugin_name ) : __( "quizzes", $this->plugin_name );
         $results_label = intval($results_count) == 1 ? __( "new result", $this->plugin_name ) : __( "new results", $this->plugin_name );
-        
+
         // Display whatever it is you want to show.
         ?>
         <ul class="ays_quiz_maker_dashboard_widget">
@@ -5221,7 +5217,7 @@ class Quiz_Maker_Admin
         </div>
     <?php
     }
-    
+
     public static function ays_query_string($remove_items){
         $query_string = $_SERVER['QUERY_STRING'];
         $query_items = explode( "&", $query_string );
@@ -5234,15 +5230,15 @@ class Quiz_Maker_Admin
             }
         }
         return implode( "&", $query_items );
-    }    
-    
+    }
+
     public function quiz_maker_admin_footer(){
         if(isset($_REQUEST['page'])){
             if(false !== strpos($_REQUEST['page'], $this->plugin_name)){
                 ?>
                 <p style="font-size:13px;text-align:center;font-style:italic;">
                     <span style="margin-left:0px;margin-right:10px;" class="ays_heart_beat"><i class="ays_fa ays_fa_heart_o animated"></i></span>
-                    <span><?php echo __( "If you love our plugin, please do big favor and rate us on", $this->plugin_name); ?></span> 
+                    <span><?php echo __( "If you love our plugin, please do big favor and rate us on", $this->plugin_name); ?></span>
                     <!--<a target="_blank" href='https://bit.ly/2m4Cya8'>WordPress.org</a>-->
                     <a target="_blank" href='https://wordpress.org/support/plugin/quiz-maker/reviews/?rate=5#new-post'>WordPress.org</a>
                     <span class="ays_heart_beat"><i class="ays_fa ays_fa_heart_o animated"></i></span>
@@ -5251,7 +5247,7 @@ class Quiz_Maker_Admin
             }
         }
     }
-    
+
     /**
      * Check if Block Editor is active.
      * Must only be used after plugins_loaded action is fired.
