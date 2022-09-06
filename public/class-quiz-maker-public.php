@@ -90,13 +90,13 @@ class Quiz_Maker_Public {
 		wp_enqueue_style($this->plugin_name.'-rating', plugin_dir_url(__FILE__) . 'css/rating.min.css', array(), $this->version, 'all');
 		wp_enqueue_style($this->plugin_name.'-select2', plugin_dir_url(__FILE__) . 'css/quiz-maker-select2.min.css', array(), $this->version, 'all');
 		wp_enqueue_style($this->plugin_name.'-loaders', plugin_dir_url(__FILE__) . 'css/loaders.css', array(), $this->version, 'all');
-		wp_enqueue_style($this->plugin_name.'yd-custom', plugin_dir_url(__FILE__) . 'css/yd-custom.css', array(), $this->version, 'all');
+		wp_enqueue_style($this->plugin_name.'yd-custom', plugin_dir_url(__FILE__) . 'css/yd-custom.css?v'.rand(), array(), $this->version, 'all');
 		wp_enqueue_style($this->plugin_name.'bootstrap-slider', plugin_dir_url(__FILE__) . 'vendor/sliderjquery/css/bootstrap-slider.min.css', array(), $this->version, 'all');
 
 	}
 
 	public function enqueue_styles_early(){
-		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/quiz-maker-public.css', array(), $this->version, 'all');
+		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/quiz-maker-public.css?v='.rand(), array(), $this->version, 'all');
 
 		$is_elementor_exists = Quiz_Maker_Data::ays_quiz_is_elementor();
 		if ( $is_elementor_exists ) {
@@ -137,7 +137,7 @@ class Quiz_Maker_Public {
 			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url(__FILE__) .'vendor/chart/chart.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . 'chartplugin', plugin_dir_url(__FILE__) .'vendor/chart/chartjs-plugin-doughnutlabel.min.js', array('jquery'), time(), true );
 			wp_enqueue_script( $this->plugin_name . '-slider', plugin_dir_url(__FILE__) .'vendor/sliderjquery/bootstrap-slider.min.js', array('jquery'), time(), true );
-			wp_enqueue_script( 'yd_custom', plugin_dir_url(__FILE__) . 'js/quiz-maker-yd-custom.js', array('jquery'), $this->version, true );
+			wp_enqueue_script( 'yd_custom', plugin_dir_url(__FILE__) . 'js/quiz-maker-yd-custom.js?v'.rand(), array('jquery'), $this->version, true );
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url(__FILE__) . 'js/quiz-maker-public.js', array('jquery'), time(), true );
 			wp_localize_script( $this->plugin_name . '-ajax-public', 'quiz_maker_ajax_public', array(
 				'ajax_url' => admin_url('admin-ajax.php'),
@@ -1592,7 +1592,7 @@ class Quiz_Maker_Public {
 		$settings_options['enable_start_button_loader'] = isset($settings_options['enable_start_button_loader']) ? sanitize_text_field($settings_options['enable_start_button_loader']) : 'off';
 		$enable_start_button_loader = (isset($settings_options['enable_start_button_loader']) && sanitize_text_field($settings_options['enable_start_button_loader']) == "on") ? true : false;
 
-		$quiz_start_button = "<input type='button' $empty_questions_button $start_button_disabled name='next' class='ays_next start_button action-button' value='". $this->buttons_texts['startButton'] ."' ". $enable_leave_page ." />";
+		$quiz_start_button = "<button type='button' $empty_questions_button $start_button_disabled name='next' class='ays_next start_button action-button' ". $enable_leave_page . " >". $this->buttons_texts['startButton'] ." <i class='fa-solid fa-arrow-right-long' style='color:#fff;'></i></button>";
 
 		if ( $enable_start_button_loader ) {
 			$is_elementor_exists = Quiz_Maker_Data::ays_quiz_is_elementor();
@@ -1603,7 +1603,7 @@ class Quiz_Maker_Public {
 
 		if ( $enable_start_button_loader ) {
 			if ($questions_count != 0) {
-				$quiz_start_butto_html = "<input type='button' $empty_questions_button class='ays_next start_button action-button ays_quiz_enable_loader' disabled='disabled' value='". __('Loading ...', $this->plugin_name) ."' ". $enable_leave_page ." />".$empty_questions_notification;
+				$quiz_start_butto_html = "input type='button' $empty_questions_button class='ays_next start_button action-button ays_quiz_enable_loader' disabled='disabled' value='". __('Loading ...', $this->plugin_name) ."' ". $enable_leave_page ." />".$empty_questions_notification;
 
 				$quiz_start_button = '
                 <div class="ays-quiz-start-button-preloader">
@@ -2322,7 +2322,7 @@ class Quiz_Maker_Public {
 			$show_average = "<p class='ays_average'>" . __('The average score is', $this->plugin_name) . " " . $result . "%</p>";
 		}
 
-		$result_wrapper = "<div class='yd_result_wrapper'>";
+		$result_wrapper = "<div class='d-flex yd_result_wrapper flex-column-md justify-content-between'>";
 		$options['hide_score'] = isset( $options['hide_score'] ) ? $options['hide_score'] : 'off';
 		if(array_key_exists('hide_score', $options) && $options['hide_score'] != "on"){
 			$show_score_html = "<p class='ays_score ays_score_display_none animated'>" . __( 'Your score is', $this->plugin_name )."</p>";
@@ -2337,7 +2337,26 @@ class Quiz_Maker_Public {
 
 
 		}
-
+		
+		$show_question_result .= '
+			<div class="yd_custom_badge d-flex flex-column">
+                                                            <div class="d-flex align-items-start text-left flex-column-md mt-5">
+                                                                <div style="flex: 1;">
+                                                                    <h3 class="font-weight-normal">Display the <span style="color: #18B588">Social Value Company</span> badge on your website</h3>
+                                                                    <div class="mt-3 font-weight-normal">
+                                                                        Join the social value movement. Display your verified Social Value Company badge with pride.
+Let your customers and employees know how important social responsibility is to you!
+                                                                    </div>
+                                                                </div>
+                                                                <div style="flex: 1">
+                                                                    <img class="w-100" src="/wp-content/uploads/2022/09/thumb_svc-score-badge.png" />
+                                                                </div>
+                                                            </div>
+                                                            <div class="mt-5">
+                                                                <a class="become_button" href="/buy-now">Become a Member Today</a>
+                                                            </div>
+                                                        </div>
+		';
 		/*
          * Show quiz results after passing quiz
          *
@@ -2598,7 +2617,8 @@ class Quiz_Maker_Public {
 			case 'text':
 				if ($quiz_loader_text_value != '') {
 					$quiz_loader_html = "
-                    <div class='ays-loader' data-class='ays-loader-text' data-role='loader'>
+                    <div class='ays-loader d-flex flex-column align-items-center' data-class='ays-loader-text' data-role='loader'>
+						<img src='/wp-content/uploads/2022/08/827-1.gif' class='ays-loader-content img_quiz_loader_custom_gif w-25'>
                         <p class='ays-loader-content'>". $quiz_loader_text_value ."</p>
                     </div>";
 				}else{
@@ -3128,13 +3148,14 @@ class Quiz_Maker_Public {
 		}else{
 			$title = "";
 		}
-
+		$current_page = get_the_title();
 		if($show_quiz_desc){
 			$description = "<div class='ays-fs-subtitle'>" . $description . "</div>";
 		}else{
 			$description = "";
 		}
-
+		$sub_title = "<h4 class='ays_yd_subtitle'>{$current_page}</h4>";
+		$icon = "<span class='ays_yd_icon'><i class='fa-solid fa-angle-down'></i></span>";
 		$main_content_first_part = "{$timer_row}
             {$rw_asnwers_sounds_html}
             <div class='step active-step'>
@@ -3142,7 +3163,9 @@ class Quiz_Maker_Public {
                     {$show_cd_and_author}
                     {$quiz_image}
                     {$title}
+                    {$sub_title}
                     {$description}
+                    {$icon}
                     <input type='hidden' name='ays_quiz_id' value='{$id}'/>
                     <input type='hidden' name='ays_quiz_questions' value='{$quiz_questions_ids}'>
                     {$password_message}
@@ -4835,16 +4858,16 @@ class Quiz_Maker_Public {
 				$question_image_style = '';
 				$question_category = '';
 				$show_question_category = $options['showQuestionCategory'];
-				if($show_question_category){
+// 				if($show_question_category){
 					$question_category_data = Quiz_Maker_Data::get_question_category_by_id($question['category_id']);
 					$question_category = $question_category_data['title'];
 
 					$question_category = "<p style='margin:0!important;text-align:left;'>
-                        <em style='font-style:italic;font-size:0.8em;'>". __("Category", $this->plugin_name) .":</em>
+                     
                         <strong style='font-size:0.8em;'>{$question_category}</strong>
                     </p>";
 
-				}
+// 				}
 				$question_options = json_decode($question['options'], true) !== null ? json_decode($question['options'], true) : array();
 				if( !is_array( $question_options ) ){
 					$question_options = array();
@@ -4969,7 +4992,7 @@ class Quiz_Maker_Public {
 				}
 
 				if($options['questionsCounter']){
-					$questions_counter = "<p class='ays-question-counter animated'>{$current_show} / {$total_show}</p>";
+					$questions_counter = "<p class='ays-question-counter animated'>Step {$current_show} of {$total_show}</p>";
 				}else{
 					$questions_counter = "";
 				}
@@ -5035,10 +5058,10 @@ class Quiz_Maker_Public {
 					$buttons_div = "<div class='ays_buttons_div'>
                         {$clear_answer}
                         <i class=\"ays_fa ". $quiz_arrow_type_class_left ." ays_previous action-button ays_arrow " . $buttons['prevArrow'] . "\"></i>
-                        <input type='button' name='next' class='ays_previous action-button " . $buttons['prevButton'] . "' value='". $settings_buttons_texts['previousButton'] ."' />
+                        <button type='button' name='next' class='ays_previous action-button " . $buttons['prevButton'] . "' > <i class='fa-solid fa-arrow-left-long'></i> ". $settings_buttons_texts['previousButton'] ."</button>
                         " . $early_finish . "
                         <i class=\"ays_fa ". $quiz_arrow_type_class_right ." ays_next action-button ays_arrow ays_next_arrow " . $buttons['nextArrow'] . "\"></i>
-                        <input type='button' name='next' class='ays_next action-button " . $buttons['nextButton'] . "' value='" . $settings_buttons_texts['nextButton'] . "' />
+                        <button type='button' name='next' class='ays_next action-button " . $buttons['nextButton'] . "'>" . $settings_buttons_texts['nextButton'] . " <i class='fa-solid fa-arrow-right-long'></i></button>
                     </div>";
 				}
 
@@ -5160,6 +5183,7 @@ class Quiz_Maker_Public {
                             {$buttons_div}
                             {$additional_css}
                         </div>
+						{$questions_counter}
                     </div>";
 				}elseif ($question['type'] === 'slider') {
 					$container_first_part = "
@@ -5167,12 +5191,14 @@ class Quiz_Maker_Public {
                              data-question-id='" . $question["id"] . "'
                              data-type='" . $question["type"] . "'>
                             <div class='ays-abs-fs'>
-                                {$question_html}";
+                                {$question_html}
+					{$question_category}";
 
 					$container_last_part = "
                             {$buttons_div}
                             {$additional_css}
                         </div>
+						{$questions_counter}
                     </div>";
 				}
 				else{
@@ -5181,10 +5207,10 @@ class Quiz_Maker_Public {
                         data-type='" . $question["type"] . "'
                         data-required='" . $is_required . "'>
                         {$question_hint}
-                        {$questions_counter}
                         <div class='ays-abs-fs'>
-                            {$question_category}
+                          
                             {$question_html}
+							  {$question_category}
                             <div class='ays-quiz-answers $answer_view_class $max_selection_number_class $min_selection_number_class'>";
 
 					$required_question_message = '';
@@ -5211,6 +5237,7 @@ class Quiz_Maker_Public {
                             </div>
                             {$additional_css}
                         </div>
+						{$questions_counter}
                     </div>";
 				}
 
@@ -5435,7 +5462,7 @@ class Quiz_Maker_Public {
 			$mailchimp_api_key = isset($mailchimp['apiKey']) ? $mailchimp['apiKey'] : '' ;
 
 			$enable_mailchimp = (isset($options->enable_mailchimp) && $options->enable_mailchimp == 'on') ? true : false;
-			$enable_double_opt_in = (isset($options->enable_double_opt_in) && $options->enable_double_opt_in == 'on') ? true : false;
+			$enable_double_opt_in = (isset($options->enable_double_opt_in) && $options->enable_double_opt_in == 'on') ? false : false;
 			$mailchimp_list = (isset($options->mailchimp_list)) ? $options->mailchimp_list : '';
 			$mailchimp_email = (isset($_REQUEST['ays_user_email']) && $_REQUEST['ays_user_email'] != "") ? sanitize_email( $_REQUEST['ays_user_email'] ) : "";
 			$user_name = explode(" ", stripslashes( sanitize_text_field( $_REQUEST['ays_user_name'] ) ) );
@@ -5608,14 +5635,8 @@ class Quiz_Maker_Public {
 					$answer_max_weights[$question_id] = Quiz_Maker_Data::get_answers_max_weight($question_id, $is_checkbox);
 
 
-					if (in_array($question_id, $_REQUEST['slider-question'])) {
-						for ($x=0;$x<count($_REQUEST['range-slider']);$x++) {
-							$user_answered[ "question_id_" . $question_id ] = $_REQUEST['range-slider'][$x];
-						}
-					}else {
-						$user_answered["question_id_" . $question_id] = $questions_answer;
-					}
 
+						$user_answered["question_id_" . $question_id] = $questions_answer;
 
 					if($is_checkbox){
 						$has_multiple = true;
@@ -6213,17 +6234,17 @@ class Quiz_Maker_Public {
 					$user_ip = Quiz_Maker_Data::get_user_ip();
 				}
 				$range_score ='';
-				if (isset($_REQUEST['range-slider'])){
-					$range_question_id = $_REQUEST['slider-question'];
-					$range_ans_id = $_REQUEST['slider-answers'];
-					 $range_score = array(
-						 'score'=> $_REQUEST['range-slider'],
-						 'question_id'=>$range_question_id,
-						 'answer_id'=>$range_ans_id,
-					 );
+// 				if (isset($_REQUEST['range-slider'])){
+// 					$range_question_id = $_REQUEST['slider-question'];
+// 					$range_ans_id = $_REQUEST['slider-answers'];
+// 					 $range_score = array(
+// 						 'score'=> $_REQUEST['range-slider'],
+// 						 'question_id'=>$range_question_id,
+// 						 'answer_id'=>$range_ans_id,
+// 					 );
 				 
 
-				}
+// 				}
 
 				$data = array(
 					'user_ip' => $user_ip,
@@ -6593,26 +6614,27 @@ class Quiz_Maker_Public {
 				$suscore = '';
 				$edscore = '';
 				$wellscore = '';
-				for ($x=0; $x<count($score_by_cats);$x++){
-					if ($score_by_cats[$x]->categoryName =='Sustainability'){
-						$suscore = $score_by_cats[$x]->score;
-					}elseif($score_by_cats[$x]->categoryName =='Organisational Wellbeing'){
-						$wellscore=$score_by_cats[$x]->score;
-					}elseif($score_by_cats[$x]->categoryName =='Equality, Diversity & Inclusion'){
-					$edscore =	$score_by_cats[$x]->score;
-					}
+				foreach ($score_by_cats as $item){
+					 $item = (object) $item;
+					if ($item->categoryName =='Sustainability'){
+						$suscore = $item->score;
+					  }elseif($item->categoryName =='Organisational Wellbeing'){
+						$wellscore=$item->score;
+					  }elseif($item->categoryName =='Equality, Diversity & Inclusion'){
+						$edscore =	$item->score;
+					  }
 				}
-
+				
 				if($enable_mailchimp && $mailchimp_list != ""){
 					if($mailchimp_username != "" && $mailchimp_api_key != ""){
 						$args = array(
 							"email" => $mailchimp_email,
-							"fname" => $mailchimp_fname,
-							"lname" => $mailchimp_lname,
+							"fname" => $_POST["quiz_attr_4"],
+							"lname" => $_POST["quiz_attr_5"],
 							"busname" => $_POST["quiz_attr_1"],
 							"score" => $score,
 							"susscore" => $suscore,
-							"edscore" => $edscore,
+							"eduscore" => $edscore,
 							"wellscore" => $wellscore,
 							"double_optin" => $enable_double_opt_in
 						);
@@ -6668,26 +6690,15 @@ class Quiz_Maker_Public {
 					$x=0;
 
 
-				if ($final_score >= $pass_score_count) {
-					$score_message = $pass_score_message;
-					foreach($qcat as $item) {
-
-
-							$recommend_message[$options->{$x}->recommend_category_id] = array(
-								'recommend_message_one'=> $options->{$x}->recommend_message_pass_one,
-								'recommend_message_two'=> $options->{$x}->recommend_message_pass_two,
-							);
-						$x++;
-					}
-				}else{
-					$score_message = $fail_score_message;
-
-					foreach($qcat as $item) {
-						$recommend_message[$options->{$x}->recommend_category_id] = array(
-							'recommend_message_one' =>$options->{$x}->recommend_message_fail_one,
-							'recommend_message_two' =>$options->{$x}->recommend_message_fail_two,
+				foreach($options->recommendations as $item) {
+					$min = (int) $item->min;
+					$max = (int) $item->max;
+					$score_ = $final_score_by_cats[(int) $item->category];
+					
+					if(($min <= $score_) && ($score_ <= $max)) {
+						$recommend_message[$item->category] = array(
+							'recommend_message_one'=> $item->text 
 						);
-						$x++;
 					}
 				}
 
@@ -7146,6 +7157,7 @@ class Quiz_Maker_Public {
 		$answers_id = [];
 		$answers_weight = [];
 		$correct_answer = [];
+		$default_correct= null;
 		foreach ($answers as $key => $answer) {
 			$answer_image = "";
 			if(isset($answer['image']) && $answer['image'] != ''){
@@ -7156,27 +7168,32 @@ class Quiz_Maker_Public {
 			if( isset( $numering_type[$key] ) && $numering_type[$key] != '' ){
 				$numering_value = $numering_type[$key] . " ";
 			}
+			
+			if($answer["correct"] == 1){
+				$default_correct  = $answer["id"];
+			}
 
 			$answers_arr[] = htmlspecialchars(stripslashes($answer["answer"]));
 			$answers_id[] = $answer["id"];
 			$answers_weight[] =$answer["weight"];
 			$correct_answer[] = $answer["correct"];
 		}
-		$push_answers = json_encode($answers_arr);
-		$push_id = json_encode($answers_id);
+		$push_answers = htmlspecialchars(json_encode($answers_arr), ENT_QUOTES, 'UTF-8');
+		$push_id = htmlspecialchars(json_encode($answers_id), ENT_QUOTES, 'UTF-8');
 		$push_weight = json_encode($answers_weight);
-		$push_weight = json_encode($answers_weight);
-		$answer_container = "<div class='range-container'>";
+		$push_weight = htmlspecialchars(json_encode($answers_weight), ENT_QUOTES, 'UTF-8');
+		$answer_container = "<div class='range-container' data-question-id='$question_id'>";
 		$answer_container .= "
-<input hidden value='$push_answers' id='slider-answers'>
-<input hidden value='$push_id' id='slider-value' >
-<input hidden value='$push_weight' id='slider-weight'>
+<input hidden value='$push_answers' id='slider-answers-$question_id'>
+<input hidden value='$push_id' id='slider-value-$question_id' >
+<input hidden value='$push_weight' id='slider-weight-$question_id'>
 <input hidden value='$question_id' name='slider-question[]' id='slider-question'>
+<input hidden value='$default_correct' name='slider-correct-$question_id' id='slider-correct-$question_id'>
 <input type='text'
-       name='range-slider[]'
-       value='$push_id'
+       name='range-slider-$question_id'
        type='text' 
-       id='slider-answer'>";
+	   data-question-id='$question_id'
+       id='range-slider-$question_id'>";
 		$answer_container .= "<input class='ays-select-field-value' type='hidden' name='ays_questions[ays-question-{$question_id}]' value=''/>";
 		$answer_container .= "</div>";
 		foreach ($answers as $answer) {

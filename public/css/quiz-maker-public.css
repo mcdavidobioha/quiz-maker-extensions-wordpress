@@ -9,6 +9,13 @@
     padding: 0 10px;
     margin: 1em 0;
 }
+.ays_quiz_results_page .grid-item p {
+	padding: unset !important;
+	border-bottom: unset !important;
+}
+.ays_quiz_results_page .cat-tabs {
+	padding: 70px 0 0 0 !important;
+}
 .ays-quiz-container section.ays_quiz_redirection_timer_container,
 .ays-quiz-container section.ays_quiz_timer_container {
     padding-top: 5px;
@@ -53,6 +60,7 @@
     max-width: 100%;
     margin: 0!important;
     letter-spacing: unset;
+	min-width: unset !important
 }
 .ays-quiz-answers .ays-field input~label.ays_answer_image_label[for^="ays-answer-"] {
     line-height: 0 !important;
@@ -179,8 +187,12 @@ form[id^="ays_finish_quiz_"] {
 	width: 100%;
 	position: relative;
     padding-top: 45px;
+	flex-flow: column;
 }
 
+.ays-question-counter{
+	color: var(--default--color) !important
+}
 [id^="ays_finish_quiz_"] > div.step:first-of-type {
     background-color: transparent !important;
     border: none !important;
@@ -190,6 +202,7 @@ form[id^="ays_finish_quiz_"] {
 }
 [id^="ays_finish_quiz_"] > div.step.ays_thank_you_fs .ays-abs-fs.ays-end-page {
     margin-top: 0px !important;
+	box-shadow: unset !important;
 }
 
 [id^="ays_finish_quiz_"] div.step div.ays-image-question-img{
@@ -224,7 +237,7 @@ form[id^="ays_finish_quiz_"] {
 	padding: 15px;
 	border: 1px solid #ccc;
 	border-radius: 3px!important;
-	margin-bottom: 10px;
+	margin: 0 10px;
 	width: 100%;
 	box-sizing: border-box;
 	color: #2C3E50;
@@ -275,6 +288,7 @@ div.ays-quiz-container[id^="ays-quiz-container-"] .information_form label[for^="
     text-align: left;
     display: block;
     cursor: pointer;
+	margin: 10px 0;
 }
 
 /*buttons*/
@@ -725,14 +739,6 @@ div.ays-quiz-container[id^="ays-quiz-container-"] .ays-share-btn {
 }
 .ays-share-btn .ays-share-btn-text {
 	padding-left: 2px;
-}
-
-.ays-question-counter{
-	position: absolute;
-	right: 8px;
-	top: 0px;
-	color: rgba(0,0,0,.6);
-    margin: 1em 0;
 }
 
 .ays-answer-image:hover{
@@ -2253,10 +2259,10 @@ div[id^="ays-quiz-container-"] div.ays-questions-container .ays-woo-product-bloc
 
 /*For Attribute type checkbox AV*/
 .ays_checkbox_for_label {
-    padding: 13px 15px;
-    border: 1px solid #ccc;
+/*     padding: 13px 15px; */
+/*     border: 1px solid #ccc; */
     border-radius: 3px !important;
-    margin-bottom: 10px;
+    margin-top: 10px;
     box-sizing: border-box;
     color: #2C3E50;
     font-size: 13px;
@@ -3550,3 +3556,6 @@ div.ays-quiz-container[id^="ays-quiz-container-"] {
 
 /*Custom*/
 
+[id*=ays-quiz-container-] .ays-form-title p {
+    color: #000 !important;
+}

@@ -1,33 +1,36 @@
 (function ($) {
-    let answers = $('#slider-answers').val(), id = JSON.parse(document.querySelector('#slider-value').value), weight = JSON.parse(document.querySelector('#slider-weight').value), parseId= id=>id.map(Number)
-    let parent = $('.ays-quiz-container');
-    let quizId = parent.find('input[name="ays_quiz_id"]').val();
-    let form = parent.find('form');
+	
+	$('.step').each((index, value) => {
+		const questionid = $(value).find('.range-container').attr('data-question-id');
+		const defaultValue = $(value).find(`#slider-correct-${questionid}`).val();
+		const ele = document.querySelector(`#range-slider-${questionid}`);
+		const answers = $(value).find(`#slider-value-${questionid}`);
+		
+		if(answers.length) {
+			let answersId = JSON.parse(answers.val());
+			let values = Array.from(Array(answersId.length).keys());
+			let slider = new Slider(ele, {
+				ticks: values,
+				ticks_labels: JSON.parse($(value).find(`#slider-answers-${questionid}`).val()),
+				ticks_snap_bounds: 0,
+				value: values[answersId.indexOf(defaultValue)],
+				ticks_tooltip: false,
+				tooltip:  'hide'
+			});
+			$(`input[name*=ays-question-${questionid}]`).val(defaultValue);
+			// listen update on range slide
+			slider.on('slideStop', function(event) {
+				setSliderValue(questionid, ele.dataset.value);
+			});
+		}
+		
+	});
 
-    const endScore = document.createElement('input')
-    endScore.setAttribute('type', 'hidden')
-
-
-    let selector = document.querySelectorAll("#slider-answer");
-
-    selector.forEach((value, index)=>{
-        let slider = new Slider(value, {
-
-            selection: 'before',
-            step: 1,
-            enabled: true,
-            range: true,
-            focus: true,
-            ticks: parseId(weight),
-            ticks_labels: JSON.parse(answers),
-            ticks_snap_bounds: 0,
-            ticks_positions: [25, 50, 75, 100],
-
-        })
-        slider.setValue(parseId(id))
-
-
-    })
-
+	function setSliderValue(questionid, value) {
+		const answers = $(`#slider-value-${questionid}`);
+		const answersId = JSON.parse(answers.val());
+		const values = Array.from(Array(answersId.length).keys());;
+		$(`input[name*=ays-question-${questionid}]`).val(answersId[values.indexOf(parseInt(value, 10))]);
+	}
 
 })( jQuery )

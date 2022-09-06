@@ -230,7 +230,6 @@
             var aysQuestionCountPerPage = $(this).parents('form').find('.ays_question_count_per_page');
             var next_sibilings_count = aysQuestionCountPerPage.length > 0 ? parseInt(aysQuestionCountPerPage.val()) : null;
 
-            console.log(aysQuestionCountPerPage.val())
             if (!$(this).hasClass('ays-quiz-after-timer-end')) {
                 if (isRequiredQuestion === true && next_sibilings_count !== null) {
                     ays_quiz_is_question_required(ays_quiz_container.find('.step'));
@@ -790,9 +789,6 @@
                 dataType: 'json',
                 data: data,
                 success: function (response) {
-                    console.log(this.data)
-                    console.log(this.url)
-                    console.log(response)
                     if (response.status === true) {
                         doQuizResult(response, form, myOptions);
                     } else if (response.status === false && typeof response.flag !== 'undefined' && response.flag === false) {
@@ -935,7 +931,6 @@
     }
 
     function doQuizResult(response, form, myOptions) {
-        console.log(form, response, myOptions)
         var hideQuizBGImage = form.parents('.ays-quiz-container').data('hideBgImage');
         var QuizBGGragient = form.parents('.ays-quiz-container').data('bgGradient');
         if (hideQuizBGImage) {
@@ -1098,113 +1093,210 @@
         /*For New Question Category Display*/
         function buildPiechart(id, type = 'pie', data = {}, config = {}) {
 
-      return new Chart(id, {
+       let chart = new Chart(id, {
                 type: type,
                 data: data,
                 options: config
 
             });
-
+chart.canvas.parentNode.style.width = '100%';
         }
         form.find('div.ays_company').html(`<h2 class=''>${response.company}</h2>`)
         form.find('div.ays_score_message_extended').html(`<h3 class='cat_score_title_avg'>Overall Social Value Score</h3>`)
-        form.find('div.ays_message_extended').html(`You are awesome! Your overall score is ${quizScore} /100. This ranks you among the top scoring SME's in the country. There is however some room for improvement. See our recommendations for you below `)
-            var cat_score = response.scoreMessageByCategory,
-                tab = `<div class="tabs-container"><div class="tabs-block"><div class="tabs">`,
-                recommend_message = response.recommendMessage
+		form.find('div.ays_message_extended').html(`You are awesome! Your overall score is ${quizScore}/100. `);
 
-            for (let x in cat_score) {
-                var active = (x === 1) ? "active" : "", newscscore = cat_score[x].score,
-                    clean_percent_score = (response.displayScore === "by_percentage") ? parseInt(newscscore) : newscscore
-                tab += `<input type="radio" name="tabs" id="tab${x}" checked="${active}" />
-							<label for="tab${x}">${cat_score[x].categoryName}</label>`
-                tab += `<div class="tab ">
-<div class="grid-wrapper">
-<div class="grid-item">`
+        let cat_score = response.scoreMessageByCategory;
+		let tab = `
+            <div class="d-flex flex-column-md">
+                <div class="d-flex flex-column align-items-start" style="flex: 1">
+                    <h3>Your Sector Scores</h3>
+                    <div class="mb-3">Below is a breakdown of how well you scored in each section</div>
+                    [category_progress]
+                </div>
+                <div class="chart-container" style="flex: 1">
+                    <canvas id="spider-chart"></canvas>
+                </div>
+            </div>
+            <div class="tab">
+                <div class="grid-wrapper" style="padding: 0">
+                    <div class="grid-item">
+                        [category_recommended] 
+                    </div>
+                </div>
+            </div>
+        `, 
+		recommend_message = response.recommendMessage;
+		
+		let index = 0;
+        let catProgress = '';
+        let catRecommended = '';
+        let catNames = [];
+        let catScores = [];
+        let catColors = ['#7f359c', '#1d7942', '#2485ae'];
+		
+        for (let x in cat_score) {
 
-                tab += `<h3 class="cat_score_title">Overall ${cat_score[x].categoryName} Score</h3>
-<p>You are awesome! Your overall score is ${clean_percent_score} /100. This ranks you among the top scoring SME's in the country. There is however some room for improvement. See our recommendations for you below </p>`
-                tab += `<h4 class="recommend_title">Recommendation 1</h4>
-<p>${recommend_message[x].recommend_message_one}</p>
-<br>
-<h4 class="recommend_title">Recommendation 2</h4>
-<p>${recommend_message[x].recommend_message_two}</p>`
-                tab += `</div>
-<div class="grid-item chart-container"><canvas id="cat_total_score${x}"></canvas></div>
-</div></div>`
+            var newscscore = cat_score[x].score,
+            clean_percent_score = (response.displayScore === "by_percentage") ? parseInt(newscscore) : newscscore;
 
-                //chart data & config
+            catNames.push(cat_score[x].categoryName);
+            catScores.push(clean_percent_score);
+            
+            catProgress += `
+                <span class="my-2 font-weight-normal">${cat_score[x].categoryName}</span>
+                <div class="d-flex w-100">
+                    <div class="progress">
+                        <div class="bar" data-value="${clean_percent_score}" style="background: ${catColors[index]}">
+                        </div>
+                    </div>
+                    <span class="font-weight-normal m-1">${clean_percent_score}%</span>
+                </div>
+            `;
 
-                let  score_total = 100, config = {
-                        plugins: {
-                            doughnutlabel: {
-                                labels: [
-                                    {
-                                        text: clean_percent_score,
-                                        font: {
-                                            size: '50'
-                                        }
-                                    },
-                                ]
-                            }
-                        }
-                    },
-                    data = {
-                        labels: [
-                            `${cat_score[x].categoryName} Score`
-                        ],
-                        datasets: [{
-                            label:cat_score[x].categoryName,
-                            data: [clean_percent_score, score_total - clean_percent_score],
-                            backgroundColor: [
-                                'rgb(130, 54, 154)',
-                            ],
-                        }]
-                    };
-
-                setTimeout(() => {
-                    let score_chart = document.getElementById(`cat_total_score${x}`)
-                    buildPiechart(score_chart, 'doughnut', data, config)
-                }, 3000)
-
+            catRecommended += `
+                <h3 class="cat_score_title mt-5" style="color: ${catColors[index]}">${cat_score[x].categoryName} Score</h3>
+                <p>Your overall score is ${clean_percent_score}/100.</p>
+                <div class="d-flex justify-content-center flex-column-md">
+                    <div class="flex-column-md" style="flex: 1">
+            `;
+                
+            if(recommend_message[x]) {
+                catRecommended += `
+                        <h4 class="recommend_title">Recommendations</h4>
+                        <div class="d-flex flex-column">
+                            ${recommend_message[x].recommend_message_one}
+                        </div>
+                `;
             }
-            tab += `</div></div></div>`
-            //Average Score Chart
-            setTimeout(() => {
-                let score_chart = document.getElementById("ays_avg_score_chart"), score_total = 100
-                let data = {
-                    labels: [
-                        'Average Score'
-                    ],
-                    datasets: [{
-                        label: 'Average Score',
-                        data: [quizScore, score_total - quizScore],
-                        backgroundColor: [
-                            'rgb(24, 181, 136)'
+
+            catRecommended += `
+                    </div>
+                    <div class="flex-column-md" style="flex: 1">
+                        <div class="grid-item chart-container mt-2">
+                            <canvas id="cat_total_score${x}"></canvas>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            //chart data & config
+            let  score_total = 100, config = {
+                legend: {
+                    display: false,
+                },
+                plugins: {
+                    doughnutlabel: {
+                        labels: [
+                            {
+                                text: clean_percent_score,
+                                font: {
+                                    size: '50'
+                                }
+                            },
                         ]
-                    }]
-                }, config = {
-                    plugins: {
-                        doughnutlabel: {
-                            labels: [
-                                {
-                                    text: quizScore,
-                                    font: {
-                                        size: '40'
-                                    }
-                                },
-                            ]
-                        },
-                        labels: {
-                            display: false,
-                        }
                     }
                 }
+            },
+            data = {
+                labels: [
+                    `${cat_score[x].categoryName} Score`,
+                    ''
+                ],
+                datasets: [{
+                    label: cat_score[x].categoryName,
+                    data: [clean_percent_score, score_total - clean_percent_score],
+                    backgroundColor: [
+                        catColors[index],
+                    ],
+                }]
+            };
+
+            setTimeout(() => {
+                let score_chart = document.getElementById(`cat_total_score${x}`)
                 buildPiechart(score_chart, 'doughnut', data, config)
-            }, 3000)
+            }, 3000);
 
-            form.find('section.cat-tabs').html(tab)
+            index++;
+        }
 
+        tab = tab.split('[category_progress]').join(catProgress);
+        tab = tab.split('[category_recommended]').join(catRecommended);
+
+        //Average Score Chart
+        setTimeout(() => {
+            let score_total = 100
+            buildPiechart(document.getElementById("ays_avg_score_chart"), 'doughnut', {
+                labels: [
+                    'Correct',
+                    'Incorrect'
+                ],
+                datasets: [{
+                    data: [quizScore, score_total - quizScore],
+                    backgroundColor: [
+                        '#ffff68',
+                        '#b2dace'
+                    ],
+                    borderColor: '#18b588',
+                    borderWidth: '5'
+                }]
+            }, {
+                legend: {
+                    display: false
+                },
+                plugins: {
+                    doughnutlabel: {
+                        labels: [
+                            {
+                                text: quizScore,
+                                font: {
+                                    size: '40'
+                                },
+                                color: '#fff'
+                            },
+                        ]
+                    },
+                    labels: {
+                        display: false,
+                    }
+                }
+            });
+            buildPiechart(document.getElementById("spider-chart"), 'radar', {
+                labels: catNames,
+                datasets: [
+                    {
+                        label: 'Score',
+                        backgroundColor: 'rgba(198,228,226,0.5)',
+                        borderColor: 'rgba(198,228,226)',
+                        pointBackgroundColor: 'rgba(198,228,226)',
+                        data: catScores
+                    },
+                ]
+            }, {
+                scale: {
+                    gridLines: {
+                      circular: true
+                    },
+                    ticks: {
+                      beginAtZero: true
+                    },
+                },
+                elements: {
+                    line: {
+                        tension: 0.4
+                    }
+                },
+                legend: {
+                    display: false
+                }
+            })
+        }, 3000);
+
+        form.find('section.cat-tabs').html(tab);
+        $( ".bar" ).each(function() {
+            let percent = $(this).attr('data-value');
+        
+            $(this).animate({width: percent+'%' }, 2000);
+        });
 
         //Pass Message
         form.find('div.ays_message').fadeIn(500);
@@ -2077,6 +2169,8 @@
 
         return true;
     }
-
-
+    $(document).on('click', '.tabs label', function(e) {
+        $(this).next().find('canvas').attr('width', '100%');
+        $(this).next().find('canvas').attr('width', '100%');
+    });
 })(jQuery);

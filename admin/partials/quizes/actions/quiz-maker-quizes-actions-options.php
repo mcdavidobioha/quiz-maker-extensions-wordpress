@@ -515,7 +515,6 @@ if (isset($_POST['ays_submit']) || isset($_POST['ays_submit_top'])) {
 if (isset($_POST['ays_apply_top']) || isset($_POST['ays_apply'])) {
     $_POST["id"] = $id;
     $_POST['ays_change_type'] = 'apply';
-	var_dump($_POST);
     $this->quizes_obj->add_or_edit_quizes($_POST);
 }
 if (isset($_POST['ays_default'])) {

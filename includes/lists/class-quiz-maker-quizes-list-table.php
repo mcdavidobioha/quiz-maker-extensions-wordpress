@@ -280,7 +280,7 @@ class Quizes_List_Table extends WP_List_Table{
 	        $ays_recommend_message = [];
 	        $qcat = Quiz_Maker_Data::get_question_categories();
 	        $p=0;
-	        foreach($qcat as $item){
+	        foreach($data['recommendation'] as $item){
                $ays_recommend_message[] = array(
 	               "recommend_message_pass_one" => $data['ays_category_pass_recommend_one'.$p],
 	               "recommend_message_fail_one"=> $data['ays_category_fail_recommend_one'.$p],
@@ -291,7 +291,6 @@ class Quizes_List_Table extends WP_List_Table{
 
 		        $p++;
 	        }
-
 
             if( $id === null ){
                 $current_quiz = array();
@@ -1330,7 +1329,9 @@ class Quizes_List_Table extends WP_List_Table{
 				'spreadsheet_id'                => $spreadsheet_id,
 				'google_sheet_custom_fields'    => $google_sheet_custom_fields_old,
             );
-            $options = array_merge($options, $ays_recommend_message);
+            $options = array_merge($options, [
+				'recommendations' => $data['recommendation']
+			]);
 
             $options['quiz_attributes'] = $data['ays_quiz_attributes'];
             $options['quiz_attributes_active_order'] = $data['ays_quiz_attributes_active_order'];
@@ -1525,7 +1526,6 @@ class Quizes_List_Table extends WP_List_Table{
                 $quiz_id = $quiz_insert_id;
             }else{
                 $quiz_id = $id;
-                var_dump($options);
             }
 
             /*

@@ -445,7 +445,7 @@ class Quiz_Maker_Settings_Actions {
                 if(isset($data['ays_quiz_tab'])){
                     $tab = "&ays_quiz_tab=".$data['ays_quiz_tab'];
                 }
-                $url = admin_url('admin.php') . "?page=quiz-maker-settings" . $tab . '&status=' . $message . $del_stat;
+                $url = admin_url('admin.php') . "?page=quiz-maker-extended-settings" . $tab . '&status=' . $message . $del_stat;
                 wp_redirect( $url );
             }
         }
@@ -598,7 +598,7 @@ class Quiz_Maker_Settings_Actions {
         if($result){
             $tab = "&ays_quiz_tab=tab3";
             $message = "duration_updated";
-            $url = admin_url('admin.php') . "?page=quiz-maker-settings" . $tab . '&status=' . $message;
+            $url = admin_url('admin.php') . "?page=quiz-maker-extended-settings" . $tab . '&status=' . $message;
             wp_redirect( $url );
             exit;
         }

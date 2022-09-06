@@ -3421,8 +3421,6 @@ class Quiz_Maker_Admin
 
     public function ays_show_results(){
         global $wpdb;
-
-
         error_reporting(0);
         $results_table = $wpdb->prefix . "aysquiz_reports";
         $questions_table = $wpdb->prefix . "aysquiz_questions";
@@ -3430,11 +3428,12 @@ class Quiz_Maker_Admin
         if (isset($_REQUEST['action']) && $_REQUEST['action'] == 'ays_show_results') {
             $id = absint(intval($_REQUEST['result']));
             $results = $wpdb->get_row("SELECT * FROM {$results_table} WHERE id={$id} AND `status` = 'finished'", "ARRAY_A");
+			 
             $user_id = intval($results['user_id']);
             $quiz_id = intval($results['quiz_id']);
-
+            
             $user = get_user_by('id', $user_id);
-
+            
             $user_ip = $results['user_ip'];
             $options = json_decode($results['options']);
             $user_attributes = $options->attributes_information;
@@ -3446,27 +3445,27 @@ class Quiz_Maker_Admin
             $correctness = (array)$options->correctness;
             $answers_keyword_counts = (array)$options->answers_keyword_counts;
             $quiz_coupon = isset($options->quiz_coupon) ? $options->quiz_coupon : '';
-
+            
             if(!isset($options->user_points)){
                 $options->user_points = array_sum($correctness);
             }
-
+            
             $user_max_weight = isset($options->user_points) ? $options->user_points : '-';
-
+            
             $quiz_max_weight = isset($options->max_points) ? $options->max_points : '-';
             $score = $calc_method == 'by_points' ? $user_max_weight . ' / ' . $quiz_max_weight : $results['score'] . '%';
 
-
+            
             $json = json_decode(file_get_contents("http://ipinfo.io/{$user_ip}/json"));
             $country = $json->country;
             $region = $json->region;
             $city = $json->city;
             $from = $city . ', ' . $region . ', ' . $country . ', ' . $user_ip;
-
+            
             $note_text = ( isset($options->note_text) && $options->note_text != '' ) ? sanitize_text_field( stripslashes( $options->note_text ) ) : '';
 
             $row = "<table id='ays-results-table'>";
-
+            
             $row .= '<tr class="ays_result_element">
                         <td colspan="5">
                             <div class="ays-quiz-admin-note">
@@ -3508,7 +3507,7 @@ class Quiz_Maker_Admin
                             <td colspan="3">' . $from . '</td>
                         </tr>';
             }
-
+            
             $user_name = $user_id === 0 ? __( "Guest", $this->plugin_name ) : $user->data->display_name;
             if($user_id !== 0){
                 $row .= '<tr class="ays_result_element">
@@ -3520,7 +3519,7 @@ class Quiz_Maker_Admin
                     <td>'.__('User',$this->plugin_name).'</td>
                     <td colspan="3">' . $user_name . '</td>
                 </tr>';
-
+            
             if(isset($results['user_email']) && $results['user_email'] !== ''){
                 $row .= "<tr class=\"ays_result_element\">
                         <td>".__('Email',$this->plugin_name)."</td>
@@ -3541,25 +3540,25 @@ class Quiz_Maker_Admin
             }
             if ($user_attributes !== null) {
                 $user_attributes = (array)$user_attributes;
-
+            
                 foreach ($user_attributes as $name => $value) {
                     if(stripslashes($value) == ''){
                         $attr_value = '-';
                     }else{
                         $attr_value = stripslashes($value);
                     }
-
+                    
                     if($attr_value == 'on'){
                         $attr_value = __('Checked',$this->plugin_name);
                     }
-
+                    
                     $row .= '<tr class="ays_result_element">
                             <td>' . stripslashes($name) . '</td>
                             <td colspan="3">' . $attr_value . '</td>
                         </tr>';
                 }
             }
-
+            
             $row .= '<tr class="ays_result_element">';
                 $row .=  '<td>'.__( 'Admin note', $this->plugin_name ).'</td>';
                 $admin_note_text = '';
@@ -3649,334 +3648,160 @@ class Quiz_Maker_Admin
             $row .= '<tr class="ays_result_element">
                         <td colspan="4"><h1>' . __('Questions',$this->plugin_name) . '</h1></td>
                     </tr>';
-
+            
             $index = 1;
             $user_exp = array();
             if($results['user_explanation'] != '' || $results['user_explanation'] !== null){
                 $user_exp = json_decode($results['user_explanation'], true);
             }
-            if(!empty($options->range_score)) {
-	            $score = (array)$options->range_score->score;
-	            $ans_id = (array)$options->range_score->answer_id;
-                $question_id = (array)$options->range_score->question_id;
-	            $split= implode(',',$score);
-	            $xsplit = explode(',',$split);
-                $ysplit = $xsplit[3];
-	            $pieces = array_map(function($piece){
-		            return explode(',', $piece);
-	            }, $score);
+                
+            foreach ($options->correctness as $key => $option) {
+                if (strpos($key, 'question_id_') !== false) {
+                    $question_id = absint(intval(explode('_', $key)[2]));
+                    $question = $wpdb->get_row("SELECT * FROM {$questions_table} WHERE id={$question_id}", "ARRAY_A");
+                    $qoptions = isset($question['options']) && $question['options'] != '' ? json_decode($question['options'], true) : array();
+                    $use_html = isset($qoptions['use_html']) && $qoptions['use_html'] == 'on' ? true : false;
+                    $correct_answers = $this->get_correct_answers($question_id);
+                    $correct_answer_images = $this->get_correct_answer_images($question_id);
+                    $is_text_type = $this->question_is_text_type($question_id);
+                    $text_type = $this->text_answer_is($question_id);
+                    $not_multiple_text_types = array("number", "date");
 
+                    if($is_text_type){
+                        $user_answered = $this->get_user_text_answered($options->user_answered, $key);
+                        $user_answered_images = '';
+                    }else{
+                        $user_answered = $this->get_user_answered($options->user_answered, $key);
+                        $user_answered_images = $this->get_user_answered_images($options->user_answered, $key);
+                    }
+                    $ans_point = $option;
+                    $ans_point_class = 'success';
+                    if(is_array($user_answered)){
+                        $user_answered = $user_answered['message'];
+                        $ans_point = '-';
+                        $ans_point_class = 'error';
+                    }
 
-	            $group = array(); $i = 0;
-	            while(true) {
-		            foreach ($pieces as &$piece) {
-			            $group[$i][] = array_shift($piece);
-		            }
-		            $i++;
-		            $last = end($pieces);
-		            if(empty($last)) break;
-	            }
+                    $tr_class = "ays_result_element";
+                    if(isset($user_exp[$question_id])){
+                        $tr_class = "";
+                    }
 
-                $x =0;
-                foreach ($ans_id as $ansid){
+                    $not_influence_to_score = isset($question['not_influence_to_score']) && $question['not_influence_to_score'] == 'on' ? true : false;
+                    if ( $not_influence_to_score ) {
+                        $not_influance_check_td = ' colspan="2" ';
+                    }else{
+                        $not_influance_check_td = '';
+                    }
 
-                    $answer_table = $wpdb->prefix.'aysquiz_answers';
+                    $question_image = isset( $question["question_image"] ) && $question["question_image"] != '' ? $question["question_image"] : '';
+                    if($calc_method == 'by_correctness'){
+                        $row .= '<tr class="'.$tr_class.'">
+                            <td>'.__('Question',$this->plugin_name).' ' . $index . ' :<br/>';
+                        if( $question_image != '' ){
+                            $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
+                        }
+                        $row .= (stripslashes($question["question"])) .
+                            '</td>';
 
-	                        $ques = $wpdb->get_row("SELECT {$answer_table}.*, {$questions_table}.question FROM {$answer_table} left join {$questions_table} on {$questions_table}.id={$answer_table}.question_id WHERE {$answer_table}.id={$ansid} " , "ARRAY_A");
+                        $status_class = 'error';
+                        $correct_answers_status_class = 'success';
+                        if ($option == true) {
+                            $status_class = 'success';
+                        }
 
+                        if ($not_influence_to_score) {
+                            $status_class = 'no_status';
+                            $correct_answers_status_class = 'no_status';
+                        }
 
-//			                $question_id             = absint( intval( explode( '_', $key )[2] ) );
-//			                $question                = $wpdb->get_row( "SELECT * FROM {$questions_table} WHERE id={$question_id}", "ARRAY_A" );
-//			                $qoptions                = isset( $question['options'] ) && $question['options'] != '' ? json_decode( $question['options'], true ) : array();
-//			                $use_html                = isset( $qoptions['use_html'] ) && $qoptions['use_html'] == 'on' ? true : false;
-//			                $correct_answers         = $this->get_correct_answers( $question_id );
-//			                $correct_answer_images   = $this->get_correct_answer_images( $question_id );
-//			                $is_text_type            = $this->question_is_text_type( $question_id );
-//			                $text_type               = $this->text_answer_is( $question_id );
-//			                $not_multiple_text_types = array( "number", "date" );
-//			                wp_send_json( $qoptions );
-//			                if ( $is_text_type ) {
-//				                $user_answered        = $this->get_user_text_answered( $options->user_answered, $key );
-//				                $user_answered_images = '';
-//			                } else {
-//				                $user_answered        = $this->get_user_answered( $options->user_answered, $key );
-//				                $user_answered_images = $this->get_user_answered_images( $options->user_answered, $key );
-//			                }
-////			                $ans_point       = $option;
-//			                $ans_point_class = 'success';
-//			                if ( is_array( $user_answered ) ) {
-//				                $user_answered   = $user_answered['message'];
-//				                $ans_point       = '-';
-//				                $ans_point_class = 'error';
-//			                }
+                        if($is_text_type && ! in_array($text_type, $not_multiple_text_types)){
+                            $c_answers = explode('%%%', $correct_answers);
+                            $c_answer = $c_answers[0];
+                            foreach($c_answers as $c_ans){
+                                if(mb_strtolower(trim($user_answered)) == mb_strtolower(trim($c_ans))){
+                                    $c_answer = $c_ans;
+                                    break;
+                                }
+                            }
+                            $row .= '<td class="ays-report-correct-answer">'.__('Correct answer',$this->plugin_name).':<br/>';
+                            $row .= '<p class="success">' . stripslashes( esc_attr( $c_answer ) ) . '<br>'.$correct_answer_images.'</p>';
+                            $row .= '</td>';
+                        }else{
+                            if($text_type == 'date'){
+                                $correct_answers = date( 'm/d/Y', strtotime( $correct_answers ) );
+                            }
+                            $correct_answer_content = esc_attr( $correct_answers );
+                            if($use_html){
+                                $correct_answer_content = stripslashes( $correct_answers );
+                            }
 
-			                $tr_class = "ays_result_element";
-//			                if ( isset( $user_exp[ $question_id ] ) ) {
-//				                $tr_class = "";
-//			                }
-//
-//			                $not_influence_to_score = isset( $question['not_influence_to_score'] ) && $question['not_influence_to_score'] == 'on' ? true : false;
-//			                if ( $not_influence_to_score ) {
-//				                $not_influance_check_td = ' colspan="2" ';
-//			                } else {
-//				                $not_influance_check_td = '';
-//			                }
-
-//			                $question_image = isset( $question["question_image"] ) && $question["question_image"] != '' ? $question["question_image"] : '';
-//			                if ( $calc_method == 'by_correctness' ) {
-	                $row .= '<tr class="' . $tr_class . '">
-                           <td>' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
-	                if ( $question_image != '' ) {
-		                $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';		                }
-	                $row .= ( stripslashes( $ques["question"] ) ) .
-	                        '</td>';
-
-
-//				                $status_class                 = 'error';
-//				                $correct_answers_status_class = 'success';
-//				                if ( $option == true ) {
-//					                $status_class = 'success';
-//				                }
-
-//				                if ( $not_influence_to_score ) {
-//					                $status_class                 = 'no_status';
-//					                $correct_answers_status_class = 'no_status';
-//				                }
-
-//				                if ( $is_text_type && ! in_array( $text_type, $not_multiple_text_types ) ) {
-//					                $c_answers = explode( '%%%', $correct_answers );
-//					                $c_answer  = $c_answers[0];
-//					                foreach ( $c_answers as $c_ans ) {
-//						                if ( mb_strtolower( trim( $user_answered ) ) == mb_strtolower( trim( $c_ans ) ) ) {
-//							                $c_answer = $c_ans;
-//							                break;
-//						                }
-//					                }
-//					                $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>';
-//					                $row .= '<p class="success">' . stripslashes( esc_attr( $c_answer ) ) . '<br>' . $correct_answer_images . '</p>';
-//					                $row .= '</td>';
-//				                } else {
-//					                if ( $text_type == 'date' ) {
-//						                $correct_answers = date( 'm/d/Y', strtotime( $correct_answers ) );
-//					                }
-//					                $correct_answer_content = esc_attr( $correct_answers );
-//					                if ( $use_html ) {
-//						                $correct_answer_content = stripslashes( $correct_answers );
-//					                }
-//
-//					                $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>
-//                                <p class="' . $correct_answers_status_class . '">' . $correct_answer_content . '<br>' . $correct_answer_images . '</p>
-//                            </td>';
-//				                }
-
-//				                if ( $text_type == 'date' ) {
-//					                if ( self::validateDate( $user_answered, 'Y-m-d' ) ) {
-//						                $user_answered = date( 'm/d/Y', strtotime( $user_answered ) );
-//					                }
-//				                }
-//				                $user_answer_content = stripslashes( esc_attr( $user_answered ) );
-//				                if ( $use_html ) {
-//					                $user_answer_content = stripslashes( $user_answered );
-//				                }
-
-				                $row .= '<td  class="ays-report-user-answer">' . __( 'User answered', $this->plugin_name ) . ':<br/>
-                            <p class="success">' . $ques["answer"] . '</p>
-                        </td>';
-
-//				                if ( ! $not_influence_to_score ) {
-//					                if ( $option == true ) {
-//						                $row .= '<td class="ays-report-status-icon">
-//                                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
-//                                            <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
-//                                            <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
-//                                        </svg>
-//                                        <p class="success">' . __( 'Succeed', $this->plugin_name ) . '!</p>
-//                                    </td>';
-//					                } else {
-//						                $row .= '<td class="ays-report-status-icon">
-//                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
-//                                        <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
-//                                        <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
-//                                        <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
-//                                    </svg>
-//                                    <p class="error">' . __( 'Failed', $this->plugin_name ) . '!</p>
-//                                </td>';
-//					                }
-//				                }
-
-				                $row .= '</tr>';
-
-//			                }
-//                            elseif ( $calc_method == 'by_points' ) {
-//				                $row .= '<tr class="' . $tr_class . '">
-//                            <td colspan="2">' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
-//				                if ( $question_image != '' ) {
-//					                $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
-//				                }
-//				                $row .= ( stripslashes( $question["question"] ) ) .
-//				                        '</td>';
-//				                $row .= '<td class="ays-report-user-answer ays-report-user-answer-by-points">' . __( 'User answered', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( stripslashes( $user_answered ) ) . '</p></td>
-//                                <td class="ays-report-answer-point">' . __( 'Answer point', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( $ans_point ) . '</p></td>
-//                            </tr>';
-//
-//			                }
-//			                if ( isset( $user_exp[ $question_id ] ) ) {
-//				                $row .= '<tr class="ays_result_element">
-//                            <td>' . __( 'User explanation for this question', $this->plugin_name ) . '</td>
-//                            <td colspan="3">' . stripslashes( $user_exp[ $question_id ] ) . '</td>
-//                        </tr>';
-//			                }
-		                }
-
-            }else {
-	            foreach ( $options->correctness as $key => $option ) {
-		            if ( strpos( $key, 'question_id_' ) !== false ) {
-			            $question_id             = absint( intval( explode( '_', $key )[2] ) );
-			            $question                = $wpdb->get_row( "SELECT * FROM {$questions_table} WHERE id={$question_id}", "ARRAY_A" );
-			            $qoptions                = isset( $question['options'] ) && $question['options'] != '' ? json_decode( $question['options'], true ) : array();
-			            $use_html                = isset( $qoptions['use_html'] ) && $qoptions['use_html'] == 'on' ? true : false;
-			            $correct_answers         = $this->get_correct_answers( $question_id );
-			            $correct_answer_images   = $this->get_correct_answer_images( $question_id );
-			            $is_text_type            = $this->question_is_text_type( $question_id );
-			            $text_type               = $this->text_answer_is( $question_id );
-			            $not_multiple_text_types = array( "number", "date" );
-			            wp_send_json( $qoptions );
-			            if ( $is_text_type ) {
-				            $user_answered        = $this->get_user_text_answered( $options->user_answered, $key );
-				            $user_answered_images = '';
-			            } else {
-				            $user_answered        = $this->get_user_answered( $options->user_answered, $key );
-				            $user_answered_images = $this->get_user_answered_images( $options->user_answered, $key );
-			            }
-			            $ans_point       = $option;
-			            $ans_point_class = 'success';
-			            if ( is_array( $user_answered ) ) {
-				            $user_answered   = $user_answered['message'];
-				            $ans_point       = '-';
-				            $ans_point_class = 'error';
-			            }
-
-			            $tr_class = "ays_result_element";
-			            if ( isset( $user_exp[ $question_id ] ) ) {
-				            $tr_class = "";
-			            }
-
-			            $not_influence_to_score = isset( $question['not_influence_to_score'] ) && $question['not_influence_to_score'] == 'on' ? true : false;
-			            if ( $not_influence_to_score ) {
-				            $not_influance_check_td = ' colspan="2" ';
-			            } else {
-				            $not_influance_check_td = '';
-			            }
-
-			            $question_image = isset( $question["question_image"] ) && $question["question_image"] != '' ? $question["question_image"] : '';
-			            if ( $calc_method == 'by_correctness' ) {
-				            $row .= '<tr class="' . $tr_class . '">
-                            <td>' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
-				            if ( $question_image != '' ) {
-					            $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
-				            }
-				            $row .= ( stripslashes( $question["question"] ) ) .
-				                    '</td>';
-
-				            $status_class                 = 'error';
-				            $correct_answers_status_class = 'success';
-				            if ( $option == true ) {
-					            $status_class = 'success';
-				            }
-
-				            if ( $not_influence_to_score ) {
-					            $status_class                 = 'no_status';
-					            $correct_answers_status_class = 'no_status';
-				            }
-
-				            if ( $is_text_type && ! in_array( $text_type, $not_multiple_text_types ) ) {
-					            $c_answers = explode( '%%%', $correct_answers );
-					            $c_answer  = $c_answers[0];
-					            foreach ( $c_answers as $c_ans ) {
-						            if ( mb_strtolower( trim( $user_answered ) ) == mb_strtolower( trim( $c_ans ) ) ) {
-							            $c_answer = $c_ans;
-							            break;
-						            }
-					            }
-					            $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>';
-					            $row .= '<p class="success">' . stripslashes( esc_attr( $c_answer ) ) . '<br>' . $correct_answer_images . '</p>';
-					            $row .= '</td>';
-				            } else {
-					            if ( $text_type == 'date' ) {
-						            $correct_answers = date( 'm/d/Y', strtotime( $correct_answers ) );
-					            }
-					            $correct_answer_content = esc_attr( $correct_answers );
-					            if ( $use_html ) {
-						            $correct_answer_content = stripslashes( $correct_answers );
-					            }
-
-					            $row .= '<td class="ays-report-correct-answer">' . __( 'Correct answer', $this->plugin_name ) . ':<br/>
-                                <p class="' . $correct_answers_status_class . '">' . $correct_answer_content . '<br>' . $correct_answer_images . '</p>
+                            $row .= '<td class="ays-report-correct-answer">'.__('Correct answer',$this->plugin_name).':<br/>
+                                <p class="'.$correct_answers_status_class.'">' . $correct_answer_content . '<br>'.$correct_answer_images.'</p>
                             </td>';
-				            }
+                        }
 
-				            if ( $text_type == 'date' ) {
-					            if ( self::validateDate( $user_answered, 'Y-m-d' ) ) {
-						            $user_answered = date( 'm/d/Y', strtotime( $user_answered ) );
-					            }
-				            }
-				            $user_answer_content = stripslashes( esc_attr( $user_answered ) );
-				            if ( $use_html ) {
-					            $user_answer_content = stripslashes( $user_answered );
-				            }
+                        if($text_type == 'date'){
+                            if(self::validateDate($user_answered, 'Y-m-d')){
+                                $user_answered = date( 'm/d/Y', strtotime( $user_answered ) );
+                            }
+                        }
+                        $user_answer_content = stripslashes( esc_attr( $user_answered ) );
+                        if($use_html){
+                            $user_answer_content = stripslashes( $user_answered );
+                        }
 
-				            $row .= '<td ' . $not_influance_check_td . ' class="ays-report-user-answer">' . __( 'User answered', $this->plugin_name ) . ':<br/>
-                            <p class="' . $status_class . '">' . $user_answer_content . '</p>
+                        $row .= '<td '.$not_influance_check_td.' class="ays-report-user-answer">'.__('User answered',$this->plugin_name).':<br/>
+                            <p class="'.$status_class.'">' . $user_answer_content . '</p>
                         </td>';
 
-				            if ( ! $not_influence_to_score ) {
-					            if ( $option == true ) {
-						            $row .= '<td class="ays-report-status-icon">
+                        if (! $not_influence_to_score) {
+                            if ($option == true) {
+                                    $row .= '<td class="ays-report-status-icon">
                                         <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
                                             <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
                                             <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
                                         </svg>
-                                        <p class="success">' . __( 'Succeed', $this->plugin_name ) . '!</p>
+                                        <p class="success">'.__('Succeed',$this->plugin_name).'!</p>
                                     </td>';
-					            } else {
-						            $row .= '<td class="ays-report-status-icon">
+                            } else {
+                                $row .= '<td class="ays-report-status-icon">
                                     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
                                         <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
                                         <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
                                         <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
                                     </svg>
-                                    <p class="error">' . __( 'Failed', $this->plugin_name ) . '!</p>
+                                    <p class="error">'.__('Failed',$this->plugin_name).'!</p>
                                 </td>';
-					            }
-				            }
+                            }
+                        }
 
-				            $row .= '</tr>';
+                        $row .= '</tr>';
 
-			            } elseif ( $calc_method == 'by_points' ) {
-				            $row .= '<tr class="' . $tr_class . '">
-                            <td colspan="2">' . __( 'Question', $this->plugin_name ) . ' ' . $index . ' :<br/>';
-				            if ( $question_image != '' ) {
-					            $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
-				            }
-				            $row .= ( stripslashes( $question["question"] ) ) .
-				                    '</td>';
-				            $row .= '<td class="ays-report-user-answer ays-report-user-answer-by-points">' . __( 'User answered', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( stripslashes( $user_answered ) ) . '</p></td>
-                                <td class="ays-report-answer-point">' . __( 'Answer point', $this->plugin_name ) . ':<br/><p class="' . $ans_point_class . '">' . esc_attr( $ans_point ) . '</p></td>
+                    }elseif($calc_method == 'by_points'){
+                        $row .= '<tr class="'.$tr_class.'">
+                            <td colspan="2">'.__('Question',$this->plugin_name).' ' . $index . ' :<br/>';
+                        if( $question_image != '' ){
+                            $row .= '<img class="ays-quiz-question-image-in-report" src="' . $question_image . '"><br/>';
+                        }
+                        $row .= (stripslashes($question["question"])) .
+                                '</td>';
+                        $row .= '<td class="ays-report-user-answer ays-report-user-answer-by-points">'.__('User answered',$this->plugin_name).':<br/><p class="'.$ans_point_class.'">' . esc_attr(stripslashes($user_answered)) . '</p></td>
+                                <td class="ays-report-answer-point">'.__('Answer point',$this->plugin_name).':<br/><p class="'.$ans_point_class.'">' . esc_attr($ans_point) . '</p></td>
                             </tr>';
 
-			            }
-			            $index ++;
-			            if ( isset( $user_exp[ $question_id ] ) ) {
-				            $row .= '<tr class="ays_result_element">
-                            <td>' . __( 'User explanation for this question', $this->plugin_name ) . '</td>
-                            <td colspan="3">' . stripslashes( $user_exp[ $question_id ] ) . '</td>
+                    }
+                    $index++;
+                    if(isset($user_exp[$question_id])){
+                        $row .= '<tr class="ays_result_element">
+                            <td>'.__('User explanation for this question',$this->plugin_name).'</td>
+                            <td colspan="3">'. stripslashes( $user_exp[$question_id] ) .'</td>
                         </tr>';
-			            }
-		            }
-	            }
+                    }
+                }
             }
             $row .= "</table>";
-	        $rows .= "</p>";
+            
             $sql = "UPDATE $results_table SET `read`=1 WHERE `id`=$id";
             $wpdb->get_var($sql);
             ob_end_clean();
@@ -3988,7 +3813,6 @@ class Quiz_Maker_Admin
             wp_die();
         }
     }
-
     public static function ays_get_woocommerce_product( $prod_id ){
         $product_post_ids = array();
         foreach($prod_id as $key => $value){

@@ -30,7 +30,7 @@
         if( typeof window.aysQuizBullets == 'undefined' ){
             window.aysQuizBullets = [];
         }
-        
+
         if( typeof window.aysSeeResultConfirmBox == 'undefined' ){
             window.aysSeeResultConfirmBox = [];
         }
@@ -63,7 +63,7 @@
                     myQuizOptions[i] = (JSON.parse(window.atob(window[quizOptionsName][i])));
                 }
             }
-            
+
             if(typeof window.aysSeeResultConfirmBox !== 'undefined'){
                 window.aysSeeResultConfirmBox[ quizId ] = false;
             }
@@ -75,7 +75,7 @@
             var container = $(e.target).parents('.ays-quiz-container');
             if ($(this).parents('.step').next().find('.information_form').length === 0 ){
                 var quizMusic = container.find('audio.ays_quiz_music');
-                if(quizMusic.length !== 0){                
+                if(quizMusic.length !== 0){
                     var soundEls = $(document).find('.ays_music_sound');
                     container.find('.ays_music_sound').removeClass('ays_display_none');
                     if(!isPlaying(quizMusic.get(0))){
@@ -146,7 +146,7 @@
                                         pageTitle.html( timeForShow + " - " + pageTitleText );
                                     }
                                 }
-                                
+
                                 if ( quiz_timer_red_warning ) {
                                     var distanceSec = Math.floor(distance / 1000);
                                     var timerPercentage = Math.floor(( timer - distanceSec ) * 100);
@@ -172,7 +172,7 @@
                                     container.find('.ays_quiz_timer_container').slideUp(500);
                                 }
                                 if(container.find('.ays_finish.action-button').hasClass("ays_timer_end") ||
-                                   container.find('.ays_next.action-button').hasClass("ays_timer_end")){
+                                    container.find('.ays_next.action-button').hasClass("ays_timer_end")){
                                     clearInterval(window.aysTimerInterval);
                                     if(myOptions.quiz_timer_in_title == 'on'){
                                         pageTitle.html( pageTitleText );
@@ -212,7 +212,7 @@
                                                 if ($(this).hasClass('ays_thank_you_fs')) {
                                                     $(this).addClass('active-step')
                                                 }else{
-                                                    $(this).css('display', 'none');                                                
+                                                    $(this).css('display', 'none');
                                                 }
                                             });
 //                                            aysAnimateStep(ays_quiz_container.data('questEffect'), currentStep, ays_quiz_container.find('.step.ays_thank_you_fs'));
@@ -238,7 +238,7 @@
                                             $(this).css('display', 'none');
                                             $(this).removeClass('active-step')
                                         });
-                                        infoFormLast.parent().addClass('active-step'); 
+                                        infoFormLast.parent().addClass('active-step');
                                     }
                                     container.parents('.ays-quiz-wrap').find('.ays-quiz-questions-nav-wrap').slideUp(500);
                                 }
@@ -253,14 +253,14 @@
             }else{
                 $(this).parents('.step').next().find('.information_form').find('.ays_next.action-button').on('click', function () {
                     if($(this).parents('.step').find('.information_form').find('.ays_next.action-button').hasClass('ays_start_allow')){
-                        time_limit(e);                        
+                        time_limit(e);
                     }
                 });
             }
         }
-        
+
         $(document).find('.ays_next.start_button').on('click', time_limit);
-        
+
         $(document).find('.ays_next.start_button').on('click', function(e){
 
             if (typeof $(this).attr("data-enable-leave-page") !== 'undefined') {
@@ -273,26 +273,26 @@
 
             ays_quiz_container_id = $(this).parents(".ays-quiz-container").attr("id");
             ays_quiz_container = $('#'+ays_quiz_container_id);
-            
+
             aysResetQuiz( ays_quiz_container );
 
             ays_quiz_container.css('padding-bottom', '0px');
             var ancnoxneriQanak = $(this).parents('.ays-questions-container').find('.ays_quizn_ancnoxneri_qanak');
             var aysQuizReteAvg = $(this).parents('.ays-questions-container').find('.ays_quiz_rete_avg');
             var next_sibilings_count = $(this).parents('form').find('.ays_question_count_per_page').val();
-            
+
             var isRequiredQuestion = (myOptions.make_questions_required && myOptions.make_questions_required == "on") ? true : false;
             if(isRequiredQuestion === true && !( parseInt( next_sibilings_count ) > 0 ) ){
                 ays_quiz_container.find('div[data-question-id]').each(function(){
                     var thisStep = $(this);
-                    if(!thisStep.find('input.ays_next').hasClass('ays_display_none')){
-                        thisStep.find('input.ays_next').attr('disabled', 'disabled');
+                    if(!thisStep.find('button.ays_next').hasClass('ays_display_none')){
+                        thisStep.find('button.ays_next').attr('disabled', 'disabled');
                     }else if(!thisStep.find('i.ays_next_arrow').hasClass('ays_display_none')){
                         thisStep.find('i.ays_next_arrow').attr('disabled', 'disabled');
                     }
 
-                    if(!thisStep.find('input.ays_early_finish').hasClass('ays_display_none')){
-                        thisStep.find('input.ays_early_finish').attr('disabled', 'disabled');
+                    if(!thisStep.find('button.ays_early_finish').hasClass('ays_display_none')){
+                        thisStep.find('button.ays_early_finish').attr('disabled', 'disabled');
                     }else if(!thisStep.find('i.ays_early_finish').hasClass('ays_display_none')){
                         thisStep.find('i.ays_early_finish').attr('disabled', 'disabled');
                     }
@@ -302,10 +302,10 @@
             if( ays_quiz_container.find('.enable_min_selection_number').length > 0 ){
                 ays_quiz_container.find('.enable_min_selection_number').each(function(){
                     var thisStep = $(this).parents('.step');
-                    thisStep.find('input.ays_next').attr('disabled', 'disabled');
+                    thisStep.find('button.ays_next').attr('disabled', 'disabled');
                     thisStep.find('i.ays_next_arrow').attr('disabled', 'disabled');
 
-                    thisStep.find('input.ays_early_finish').attr('disabled', 'disabled');
+                    thisStep.find('button.ays_early_finish').attr('disabled', 'disabled');
                     thisStep.find('i.ays_early_finish').attr('disabled', 'disabled');
                 });
             }
@@ -319,25 +319,25 @@
                 ays_quiz_container.css('border-radius', myOptions.quiz_border_radius + 'px');
                 ays_quiz_container.find('.step').css('border-radius', myOptions.quiz_border_radius + 'px');
             }, 400);
-            
+
             aysAnimateStep(ays_quiz_container.data('questEffect'), aysQuizReteAvg);
             aysAnimateStep(ays_quiz_container.data('questEffect'), ancnoxneriQanak);
-            
+
             if ($(this).parents('.step').next().find('.information_form').length === 0 ){
 
-            $(this).parents('.ays-quiz-wrap').find('.ays-quiz-questions-nav-wrap').slideDown(500);
+                $(this).parents('.ays-quiz-wrap').find('.ays-quiz-questions-nav-wrap').slideDown(500);
                 var questions_count = $(this).parents('form').find('div[data-question-id]').length;
                 var curent_number = $(this).parents('form').find('div[data-question-id]').index($(this).parents('div[data-question-id]')) + 1;
                 if(questions_count <= parseInt(next_sibilings_count)){
                     next_sibilings_count = questions_count;
                 }
                 if(parseInt(next_sibilings_count) > 0 &&
-                   ($(this).parents('.step').attr('data-question-id') || 
-                    $(this).parents('.step').next().attr('data-question-id'))){
+                    ($(this).parents('.step').attr('data-question-id') ||
+                        $(this).parents('.step').next().attr('data-question-id'))){
                     var final_width = ((parseInt(next_sibilings_count)) / questions_count * 100) + "%";
                     if($(this).parents('.ays-quiz-container').find('.ays-live-bar-percent').hasClass('ays-live-bar-count')){
                         $(this).parents('.ays-quiz-container').find('.ays-live-bar-percent').text(parseInt(parseInt(next_sibilings_count)));
-                    }else{                
+                    }else{
                         $(this).parents('.ays-quiz-container').find('.ays-live-bar-percent').text(parseInt(final_width));
                     }
                     $(this).parents('.ays-quiz-container').find('.ays-live-bar-fill').animate({'width': final_width}, 1000);
@@ -345,7 +345,7 @@
                     var final_width = ((curent_number+1) / questions_count * 100) + "%";
                     if($(this).parents('.ays-quiz-container').find('.ays-live-bar-percent').hasClass('ays-live-bar-count')){
                         $(this).parents('.ays-quiz-container').find('.ays-live-bar-percent').text(parseInt(curent_number+1));
-                    }else{                
+                    }else{
                         $(this).parents('.ays-quiz-container').find('.ays-live-bar-percent').text(parseInt(final_width));
                     }
                     $(this).parents('.ays-quiz-container').find('.ays-live-bar-fill').animate({'width': final_width}, 1000);
@@ -373,7 +373,7 @@
         $(document).find('.ays-quiz-container input').on('blur', function () {
             $(window).off('keydown');
         });
-        
+
         $.each($(document).find('.ays_block_content'), function () {
             if ($(document).find('.ays_block_content').length != 0) {
                 var ays_block_element = $(this).parents().eq(2);
@@ -383,65 +383,65 @@
                 var timerInTitle = ays_block_element.find('div.ays-quiz-timer').data('showInTitle');
                 var tabTitle = document.title;
                 setTimeout(function(){
-                if (timer !== NaN) {
-                    timer += 2;
-                    if (timer !== undefined) {
-                        var countDownDate = new Date().getTime() + (timer * 1000);
-                        var x = setInterval(function () {
-                            var now = new Date().getTime();
-                            var distance = countDownDate - Math.ceil(now/1000)*1000;
-                            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                            var timeForShow = "";
-                            if(hours <= 0){
-                                hours = null;
-                            }else if (hours < 10) {
-                                hours = '0' + hours;
-                            }
-                            if (minutes < 10) {
-                                minutes = '0' + minutes;
-                            }
-                            if (seconds < 10) {
-                                seconds = '0' + seconds;
-                            }
-                            timeForShow =  ((hours==null)? "" : (hours + ":")) + minutes + ":" + seconds;
-                            if(distance <=1000){
-                                timeForShow = ((hours==null) ? "" : "00:") + "00:00";
-                                ays_block_element.find('div.ays-quiz-timer').html(timeForShow);
-                                if(timerInTitle){
-                                    document.title = timeForShow + " - " + tabTitle ;
+                    if (timer !== NaN) {
+                        timer += 2;
+                        if (timer !== undefined) {
+                            var countDownDate = new Date().getTime() + (timer * 1000);
+                            var x = setInterval(function () {
+                                var now = new Date().getTime();
+                                var distance = countDownDate - Math.ceil(now/1000)*1000;
+                                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                                var timeForShow = "";
+                                if(hours <= 0){
+                                    hours = null;
+                                }else if (hours < 10) {
+                                    hours = '0' + hours;
                                 }
-                            }else{
-                                ays_block_element.find('div.ays-quiz-timer').html(timeForShow);
-                                if(timerInTitle){
-                                    document.title = timeForShow + " - " + tabTitle ;
+                                if (minutes < 10) {
+                                    minutes = '0' + minutes;
                                 }
-                            }
-                            ays_block_element.find('div.ays-quiz-timer').slideDown(500);
-                            var ays_block_element_redirect_url = ays_block_element.find('.ays_redirect_url').text();
-                            if (distance <= 1) {
-                                clearInterval(x);
-                                var totalSteps = ays_block_element.find('div.step').length;
-                                var currentStep = ays_block_element.eq(2).find('div.step.active-step');
-                                var currentStepIndex = ays_block_element.eq(2).find('div.step.active-step').index();
-                                if (currentStep.hasClass('ays_thank_you_fs') === false) {
-                                    var steps = totalSteps - 3;
-                                    ays_block_element.find('div.step').each(function (index) {
-                                        if (index >= (currentStepIndex - 1) && index <= steps) {
-                                            $(this).remove();
-                                        }
-                                    });
-                                    window.location = ays_block_element_redirect_url;
+                                if (seconds < 10) {
+                                    seconds = '0' + seconds;
                                 }
-                            }
-                        }, 1000);
+                                timeForShow =  ((hours==null)? "" : (hours + ":")) + minutes + ":" + seconds;
+                                if(distance <=1000){
+                                    timeForShow = ((hours==null) ? "" : "00:") + "00:00";
+                                    ays_block_element.find('div.ays-quiz-timer').html(timeForShow);
+                                    if(timerInTitle){
+                                        document.title = timeForShow + " - " + tabTitle ;
+                                    }
+                                }else{
+                                    ays_block_element.find('div.ays-quiz-timer').html(timeForShow);
+                                    if(timerInTitle){
+                                        document.title = timeForShow + " - " + tabTitle ;
+                                    }
+                                }
+                                ays_block_element.find('div.ays-quiz-timer').slideDown(500);
+                                var ays_block_element_redirect_url = ays_block_element.find('.ays_redirect_url').text();
+                                if (distance <= 1) {
+                                    clearInterval(x);
+                                    var totalSteps = ays_block_element.find('div.step').length;
+                                    var currentStep = ays_block_element.eq(2).find('div.step.active-step');
+                                    var currentStepIndex = ays_block_element.eq(2).find('div.step.active-step').index();
+                                    if (currentStep.hasClass('ays_thank_you_fs') === false) {
+                                        var steps = totalSteps - 3;
+                                        ays_block_element.find('div.step').each(function (index) {
+                                            if (index >= (currentStepIndex - 1) && index <= steps) {
+                                                $(this).remove();
+                                            }
+                                        });
+                                        window.location = ays_block_element_redirect_url;
+                                    }
+                                }
+                            }, 1000);
+                        }
                     }
-                }
                 }, 1000);
             }
         });
-        
+
         $(document).find('button.ays_check_answer').on('click', function (e) {
             var thisAnswerOptions;
             var quizContainer = $(e.target).parents('.ays-quiz-container');
@@ -802,16 +802,16 @@
                             buttonsDiv.find('i.ays_next_arrow').removeAttr('disabled');
                             buttonsDiv.find('i.ays_next_arrow').prop('disabled', false);
                         }else{
-                            buttonsDiv.find('input.ays_next').removeAttr('disabled');
-                            buttonsDiv.find('input.ays_next').prop('disabled', false);
+                            buttonsDiv.find('button.ays_next').removeAttr('disabled');
+                            buttonsDiv.find('button.ays_next').prop('disabled', false);
                         }
                     }else{
                         if(enableArrows){
                             buttonsDiv.find('i.ays_next_arrow').attr('disabled', 'disabled');
                             buttonsDiv.find('i.ays_next_arrow').prop('disabled', true);
                         }else{
-                            buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
-                            buttonsDiv.find('input.ays_next').prop('disabled', true);
+                            buttonsDiv.find('button.ays_next').attr('disabled', 'disabled');
+                            buttonsDiv.find('button.ays_next').prop('disabled', true);
                         }
                     }
                 }else{
@@ -819,8 +819,8 @@
                         buttonsDiv.find('i.ays_next_arrow').attr('disabled', 'disabled');
                         buttonsDiv.find('i.ays_next_arrow').prop('disabled', true);
                     }else{
-                        buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
-                        buttonsDiv.find('input.ays_next').prop('disabled', true);
+                        buttonsDiv.find('button.ays_next').attr('disabled', 'disabled');
+                        buttonsDiv.find('button.ays_next').prop('disabled', true);
                         return false;
                     }
                 }
@@ -934,17 +934,17 @@
                 if(isRequiredQuestion === true){
                     if($(e.target).attr('type') === 'radio' || $(e.target).attr('type') === 'checkbox'){
                         if($(e.target).parents('div[data-question-id]').find('input[name^="ays_questions"]:checked').length != 0){
-                            if (!$(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                                $(e.target).parents('div[data-question-id]').find('input.ays_next').removeAttr('disabled');
-                                $(e.target).parents('div[data-question-id]').find('input.ays_early_finish').removeAttr('disabled');
+                            if (!$(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                                $(e.target).parents('div[data-question-id]').find('button.ays_next').removeAttr('disabled');
+                                $(e.target).parents('div[data-question-id]').find('button.ays_early_finish').removeAttr('disabled');
                             }else if(!$(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                 $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').removeAttr('disabled');
                                 $(e.target).parents('div[data-question-id]').find('i.ays_early_finish').removeAttr('disabled');
                             }
                         }else{
-                            if (!$(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                                $(e.target).parents('div[data-question-id]').find('input.ays_next').attr('disabled', true);
-                                $(e.target).parents('div[data-question-id]').find('input.ays_early_finish').attr('disabled', true);
+                            if (!$(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                                $(e.target).parents('div[data-question-id]').find('button.ays_next').attr('disabled', true);
+                                $(e.target).parents('div[data-question-id]').find('button.ays_early_finish').attr('disabled', true);
                             }else if(!$(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                 $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').attr('disabled', true);
                                 $(e.target).parents('div[data-question-id]').find('i.ays_early_finish').attr('disabled', true);
@@ -965,14 +965,14 @@
                     }else{
                         $(e.target).parents('.ays-field').removeClass('checked_answer_div');
                     }
-                } 
+                }
                 var checked_inputs = $(e.target).parents().eq(1).find('input:checked');
-                if (checked_inputs.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') && checked_inputs.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
+                if (checked_inputs.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') && checked_inputs.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                     if (checked_inputs.attr('type') === 'radio') {
-                        checked_inputs.parents('div[data-question-id]').find('.ays_next').trigger('click');                    
+                        checked_inputs.parents('div[data-question-id]').find('.ays_next').trigger('click');
                     }
                 }
-                if ($(e.target).parents().eq(4).hasClass('enable_correction')) {                    
+                if ($(e.target).parents().eq(4).hasClass('enable_correction')) {
                     if (checked_inputs.attr('type') === "radio") {
                         $(e.target).parents('div[data-question-id]').find('input[name^="ays_questions"]').attr('disabled', true);
                         $(e.target).parents('div[data-question-id]').find('input[name^="ays_questions"]').off('change');
@@ -1039,13 +1039,13 @@
                                     $(e.target).parents().eq(3).find('.right_answer_text').slideDown(250);
                                 }
                                 explanationTimeout = setTimeout(function(){
-                                    if (checked_inputs.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                                    if (checked_inputs.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                                         checked_inputs.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                         checked_inputs.parents('div[data-question-id]').find('.ays_next').trigger('click');
                                     }
                                 }, explanationTime * 1000);
                             }else{
-                                if (checked_inputs.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                                if (checked_inputs.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                                     checked_inputs.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                     checked_inputs.parents('div[data-question-id]').find('.ays_next').trigger('click');
                                 }
@@ -1078,7 +1078,7 @@
                                     }
                                 }
                                 explanationTimeout = setTimeout(function(){
-                                    if (checked_inputs.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                                    if (checked_inputs.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                                         checked_inputs.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                         if(finishAfterWrongAnswer){
                                             goToLastPage(e);
@@ -1098,7 +1098,7 @@
                                     }
                                 }
 
-                                if (checked_inputs.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                                if (checked_inputs.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                                     checked_inputs.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                     if(finishAfterWrongAnswer){
                                         goToLastPage(e);
@@ -1242,7 +1242,7 @@
                         $(e.target).off('change');
                     }
                 }
-            }else{                
+            }else{
                 if($(e.target).attr('type') === 'radio') {
                     $(e.target).parents('.ays-quiz-answers').find('.checked_answer_div').removeClass('checked_answer_div');
                     $(e.target).parents('.ays-field').addClass('checked_answer_div');
@@ -1253,7 +1253,7 @@
                     }else{
                         $(e.target).parents('.ays-field').removeClass('checked_answer_div');
                     }
-                } 
+                }
                 var checked_inputs = $(e.target).parents().eq(1).find('input:checked');
                 if( checked_inputs.length > 0 ){
                     if( aysThisQuizBullets !== null ){
@@ -1269,10 +1269,10 @@
                     }
                 }
 
-                if (checked_inputs.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                if (checked_inputs.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                     checked_inputs.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                     if (checked_inputs.attr('type') === 'radio') {
-                        checked_inputs.parents('div[data-question-id]').find('input.ays_next').trigger('click');
+                        checked_inputs.parents('div[data-question-id]').find('button.ays_next').trigger('click');
                     }
                 }
             }
@@ -1306,20 +1306,20 @@
                 var isRequiredQuestion = (myOptions.make_questions_required && myOptions.make_questions_required == "on") ? true : false;
                 if(isRequiredQuestion === true){
                     if($(e.target).attr('type') === 'text' ||
-                       $(e.target).attr('type') === 'number' ||
-                       $(e.target).attr('type') === 'date'){
+                        $(e.target).attr('type') === 'number' ||
+                        $(e.target).attr('type') === 'date'){
                         if($(e.target).val() != ''){
-                            if (!$(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                                $(e.target).parents('div[data-question-id]').find('input.ays_next').removeAttr('disabled');
-                                $(e.target).parents('div[data-question-id]').find('input.ays_early_finish').removeAttr('disabled');
+                            if (!$(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                                $(e.target).parents('div[data-question-id]').find('button.ays_next').removeAttr('disabled');
+                                $(e.target).parents('div[data-question-id]').find('button.ays_early_finish').removeAttr('disabled');
                             }else if(!$(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                 $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').removeAttr('disabled');
                                 $(e.target).parents('div[data-question-id]').find('i.ays_early_finish').removeAttr('disabled');
                             }
                         }else{
-                            if (!$(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                                $(e.target).parents('div[data-question-id]').find('input.ays_next').attr('disabled', true);
-                                $(e.target).parents('div[data-question-id]').find('input.ays_early_finish').attr('disabled', true);
+                            if (!$(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                                $(e.target).parents('div[data-question-id]').find('button.ays_next').attr('disabled', true);
+                                $(e.target).parents('div[data-question-id]').find('button.ays_early_finish').attr('disabled', true);
                             }else if(!$(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                 $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').attr('disabled', true);
                                 $(e.target).parents('div[data-question-id]').find('i.ays_early_finish').attr('disabled', true);
@@ -1343,7 +1343,7 @@
                 }
             }
         });
-        
+
         $(document).on('input', 'input.ays_quiz_password', function(e){
             var $this = $(this);
             var startButton = $this.parents('.ays-quiz-container').find('input.start_button');
@@ -1420,10 +1420,10 @@
                                 return false;
                             }
                         }
-                        if($(this).parents('.step').find('input.ays_finish.action-button').length > 0){
-                            $(this).parents('.step').find('input.ays_finish.action-button').trigger('click');
+                        if($(this).parents('.step').find('button.ays_finish.action-button').length > 0){
+                            $(this).parents('.step').find('button.ays_finish.action-button').trigger('click');
                         }else{
-                            $(this).parents('.step').find('input.ays_next.action-button').trigger('click');
+                            $(this).parents('.step').find('button.ays_next.action-button').trigger('click');
                         }
                         $(this).trigger('blur');
                         return false;
@@ -1616,7 +1616,7 @@
                     }
                 }
             }
-            
+
             if (animating) return false;
             animating = true;
             current_fs = $(this).parents('.step');
@@ -1660,7 +1660,7 @@
                         current_fs.parents('.ays-quiz-container').find('.ays-quiz-timer').slideUp(500);
                     }
                 }
-                
+
 
                 if(curent_number != questions_count){
                     if(($(this).hasClass('ays_finish')) == false){
@@ -1719,23 +1719,23 @@
                     var buttonsDiv = next_siblings.eq(i).find('.ays_buttons_div');
                     next_siblings.eq(i).find('.ays_previous').remove();
                     if(i === next_siblings.length-1 && next_siblings.eq(i).find('textarea[name^="ays_questions"]').attr('type')==='text'){
-                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                         continue;
                     }
                     if(i === next_siblings.length-1 && nextQuestionType === 'checkbox'){
-                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                         continue;
                     }
                     if(i === next_siblings.length-1 && nextQuestionType === 'number'){
-                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                         continue;
                     }
                     if(i === next_siblings.length-1 && nextQuestionType === 'text'){
-                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                         continue;
                     }
                     if(i === next_siblings.length-1 && nextQuestionType === 'date'){
-                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                         continue;
                     }
                     next_siblings.eq(i).find('.ays_next').remove();
@@ -1754,16 +1754,16 @@
                     switch(ays_quiz_container.data('questEffect')){
                         case "shake":
                             counterClass = ays_quiz_container.data('questEffect');
-                        break;
+                            break;
                         case "fade":
                             counterClass = "fadeIn";
-                        break;
+                            break;
                         case "none":
                             counterClass = "";
-                        break;
+                            break;
                         default:
                             counterClass = ays_quiz_container.data('questEffect');
-                        break;
+                            break;
                     }
                     next_fs.find('.ays-question-counter').addClass(counterClass);
                 }
@@ -1778,56 +1778,56 @@
                 }
 
                 buttonsDiv.find('i.ays_early_finish').addClass('ays_display_none');
-                buttonsDiv.find('input.ays_early_finish').addClass('ays_display_none');
+                buttonsDiv.find('button.ays_early_finish').addClass('ays_display_none');
 
                 var nextArrowIsDisabled = buttonsDiv.find('.ays_next_arrow').hasClass('ays_display_none');
                 var nextButtonIsDisabled = buttonsDiv.find('.ays_next').hasClass('ays_display_none');
 
                 if(next_siblings.eq(next_siblings.length-1).find('textarea[name^="ays_questions"]').attr('type')==='text' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(next_siblings.eq(next_siblings.length-1).find('textarea[name^="ays_questions"]').attr('type') === 'text' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
 
 
                 if(nextQuestionType === 'checkbox' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'checkbox' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'number' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'number' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'text' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'text' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'slider' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'slider' && nextArrowIsDisabled && nextButtonIsDisabled){
-                    buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'date' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'date' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
-                
+
                 var isRequiredQuestion = (myOptions.make_questions_required && myOptions.make_questions_required == "on") ? true : false;
 
                 console.log(isRequiredQuestion)
@@ -1839,7 +1839,7 @@
                             if(enableArrows){
                                 buttonsDiv.find('i.ays_next_arrow').attr('disabled', 'disabled');
                             }else{
-                                buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
+                                buttonsDiv.find('button.ays_next').attr('disabled', 'disabled');
                             }
                         }
 
@@ -1849,8 +1849,8 @@
                                 customQuestionStep.find('i.ays_next_arrow').removeAttr('disabled');
                                 buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                             }else{
-                                customQuestionStep.find('input.ays_next').removeAttr('disabled');
-                                buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                                customQuestionStep.find('button.ays_next').removeAttr('disabled');
+                                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                             }
                         }
                         if ( next_siblings.eq( next_siblings.length - 1 ).hasClass('ays-slider') ) {
@@ -1859,8 +1859,8 @@
                                 sliderQuestionStep.find('i.ays_next_arrow').removeAttr('disabled');
                                 buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                             }else{
-                                sliderQuestionStep.find('input.ays_next').removeAttr('disabled');
-                                buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                                sliderQuestionStep.find('button.ays_next').removeAttr('disabled');
+                                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                             }
                         }
 
@@ -1878,7 +1878,7 @@
 //                    if(($(this).hasClass('ays_finish')) == false){
 //                        minSelQuestions = next_siblings;
 //                    }else{
-                        minSelQuestions = current_fs;
+                    minSelQuestions = current_fs;
 //                    }
 
                     for( var k = 0; k < minSelQuestions.length; k++ ){
@@ -1890,8 +1890,8 @@
                                         buttonsDiv.find('i.ays_next_arrow').removeAttr('disabled');
                                         buttonsDiv.find('i.ays_next_arrow').prop('disabled', false);
                                     }else{
-                                        buttonsDiv.find('input.ays_next').removeAttr('disabled');
-                                        buttonsDiv.find('input.ays_next').prop('disabled', false);
+                                        buttonsDiv.find('button.ays_next').removeAttr('disabled');
+                                        buttonsDiv.find('button.ays_next').prop('disabled', false);
                                     }
                                 }else{
                                     if(enableArrows){
@@ -1899,9 +1899,9 @@
                                         buttonsDiv.find('i.ays_next_arrow').prop('disabled', true);
                                         buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
                                     }else{
-                                        buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
-                                        buttonsDiv.find('input.ays_next').prop('disabled', true);
-                                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                                        buttonsDiv.find('button.ays_next').attr('disabled', 'disabled');
+                                        buttonsDiv.find('button.ays_next').prop('disabled', true);
+                                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                                     }
                                     minSelHasError++;
                                 }
@@ -1911,9 +1911,9 @@
                                     buttonsDiv.find('i.ays_next_arrow').prop('disabled', true);
                                     buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
                                 }else{
-                                    buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
-                                    buttonsDiv.find('input.ays_next').prop('disabled', true);
-                                    buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                                    buttonsDiv.find('button.ays_next').attr('disabled', 'disabled');
+                                    buttonsDiv.find('button.ays_next').prop('disabled', true);
+                                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                                 }
                                 minSelHasError++;
                             }
@@ -1952,7 +1952,7 @@
             }else{
                 current_fs = $(this).parents('.step');
                 next_fs = $(this).parents('.step').next();
-                
+
                 if( aysThisQuizBullets !== null ){
                     var thisQuestionID = next_fs.data('questionId');
                     var thisBullet = aysThisQuizBullets.baseElement.find('.ays_questions_nav_question[data-id="' + thisQuestionID + '"]').parent();
@@ -1993,16 +1993,16 @@
                     switch(ays_quiz_container.data('questEffect')){
                         case "shake":
                             counterClass = ays_quiz_container.data('questEffect');
-                        break;
+                            break;
                         case "fade":
                             counterClass = "fadeIn";
-                        break;
+                            break;
                         case "none":
                             counterClass = "";
-                        break;
+                            break;
                         default:
                             counterClass = ays_quiz_container.data('questEffect');
-                        break;
+                            break;
                     }
                     next_fs.find('.ays-question-counter').addClass(counterClass);
                 }
@@ -2018,46 +2018,46 @@
                     enableArrows = parseInt(enableArrows) == 1 ? true : false;
                 }
                 var nextArrowIsDisabled = buttonsDiv.find('i.ays_next_arrow').hasClass('ays_display_none');
-                var nextButtonIsDisabled = buttonsDiv.find('input.ays_next').hasClass('ays_display_none');
+                var nextButtonIsDisabled = buttonsDiv.find('button.ays_next').hasClass('ays_display_none');
 
                 if(next_fs.find('textarea[name^="ays_questions"]').attr('type')==='text' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(next_fs.find('textarea[name^="ays_questions"]').attr('type')==='text' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
                 }
 
 
                 if(nextQuestionType === 'checkbox' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'checkbox' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
                 }
 
                 if(nextQuestionType === 'number' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'number' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
                 }
 
                 if(nextQuestionType === 'text' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   next_fs.find('.ays_buttons_div').find('input.ays_next').removeClass('ays_display_none');
+                    next_fs.find('.ays_buttons_div').find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'text' && enableArrows){
-                   next_fs.find('.ays_buttons_div').find('input.ays_next').addClass('ays_display_none');
-                   next_fs.find('.ays_buttons_div').find('i.ays_next_arrow').removeClass('ays_display_none');
+                    next_fs.find('.ays_buttons_div').find('button.ays_next').addClass('ays_display_none');
+                    next_fs.find('.ays_buttons_div').find('i.ays_next_arrow').removeClass('ays_display_none');
                 }
 
                 if(nextQuestionType === 'date' && nextArrowIsDisabled && nextButtonIsDisabled){
-                    buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                 }
                 if(nextQuestionType === 'date' && enableArrows){
-                    buttonsDiv.find('input.ays_next').addClass('ays_display_none');
+                    buttonsDiv.find('button.ays_next').addClass('ays_display_none');
                     buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
                 }
 
@@ -2069,7 +2069,7 @@
                 if (next_fs.find('.ays-quiz-answers .ays-field select.ays-select').length) {
                     nextQuestionType = 'select';
                 }
-                
+
                 if ( next_fs.hasClass('ays-custom-step') ) {
                     nextQuestionType = 'custom';
                 }
@@ -2080,28 +2080,28 @@
                 switch (nextQuestionType){
                     case "radio":
                         checkUserAnswered = next_fs.find('.ays-quiz-answers .ays-field input[type="'+ nextQuestionType +'"]').is(':checked');
-                    break;
+                        break;
                     case "checkbox":
                         checkUserAnswered = next_fs.find('.ays-quiz-answers .ays-field input[type="'+ nextQuestionType +'"]').is(':checked');
-                    break;
+                        break;
                     case "number":
                         var questionTypeVal = next_fs.find('.ays-quiz-answers .ays-field input[type="'+ nextQuestionType +'"]').val().length;
                         if (questionTypeVal !== 0) {
                             checkUserAnswered = true;
                         }
-                    break;
+                        break;
                     case "text":
                         var questionTypeVal = next_fs.find('.ays-quiz-answers .ays-field textarea, .ays-quiz-answers .ays-field input[type="text"]').val();
                         if (questionTypeVal !== '') {
                             checkUserAnswered = true;
                         }
-                    break;
+                        break;
                     case "date":
                         var questionTypeVal = next_fs.find('.ays-quiz-answers .ays-field input[type="'+ nextQuestionType +'"]').val().length;
                         if (questionTypeVal !== 0) {
                             checkUserAnswered = true;
                         }
-                    break;
+                        break;
                     case "select":
                         var questionTypeEl = next_fs.find('.ays-quiz-answers .ays-field select.ays-select option[data-chisht]');
                         questionTypeEl.each(function(){
@@ -2110,18 +2110,18 @@
                                 checkUserAnswered = true;
                             }
                         });
-                    break;
+                        break;
                     case "custom":
                         checkUserAnswered = true;
-                    break;
+                        break;
                     case "slider":
                         let ques = next_fs.find('.range-container input[name="range-slider[]"]')
-                     checkUserAnswered =   true
+                        checkUserAnswered =   true
 
-                    break;
+                        break;
                     default:
                         checkUserAnswered = next_fs.find('.ays-quiz-answers .ays-field input[type="'+ nextQuestionType +'"]').prop('ckecked');
-                    break;
+                        break;
                 }
                 if(isRequiredQuestion === true){
                     if(next_fs.find('.information_form').length === 0){
@@ -2137,13 +2137,13 @@
                             }
                         }else{
                             if (! checkUserAnswered) {
-                                buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
+                                buttonsDiv.find('button.ays_next').attr('disabled', 'disabled');
                             }else{
                                 if( nextQuestionType == 'custom' ){
-                                    buttonsDiv.find('input.ays_next').removeAttr('disabled');
-                                    buttonsDiv.find('input.ays_finish').removeAttr('disabled');
+                                    buttonsDiv.find('button.ays_next').removeAttr('disabled');
+                                    buttonsDiv.find('button.ays_finish').removeAttr('disabled');
                                 }
-                                buttonsDiv.find('input.ays_early_finish').removeAttr('disabled');
+                                buttonsDiv.find('button.ays_early_finish').removeAttr('disabled');
                             }
                         }
                         if(enableArrows){
@@ -2158,13 +2158,13 @@
                             }
                         }else{
                             if (! checkUserAnswered) {
-                                buttonsDiv.find('input.ays_next').attr('disabled', 'disabled');
+                                buttonsDiv.find('button.ays_next').attr('disabled', 'disabled');
                             }else{
                                 if( nextQuestionType == 'slider' ){
-                                    buttonsDiv.find('input.ays_next').removeAttr('disabled');
-                                    buttonsDiv.find('input.ays_finish').removeAttr('disabled');
+                                    buttonsDiv.find('button.ays_next').removeAttr('disabled');
+                                    buttonsDiv.find('button.ays_finish').removeAttr('disabled');
                                 }
-                                buttonsDiv.find('input.ays_early_finish').removeAttr('disabled');
+                                buttonsDiv.find('button.ays_early_finish').removeAttr('disabled');
                             }
                         }
                     }
@@ -2191,7 +2191,7 @@
                     }
                 },2000);
             }
-            
+
             if($(document).scrollTop() >= $(this).parents('.ays-questions-container').offset().top || $(this).parents('.ays-questions-container').offset().top > 500){
                 ays_quiz_container.goTo( myOptions );
             }
@@ -2238,14 +2238,14 @@
                     if (enableArrows) {
                         next_fs.find('.ays_buttons_div i.ays_next.action-button.ays_arrow').removeClass('ays_display_none');
                     }else{
-                        next_fs.find('.ays_buttons_div input.ays_next.action-button').removeClass('ays_display_none');
+                        next_fs.find('.ays_buttons_div button.ays_next.action-button').removeClass('ays_display_none');
                     }
                 }
                 if(next_fs.hasClass('ays-slider')){
                     if (enableArrows) {
                         next_fs.find('.ays_buttons_div i.ays_next.action-button.ays_arrow').removeClass('ays_display_none');
                     }else{
-                        next_fs.find('.ays_buttons_div input.ays_next.action-button').removeClass('ays_display_none');
+                        next_fs.find('.ays_buttons_div button.ays_next.action-button').removeClass('ays_display_none');
                     }
                 }
             }
@@ -2263,114 +2263,120 @@
             current_fs = ays_quiz_container.find('div.active-step[data-question-id]');
             next_fs = ays_quiz_container.find('div[data-question-id="'+questionId+'"]');
 
-                current_fs.removeClass('active-step');
-                next_fs.addClass('active-step');
-                var nextQuestionType = next_fs.find('input[name^="ays_questions"]').attr('type');
-                var buttonsDiv = next_fs.find('.ays_buttons_div');
-                var enableArrows = $(document).find(".ays-questions-container .ays_qm_enable_arrows").val();
+            current_fs.removeClass('active-step');
+            next_fs.addClass('active-step');
+            var nextQuestionType = next_fs.find('input[name^="ays_questions"]').attr('type');
+            var buttonsDiv = next_fs.find('.ays_buttons_div');
+            var enableArrows = $(document).find(".ays-questions-container .ays_qm_enable_arrows").val();
 
-                var questions_count = $(this).parents('.ays-quiz-wrap').find('div[data-question-id]').length;
-                var curent_number = $(this).parents('.ays-quiz-wrap').find('div[data-question-id]').index( ays_quiz_container.find('div[data-question-id="'+questionId+'"]') );
+            var questions_count = $(this).parents('.ays-quiz-wrap').find('div[data-question-id]').length;
+            var curent_number = $(this).parents('.ays-quiz-wrap').find('div[data-question-id]').index( ays_quiz_container.find('div[data-question-id="'+questionId+'"]') );
 
-                var current_width = $(this).parents('.ays-quiz-container').find('.ays-live-bar-fill').width();
-                var final_width = ((curent_number+1) / questions_count * 100) + "%";
+            var current_width = $(this).parents('.ays-quiz-container').find('.ays-live-bar-fill').width();
+            var final_width = ((curent_number+1) / questions_count * 100) + "%";
 
-                if( ays_quiz_container.find('.ays-live-bar-percent').hasClass('ays-live-bar-count')){
-                    ays_quiz_container.find('.ays-live-bar-percent').text(parseInt(curent_number+1));
-                }else{
-                    ays_quiz_container.find('.ays-live-bar-percent').text(parseInt(final_width));
-                }
-                ays_quiz_container.find('.ays-live-bar-fill').animate({'width': final_width}, 1000);
+            if( ays_quiz_container.find('.ays-live-bar-percent').hasClass('ays-live-bar-count')){
+                ays_quiz_container.find('.ays-live-bar-percent').text(parseInt(curent_number+1));
+            }else{
+                ays_quiz_container.find('.ays-live-bar-percent').text(parseInt(final_width));
+            }
+            ays_quiz_container.find('.ays-live-bar-fill').animate({'width': final_width}, 1000);
 
-                if ( next_fs.hasClass('ays-custom-step') ) {
-                    nextQuestionType = 'custom';
-                }
+            if ( next_fs.hasClass('ays-custom-step') ) {
+                nextQuestionType = 'custom';
+            }
 
-                if(myOptions.enable_arrows){
-                    enableArrows = myOptions.enable_arrows == 'on' ? true : false;
-                }else{
-                    enableArrows = parseInt(enableArrows) == 1 ? true : false;
-                }
-                var nextArrowIsDisabled = buttonsDiv.find('.ays_next_arrow').hasClass('ays_display_none');
-                var nextButtonIsDisabled = buttonsDiv.find('.ays_next').hasClass('ays_display_none');
+            if(myOptions.enable_arrows){
+                enableArrows = myOptions.enable_arrows == 'on' ? true : false;
+            }else{
+                enableArrows = parseInt(enableArrows) == 1 ? true : false;
+            }
+            var nextArrowIsDisabled = buttonsDiv.find('.ays_next_arrow').hasClass('ays_display_none');
+            var nextButtonIsDisabled = buttonsDiv.find('.ays_next').hasClass('ays_display_none');
 
-                if(next_fs.find('textarea[name^="ays_questions"]').attr('type')==='text' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
-                }
-                if(next_fs.find('textarea[name^="ays_questions"]').attr('type')==='text' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
-                }
+            if(next_fs.find('textarea[name^="ays_questions"]').attr('type')==='text' && nextArrowIsDisabled && nextButtonIsDisabled){
+                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
+            }
+            if(next_fs.find('textarea[name^="ays_questions"]').attr('type')==='text' && enableArrows){
+                buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+            }
 
 
-                if(nextQuestionType === 'checkbox' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
-                }
-                if(nextQuestionType === 'checkbox' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
-                }
+            if(nextQuestionType === 'checkbox' && nextArrowIsDisabled && nextButtonIsDisabled){
+                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
+            }
+            if(nextQuestionType === 'checkbox' && enableArrows){
+                buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+            }
 
-                if(nextQuestionType === 'number' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
-                }
-                if(nextQuestionType === 'number' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
-                }
+            if(nextQuestionType === 'number' && nextArrowIsDisabled && nextButtonIsDisabled){
+                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
+            }
+            if(nextQuestionType === 'number' && enableArrows){
+                buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+            }
 
-                if(nextQuestionType === 'text' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
-                }
-                if(nextQuestionType === 'text' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
-                }
+            if(nextQuestionType === 'text' && nextArrowIsDisabled && nextButtonIsDisabled){
+                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
+            }
+            if(nextQuestionType === 'text' && enableArrows){
+                buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+            }
 
-                if(nextQuestionType === 'short_text' && nextArrowIsDisabled && nextButtonIsDisabled){
-                   buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
-                }
-                if(nextQuestionType === 'short_text' && enableArrows){
-                   buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                   buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
-                }
+            if(nextQuestionType === 'short_text' && nextArrowIsDisabled && nextButtonIsDisabled){
+                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
+            }
+            if(nextQuestionType === 'short_text' && enableArrows){
+                buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+            }
 
-                if(nextQuestionType === 'date' && nextArrowIsDisabled && nextButtonIsDisabled){
-                    buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
-                }
-                if(nextQuestionType === 'date' && enableArrows){
-                    buttonsDiv.find('input.ays_next').addClass('ays_display_none');
-                    buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
-                }
+            if(nextQuestionType === 'date' && nextArrowIsDisabled && nextButtonIsDisabled){
+                buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
+            }
+            if(nextQuestionType === 'date' && enableArrows){
+                buttonsDiv.find('button.ays_next').addClass('ays_display_none');
+                buttonsDiv.find('.ays_next_arrow').removeClass('ays_display_none');
+            }
 
-                if(enableArrows){
-                    if( nextQuestionType == 'custom' ){
-                        buttonsDiv.find('i.ays_next').removeAttr('disabled');
-                        buttonsDiv.find('i.ays_finish').removeAttr('disabled');
-                        buttonsDiv.find('i.ays_early_finish').removeAttr('disabled');
+            if(enableArrows){
+                if( nextQuestionType == 'custom' ){
+                    buttonsDiv.find('i.ays_next').removeAttr('disabled');
+                    buttonsDiv.find('i.ays_finish').removeAttr('disabled');
+                    buttonsDiv.find('i.ays_early_finish').removeAttr('disabled');
+                }
+            }else{
+                if( nextQuestionType == 'custom' ){
+                    buttonsDiv.find('button.ays_next').removeAttr('disabled');
+                    buttonsDiv.find('button.ays_finish').removeAttr('disabled');
+                    buttonsDiv.find('button.ays_early_finish').removeAttr('disabled');
+                }
+                if( nextQuestionType == 'slider' ){
+                    buttonsDiv.find('button.ays_next').removeAttr('disabled');
+                    buttonsDiv.find('button.ays_finish').removeAttr('disabled');
+                    buttonsDiv.find('button.ays_early_finish').removeAttr('disabled');
+                }
+            }
+
+
+            aysAnimateStep(ays_quiz_container.data('questEffect'), current_fs, next_fs);
+            next_fs.find('.ays-text-input').trigger( "focus" );
+            setTimeout(function(){
+                if(next_fs.find('.ays-text-field').length > 0){
+                    if(next_fs.find('.ays-text-field').width() < 250){
+                        next_fs.find('.ays-text-field').css({
+                            'flex-wrap': 'wrap',
+                            'justify-content': 'center',
+                            'padding': '5px'
+                        });
+                        next_fs.find('.ays-text-field').find('input.ays-text-input').css('margin-bottom', '5px');
                     }
-                }else{
-                    if( nextQuestionType == 'custom' ){
-                        buttonsDiv.find('input.ays_next').removeAttr('disabled');
-                        buttonsDiv.find('input.ays_finish').removeAttr('disabled');
-                        buttonsDiv.find('input.ays_early_finish').removeAttr('disabled');
-                    }
                 }
-
-                aysAnimateStep(ays_quiz_container.data('questEffect'), current_fs, next_fs);
-                next_fs.find('.ays-text-input').trigger( "focus" );
-                setTimeout(function(){
-                    if(next_fs.find('.ays-text-field').length > 0){
-                        if(next_fs.find('.ays-text-field').width() < 250){
-                            next_fs.find('.ays-text-field').css({
-                                'flex-wrap': 'wrap',
-                                'justify-content': 'center',
-                                'padding': '5px'
-                            });
-                            next_fs.find('.ays-text-field').find('input.ays-text-input').css('margin-bottom', '5px');
-                        }
-                    }
-                },2000);
+            },2000);
             // }
 
             // if($(document).scrollTop() >= $(this).parents('.ays-questions-container').offset().top || $(this).parents('.ays-questions-container').offset().top > 500){
@@ -2403,12 +2409,12 @@
 
                 var thisButtonsDiv = $(this).parents(".ays_buttons_div");
                 setTimeout(function(){
-                    if (thisButtonsDiv.find('input.ays_next').hasClass('ays_display_none') &&
+                    if (thisButtonsDiv.find('button.ays_next').hasClass('ays_display_none') &&
                         thisButtonsDiv.find('i.ays_next_arrow').hasClass('ays_display_none')) {
                         if(enableArrows){
                             thisButtonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
                         }else{
-                            thisButtonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                            thisButtonsDiv.find('button.ays_next').removeClass('ays_display_none');
                         }
                     }
                 }, 1000);
@@ -2446,7 +2452,7 @@
 
                 var current_first_fs_index = ays_quiz_container.find('div[data-question-id]').index(ays_quiz_container.find('.active-step').eq(0));
                 var next_fs = ays_quiz_container.find('div[data-question-id]').slice((current_first_fs_index - parseInt(next_sibilings_count)), current_first_fs_index);
-                
+
                 var buttonsDiv = next_fs.find('.ays_buttons_div');
                 var enableArrows = $(document).find(".ays-questions-container .ays_qm_enable_arrows").val();
                 if(myOptions.enable_arrows){
@@ -2455,12 +2461,12 @@
                     enableArrows = parseInt(enableArrows) == 1 ? true : false;
                 }
 
-                if (buttonsDiv.find('input.ays_next').hasClass('ays_display_none') &&
+                if (buttonsDiv.find('button.ays_next').hasClass('ays_display_none') &&
                     buttonsDiv.find('i.ays_next_arrow').hasClass('ays_display_none')) {
                     if(enableArrows){
                         buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
                     }else{
-                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
+                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
                     }
                 }
 
@@ -2487,10 +2493,10 @@
                         }
                     });
                 }
-                
+
                 aysAnimateStep(ays_quiz_container.data('questEffect'), current_fs, next_fs);
                 next_fs.eq(0).find('.ays-text-input').trigger( "focus" );
-                
+
                 next_fs.eq(0).find('.ays-text-input').trigger( "focus" );
                 if ( ! next_fs.eq(0).find('.ays-text-input').is(":focus") ) {
                     setTimeout(function(e){
@@ -2524,7 +2530,7 @@
 
                 var buttonsDiv = next_fs.find('.ays_buttons_div');
 
-                if (buttonsDiv.find('input.ays_next').hasClass('ays_display_none') &&
+                if (buttonsDiv.find('button.ays_next').hasClass('ays_display_none') &&
                     buttonsDiv.find('i.ays_next_arrow').hasClass('ays_display_none')) {
                     if(enableArrows){
                         buttonsDiv.find('i.ays_next_arrow').removeClass('ays_display_none');
@@ -2533,11 +2539,11 @@
                         buttonsDiv.find('i.ays_next_arrow').removeProp('disabled');
                         buttonsDiv.find('i.ays_early_finish').removeProp('disabled');
                     }else{
-                        buttonsDiv.find('input.ays_next').removeClass('ays_display_none');
-                        buttonsDiv.find('input.ays_next').removeAttr('disabled');
-                        buttonsDiv.find('input.ays_early_finish').removeAttr('disabled');
-                        buttonsDiv.find('input.ays_next').removeProp('disabled');
-                        buttonsDiv.find('input.ays_early_finish').removeProp('disabled');
+                        buttonsDiv.find('button.ays_next').removeClass('ays_display_none');
+                        buttonsDiv.find('button.ays_next').removeAttr('disabled');
+                        buttonsDiv.find('button.ays_early_finish').removeAttr('disabled');
+                        buttonsDiv.find('button.ays_next').removeProp('disabled');
+                        buttonsDiv.find('button.ays_early_finish').removeProp('disabled');
                     }
                 }
 
@@ -2548,16 +2554,16 @@
                     switch(ays_quiz_container.data('questEffect')){
                         case "shake":
                             counterClass = ays_quiz_container.data('questEffect');
-                        break;
+                            break;
                         case "fade":
                             counterClass = "fadeIn";
-                        break;
+                            break;
                         case "none":
                             counterClass = "";
-                        break;
+                            break;
                         default:
                             counterClass = ays_quiz_container.data('questEffect');
-                        break;
+                            break;
                     }
                     next_fs.find('.ays-question-counter').addClass(counterClass);
                 }
@@ -2644,7 +2650,7 @@
         $(document).find('.ays-quiz-container input').on('blur',function () {
             $(window).off('keydown');
         });
-        
+
         $(document).on('click', '.ays-quiz-container .ays_question_hint', function (e) {
             e.preventDefault();
             $(e.target).parents('.ays-quiz-container').find('.ays_music_sound').toggleClass('z_index_0');
@@ -2672,7 +2678,7 @@
         $(document).find('select.ays-select').on("select2:selecting", function(e){
             $(this).parents('.ays-quiz-container').find('b[role="presentation"]').addClass('ays_fa ays_fa_chevron_down');
         });
-        
+
         $(document).find('select.ays-select').on("select2:opening", function(e){
             $(this).parents('.ays-quiz-container').css('z-index', 1);
             $(this).parents('.step').css('z-index', 1);
@@ -2683,7 +2689,7 @@
             $(this).parents('.ays-quiz-container').css('z-index', 'initial');
             $(this).parents('.step').css('z-index', 'initial');
         });
-        
+
         $(document).find('select.ays-select').on("select2:select", function(e){
             var quizContainer = $(e.target).parents('.ays-quiz-container');
             var right_answer_sound = quizContainer.find('.ays_quiz_right_ans_sound').get(0);
@@ -2774,7 +2780,7 @@
                 }
                 explanationTimeout = setTimeout(function(){
                     if (chishtPatasxan == 1) {
-                        if ($(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                        if ($(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                             $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                             $(e.target).parents('div[data-question-id]').find('.ays_next').trigger('click');
                         }
@@ -2782,7 +2788,7 @@
                         if(finishAfterWrongAnswer){
                             goToLastPage(e);
                         }else{
-                            if ($(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                            if ($(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                                 $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                                 $(e.target).parents('div[data-question-id]').find('.ays_next').trigger('click');
                             }
@@ -2797,7 +2803,7 @@
                 }
                 $(this).attr("disabled", true);
             }else{
-                if ($(this).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none') &&
+                if ($(this).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none') &&
                     $(this).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                     $(this).parents('div[data-question-id]').find('.ays_next').trigger('click');
                 }
@@ -2816,17 +2822,17 @@
             var isRequiredQuestion = (myOptions.make_questions_required && myOptions.make_questions_required == "on") ? true : false;
             if(isRequiredQuestion === true){
                 if($(this).find('option:selected').length != 0){
-                    if (!$(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                        $(e.target).parents('div[data-question-id]').find('input.ays_next').removeAttr('disabled');
-                        $(e.target).parents('div[data-question-id]').find('input.ays_early_finish').removeAttr('disabled');
+                    if (!$(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                        $(e.target).parents('div[data-question-id]').find('button.ays_next').removeAttr('disabled');
+                        $(e.target).parents('div[data-question-id]').find('button.ays_early_finish').removeAttr('disabled');
                     }else if(!$(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                         $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').removeAttr('disabled');
                         $(e.target).parents('div[data-question-id]').find('i.ays_early_finish').removeAttr('disabled');
                     }
                 }else{
-                    if (!$(e.target).parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                        $(e.target).parents('div[data-question-id]').find('input.ays_next').attr('disabled', true);
-                        $(e.target).parents('div[data-question-id]').find('input.ays_early_finish').attr('disabled', true);
+                    if (!$(e.target).parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                        $(e.target).parents('div[data-question-id]').find('button.ays_next').attr('disabled', true);
+                        $(e.target).parents('div[data-question-id]').find('button.ays_early_finish').attr('disabled', true);
                     }else if(!$(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                         $(e.target).parents('div[data-question-id]').find('i.ays_next_arrow').attr('disabled', true);
                         $(e.target).parents('div[data-question-id]').find('i.ays_early_finish').attr('disabled', true);
@@ -2843,17 +2849,17 @@
             var isRequiredQuestion = (myOptions.make_questions_required && myOptions.make_questions_required == "on") ? true : false;
             if(isRequiredQuestion === true){
                 if(select.val() != ''){
-                    if (!select.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                        select.parents('div[data-question-id]').find('input.ays_next').removeAttr('disabled');
-                        select.parents('div[data-question-id]').find('input.ays_early_finish').removeAttr('disabled');
+                    if (!select.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                        select.parents('div[data-question-id]').find('button.ays_next').removeAttr('disabled');
+                        select.parents('div[data-question-id]').find('button.ays_early_finish').removeAttr('disabled');
                     }else if(!select.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                         select.parents('div[data-question-id]').find('i.ays_next_arrow').removeAttr('disabled');
                         select.parents('div[data-question-id]').find('i.ays_early_finish').removeAttr('disabled');
                     }
                 }else{
-                    if (!select.parents('div[data-question-id]').find('input.ays_next').hasClass('ays_display_none')){
-                        select.parents('div[data-question-id]').find('input.ays_next').attr('disabled', true);
-                        select.parents('div[data-question-id]').find('input.ays_early_finish').attr('disabled', true);
+                    if (!select.parents('div[data-question-id]').find('button.ays_next').hasClass('ays_display_none')){
+                        select.parents('div[data-question-id]').find('button.ays_next').attr('disabled', true);
+                        select.parents('div[data-question-id]').find('button.ays_early_finish').attr('disabled', true);
                     }else if(!select.parents('div[data-question-id]').find('i.ays_next_arrow').hasClass('ays_display_none')) {
                         select.parents('div[data-question-id]').find('i.ays_next_arrow').attr('disabled', true);
                         select.parents('div[data-question-id]').find('i.ays_early_finish').attr('disabled', true);
@@ -2878,15 +2884,16 @@
         }
 
         $(document).find('.ays-quiz-container').map(function () {
-            $(this).find('div[data-question-id]').eq(0).find('.ays_previous').css({'display':'none'});
+//             $(this).find('div[data-question-id]').eq(0).find('.ays_previous').css({'visibility':'hidden'});
+            $(this).find('div[data-question-id]').eq(0).find('.ays_previous').addClass('yd_previous_visible');
             var next_sibilings_count = parseInt($(this).find('.ays_question_count_per_page').val());
             if(next_sibilings_count>0){
-                $(this).find('div[data-question-id]').eq(next_sibilings_count-1).find('.ays_previous').css({'display':'none'});
+                $(this).find('div[data-question-id]').eq(next_sibilings_count-1).find('.ays_previous').addClass('yd_previous_visible');
             }
         });
 
         $(document).find('.ays_finish.action-button.ays_arrow').on('click', function () {
-            $(this).parents('.ays_buttons_div').find('input.ays_next.action-button').trigger('click');
+            $(this).parents('.ays_buttons_div').find('button.ays_next.action-button').trigger('click');
         });
 
         $(document).find('div[data-question-id]').map(function () {
@@ -2899,7 +2906,7 @@
                 }
             });
         });
-        
+
         $(document).find('.ays_finish.action-button').on('click', function () {
             var quizId = $(this).parents(".ays-quiz-container").find('input[name="ays_quiz_id"]').val();
             if ( typeof window.aysEarlyFinishConfirmBox != 'undefined') {
@@ -2915,7 +2922,7 @@
                 }
             }
         });
-        
+
         $(document).on('click', '.ays_early_finish.action-button', function (e) {
             e.preventDefault();
             var quizId = $(this).parents('.ays-quiz-container').find('input[name="ays_quiz_id"]').val();
@@ -2977,7 +2984,7 @@
                     });
                     infoFormLast.parent().css('display', 'flex');
                     infoFormLast.parent().addClass('active-step');
-                    
+
                     $(this).parents(".ays-quiz-container").find('.ays_finish.action-button').addClass("ays_timer_end");
                     $(this).parents('.ays-quiz-wrap').find('.ays-quiz-questions-nav-wrap').slideUp(500);
                 }
@@ -2987,11 +2994,11 @@
                 }
             }
         });
-        
+
         $(document).find('.action-button.ays_restart_button').on('click', function () {
             window.location.reload();
         });
-        
+
         $(document).on('click', '.action-button.ays_clear_answer', function () {
             var $this = $(this);
             var activeStep = $this.parents('.step');
@@ -3012,7 +3019,7 @@
                 aysSelectDropdownCheck(ays_select_field.find('select.ays-select'));
             }
         });
-        
+
         $(document).on('click', '.ays_music_sound', function() {
             var $this = $(this);
             var quizCoutainer = $this.parents('.ays-quiz-container');

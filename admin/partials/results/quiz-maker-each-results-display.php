@@ -58,7 +58,6 @@ if(! empty($report)){
     foreach ($report as $key){
         $report = json_decode($key["options"]);
         $questions = $report->correctness;
-        var_dump($questions);
         foreach ($questions as $i => $v){
             $q = (int) substr($i,12);
             if(isset($questions_ids[$q])) {
