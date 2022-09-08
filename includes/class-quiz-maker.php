@@ -392,6 +392,8 @@ class Quiz_Maker {
         
         $this->loader->add_action( 'wp_ajax_ays_get_rate_last_reviews', $plugin_public, 'ays_get_rate_last_reviews' );
         $this->loader->add_action( 'wp_ajax_nopriv_ays_get_rate_last_reviews', $plugin_public, 'ays_get_rate_last_reviews' );
+		$this->loader->add_action( 'wp_ajax_yd_export_result', $plugin_public, 'yd_export_result' );
+        $this->loader->add_action( 'wp_ajax_nopriv_yd_export_result', $plugin_public, 'yd_export_result' );
         
         $this->loader->add_action( 'wp_ajax_ays_load_more_reviews', $plugin_public, 'ays_load_more_reviews' );
         $this->loader->add_action( 'wp_ajax_nopriv_ays_load_more_reviews', $plugin_public, 'ays_load_more_reviews' );

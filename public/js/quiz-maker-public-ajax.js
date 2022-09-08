@@ -1107,7 +1107,7 @@ chart.canvas.parentNode.style.width = '100%';
 
         let cat_score = response.scoreMessageByCategory;
 		let tab = `
-            <div class="d-flex flex-column-md">
+            <div class="d-flex flex-column-md sector-chart">
                 <div class="d-flex flex-column align-items-start" style="flex: 1">
                     <h3>Your Sector Scores</h3>
                     <div class="mb-3">Below is a breakdown of how well you scored in each section</div>
@@ -1117,6 +1117,7 @@ chart.canvas.parentNode.style.width = '100%';
                     <canvas id="spider-chart"></canvas>
                 </div>
             </div>
+            <div class="yd_dwnbtn_container" data-html2canvas-ignore="true"><button id="yd_download_btn" class="yd_download_btn">Download Your Report as a PDF</button></div>
             <div class="tab">
                 <div class="grid-wrapper" style="padding: 0">
                     <div class="grid-item">
@@ -2173,4 +2174,5 @@ chart.canvas.parentNode.style.width = '100%';
         $(this).next().find('canvas').attr('width', '100%');
         $(this).next().find('canvas').attr('width', '100%');
     });
+
 })(jQuery);
