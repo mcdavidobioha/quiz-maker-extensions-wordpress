@@ -606,3 +606,8 @@ div.ays-quiz-container[id^="ays-quiz-container-"] .ays-share-btn > .ays-quiz-sha
 
 
 }
+
+.ays-share-btn.ays-share-btn-branded.ays-share-btn-vkontakte:hover, .ays-share-btn.ays-share-btn-branded.ays-share-btn-vkontakte:focus {
+    background: var( --default--color) !important;
+    border-color: var( --default--color) !important;;
+}

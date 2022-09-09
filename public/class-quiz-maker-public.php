@@ -2328,7 +2328,7 @@ class Quiz_Maker_Public {
          */
 		if ( isset( $options['enable_average_statistical'] ) && $options['enable_average_statistical'] == "on" ) {
 			$result       = Quiz_Maker_Data::ays_get_average_of_scores( $id );
-			$show_average = "<p class='ays_average'>" . __( 'The average score is', $this->plugin_name ) . " " . $result . "%</p>";
+			$show_average = "<p class='ays_average' data-html2canvas-ignore='true'>" . __( 'The average score is', $this->plugin_name ) . " " . $result . "%</p>";
 		}
 
 		$result_wrapper        = "<div class='d-flex yd_result_wrapper flex-column-md justify-content-between pdf-page-1'>";

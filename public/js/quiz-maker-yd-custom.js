@@ -162,7 +162,7 @@
                         generate_pdf()
                         document.body.style.overflowY = 'visible';
                     }
-                }, 10000)
+                }, 15000)
 
             }
 
@@ -178,9 +178,10 @@
         e.preventDefault()
         let date = new Date(), link = document.createElement('a'),
             file = JSON.parse(localStorage.getItem('yd_pdf')).pdfBase64
+        const email = cont.find('form input[name="ays_user_email"]').val()
         if (localStorage.getItem('yd_pdf') !== null) {
             link.href = file;
-            link.download = `svc_score_${date.getTime()}.pdf`;
+            link.download = `svc_score_${email}_${date.getTime()}.pdf`;
             setTimeout(() => {
                 swal.fire({
                     type: 'success',
