@@ -2331,7 +2331,7 @@ class Quiz_Maker_Public {
 			$show_average = "<p class='ays_average'>" . __( 'The average score is', $this->plugin_name ) . " " . $result . "%</p>";
 		}
 
-		$result_wrapper        = "<div class='d-flex yd_result_wrapper flex-column-md justify-content-between'>";
+		$result_wrapper        = "<div class='d-flex yd_result_wrapper flex-column-md justify-content-between pdf-page-1'>";
 		$options['hide_score'] = isset( $options['hide_score'] ) ? $options['hide_score'] : 'off';
 		if ( array_key_exists( 'hide_score', $options ) && $options['hide_score'] != "on" ) {
 			$show_score_html = "<p class='ays_score ays_score_display_none animated'>" . __( 'Your score is', $this->plugin_name ) . "</p>";
@@ -2348,7 +2348,7 @@ class Quiz_Maker_Public {
 		}
 
 		$show_question_result .= '
-			<div class="yd_custom_badge d-flex flex-column">
+			<div class="yd_custom_badge d-flex flex-column" data-html2canvas-ignore="true">
                                                             <div class="d-flex align-items-start text-left flex-column-md mt-5">
                                                                 <div style="flex: 1;">
                                                                     <h3 class="font-weight-normal">Display the <span style="color: #18B588">Social Value Company</span> badge on your website</h3>
@@ -8445,22 +8445,22 @@ Let your customers and employees know how important social responsibility is to 
 	public function yd_export_result() {
 
 		if ( $_REQUEST["action"] == "yd_export_result" ) {
-			/*
+		/*
 		 * Request Variables
-		 * */
+		  */
 			$email = $_REQUEST['user_email'];
 			$quizid = $_REQUEST['quiz_id'];
 			$put = $_REQUEST["pdfBase64"];
 			/*
 			 * Clean Base from Js
-			 * */
+			  */
 			$parse    = explode( ",", explode( ";", $put )[2] )[1];
 			$bin      = base64_decode( $parse, true );
 			$filepath = WP_PLUGIN_DIR . "/{$this->plugin_name}/public/exports/result/";
 
 			/*
 			 * Check File permission
-			 * */
+			  */
 
 
 			if (!chmod($filepath,0777 )) {
@@ -8469,7 +8469,7 @@ Let your customers and employees know how important social responsibility is to 
 
 			/*
 			 * Email Props
-			 * */
+			 */
 			$filename = $filepath . 'userscore_' . $email.'_'.time() . '.pdf';
 			$email_data = array (
 				'from'=>get_option('admin_email'),
@@ -8489,7 +8489,7 @@ Let your customers and employees know how important social responsibility is to 
 
 			/*
 			 * Save pdf to file and send email
-			 * */
+			 */
 			$file_save = file_put_contents( $filename, $bin );
 			if ($file_save) {
 				if (wp_mail( $email_data['to'], $email_data['subject'], strip_tags( $email_data['message']),  $headers, $attachment )) {

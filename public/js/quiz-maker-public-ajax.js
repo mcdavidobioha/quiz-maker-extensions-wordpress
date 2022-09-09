@@ -1107,8 +1107,8 @@ chart.canvas.parentNode.style.width = '100%';
 
         let cat_score = response.scoreMessageByCategory;
 		let tab = `
-            <div class="d-flex flex-column-md sector-chart">
-                <div class="d-flex flex-column align-items-start" style="flex: 1">
+            <div class="d-flex flex-column-md sector-chart pdf-page-2">
+                <div class="d-flex flex-column align-items-start" id="sector-charts" style="flex: 1">
                     <h3>Your Sector Scores</h3>
                     <div class="mb-3">Below is a breakdown of how well you scored in each section</div>
                     [category_progress]
@@ -1118,7 +1118,7 @@ chart.canvas.parentNode.style.width = '100%';
                 </div>
             </div>
             <div class="yd_dwnbtn_container" data-html2canvas-ignore="true"><button id="yd_download_btn" class="yd_download_btn">Download Your Report as a PDF</button></div>
-            <div class="tab">
+            <div class="tab pdf-page-3">
                 <div class="grid-wrapper" style="padding: 0">
                     <div class="grid-item">
                         [category_recommended] 
