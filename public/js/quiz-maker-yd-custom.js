@@ -166,7 +166,7 @@
                 if (counter === 0){
                     clearInterval(textTimer)
                 }
-            }, 1500)
+            }, 1000)
             if (window.navigator.onLine) {
 
                 let bc_style = {
@@ -180,10 +180,11 @@
                         generate_pdf()
                         document.body.style.overflowY = 'visible';
                         document.querySelector('.blink-text').innerHTML ='Done';
+
                     }
                     setTimeout( ()=> {
                         document.querySelector('.blink-text').style.visibility ='hidden';
-                    }, 1500)
+                    }, 1000)
                 }, 15000)
 
 
@@ -200,9 +201,10 @@
     * */
     $(document).on('click', 'button.yd_download_btn', (e) => {
         e.preventDefault()
+        const cont = $('div.ays-quiz-container')
         let date = new Date(), link = document.createElement('a'),
             file = JSON.parse(localStorage.getItem('yd_pdf')).pdfBase64
-        const email = cont.find('form input[name="ays_user_email"]').val()
+        const email = (cont.find('form input[name="ays_user_email"]').val() !== undefined)?cont.find('form input[name="ays_user_email"]').val():'download'
         if (localStorage.getItem('yd_pdf') !== null) {
             link.href = file;
             link.download = `svc_score_${email}_${date.getTime()}.pdf`;
