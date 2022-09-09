@@ -629,6 +629,10 @@ div.ays-quiz-container[id^="ays-quiz-container-"] .ays-share-btn > .ays-quiz-sha
 }
 
 
+.ays-share-btn-text {
+    display:none !important;
+}
+
 /*Loading Text*/
 .blink-text {
     animation: blinkMe 2s linear infinite;
