@@ -66,11 +66,9 @@
     const adminbar = document.querySelector('#wpadminbar')
     const ays_share_btn_text = $(`.ays-share-btn`)
     const filter = [
-        footer, charity_sect, book_demo, nav, act_nav, breadcrumb
+        footer, charity_sect, book_demo,nav, act_nav, breadcrumb
     ]
-    filter.forEach((e) => {
-        e.setAttribute("data-html2canvas-ignore", "true")
-    })
+    filter.forEach((e)=> { e.setAttribute("data-html2canvas-ignore","true")})
 
     /*
     * Remove Share button Text
@@ -97,7 +95,6 @@
 
         $(value).removeText();
     })
-
     /*
     * Generate PDF Function
     * */
@@ -109,8 +106,8 @@
         const dbutton = document.querySelector('button.yd_download_btn')
         dbutton.innerHTML = 'Please Wait'
         dbutton.disabled = true;
-        const opt = {
-            margin: [5, 0, 5, 0],
+        const opt =  {
+            margin: [5,0,5,0],
             html2canvas: {
                 scale: 2,
                 bottom: 5,
@@ -158,7 +155,7 @@
     $(document).find('input.ays_finish').on('click', function (e) {
         if ($(document).find('#ays_finish_quiz_2').css('display') === 'block' && $(document).find('.ays-loader').css('display') === 'none') {
             document.body.style.overflow = 'hidden';
-            window.scroll(0, 0);
+            window.scroll(0,0);
             if (window.navigator.onLine) {
                 setTimeout(function () {
                     if ($(document).find('div.ays_quiz_results').css('display') === 'block') {
