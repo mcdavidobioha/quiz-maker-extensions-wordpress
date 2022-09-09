@@ -53,7 +53,7 @@
     * Generate PDF Function
     * */
     function generate_pdf() {
-        const cont = $('.ays_quiz_results_page')
+        const cont = $('div.ays-quiz-container')
         const element = document.querySelector('.ays-quiz-wrap');
         const quizId = cont.find('form input[name="quiz_id"]').val()
         const email = cont.find('form input[name="ays_user_email"]').val()
@@ -103,7 +103,7 @@
                         }
                     }
                 })
-            }).save();
+            });
     }
 
     /*
