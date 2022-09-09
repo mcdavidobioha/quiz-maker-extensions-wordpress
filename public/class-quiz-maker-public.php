@@ -138,7 +138,7 @@ class Quiz_Maker_Public {
 			wp_enqueue_script( $this->plugin_name . 'chartjs', plugin_dir_url( __FILE__ ) . 'vendor/chart/chart.min.js', array( 'jquery' ), time(), true );
 			wp_enqueue_script( $this->plugin_name . 'chartplugin', plugin_dir_url( __FILE__ ) . 'vendor/chart/chartjs-plugin-doughnutlabel.min.js', array( 'jquery' ), time(), true );
 			wp_enqueue_script( $this->plugin_name . '-slider', plugin_dir_url( __FILE__ ) . 'vendor/sliderjquery/bootstrap-slider.min.js', array( 'jquery' ), time(), true );
-			wp_enqueue_script( $this->plugin_name . '-htmltopdf', plugin_dir_url( __FILE__ ) . 'vendor/html2pdf/html2pdf.bundle.min.js', array( 'jquery' ), time(), true );
+            wp_enqueue_script( $this->plugin_name . '-htmltopdf', plugin_dir_url( __FILE__ ) . 'vendor/html2pdf/html2pdf.bundle.min.js', array( 'jquery' ), time(), true );             
 			wp_enqueue_script( $this->plugin_name . '-yd-custom', plugin_dir_url( __FILE__ ) . 'js/quiz-maker-yd-custom.js', array( 'jquery' ), time(), true );
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/quiz-maker-public.js', array( 'jquery' ), time(), true );
 			wp_localize_script( $this->plugin_name . '-ajax-public', 'quiz_maker_ajax_public', array(
@@ -2348,7 +2348,7 @@ class Quiz_Maker_Public {
 		}
 
 		$show_question_result .= '
-			<div class="yd_custom_badge d-flex flex-column" data-html2canvas-ignore="true">
+			<div class="yd_custom_badge d-flex flex-column" >
                                                             <div class="d-flex align-items-start text-left flex-column-md mt-5">
                                                                 <div style="flex: 1;">
                                                                     <h3 class="font-weight-normal">Display the <span style="color: #18B588">Social Value Company</span> badge on your website</h3>
@@ -2460,7 +2460,7 @@ Let your customers and employees know how important social responsibility is to 
 
 
 		if ( isset( $options['enable_social_buttons'] ) && $options['enable_social_buttons'] == "on" ) {
-			$ays_social_buttons .= "<div class='ays-quiz-social-shares' data-html2canvas-ignore='true'>";
+			$ays_social_buttons .= "<div class='ays-quiz-social-shares'>";
 			$ays_social_buttons .= "<div class='ays-quiz-social-shares-heading'>";
 			$ays_social_buttons .= $social_buttons_heading;
 			$ays_social_buttons .= "</div>";
