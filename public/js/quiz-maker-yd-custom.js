@@ -64,6 +64,7 @@
     const toggler = document.querySelector('button.navbar-toggler')
     const header = document.querySelector('header')
     const adminbar = document.querySelector('#wpadminbar')
+    const breadcrumb_sect = document.querySelector('div.breadcrumb-main')
     const ays_share_btn_text = $(`.ays-share-btn`)
     const filter = [
         footer, charity_sect, book_demo,nav, act_nav, breadcrumb
@@ -156,15 +157,38 @@
         if ($(document).find('#ays_finish_quiz_2').css('display') === 'block' && $(document).find('.ays-loader').css('display') === 'none') {
             document.body.style.overflow = 'hidden';
             window.scroll(0,0);
+            let counter = 15;
+            let loadText = `<h5 class="blink-text" data-html2canvas-ignore="true"><b>Please Wait. Generating Result.... </b><span class="text-timer"></span></h5>`
+            breadcrumb_sect.innerHTML +=loadText
+            const textTimer=  setInterval( ()=> {
+                counter--
+                document.querySelector('.text-timer').innerHTML=counter;
+                if (counter === 0){
+                    clearInterval(textTimer)
+                }
+            }, 1500)
             if (window.navigator.onLine) {
+
+                let bc_style = {
+                    display:'flex',
+                    flexFflow:'row wrap',
+                justifyContent: 'space-between'
+                }
+                Object.assign(breadcrumb_sect.style, bc_style)
                 setTimeout(function () {
                     if ($(document).find('div.ays_quiz_results').css('display') === 'block') {
                         generate_pdf()
                         document.body.style.overflowY = 'visible';
+                        document.querySelector('.blink-text').innerHTML ='Done';
                     }
+                    setTimeout( ()=> {
+                        document.querySelector('.blink-text').style.visibility ='hidden';
+                    }, 1500)
                 }, 15000)
 
+
             }
+
 
 
         }
