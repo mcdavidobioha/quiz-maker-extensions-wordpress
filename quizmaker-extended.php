@@ -5,7 +5,7 @@ ob_start();
  * Plugin Name:       Quiz Maker Extended
  * Plugin URI:        htps://github.com
  * Description:       Create powerful and engaging quizzes, tests, and exams in minutes. Build an unlimited number of quizzes and questions.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Author:            Sunday Johnson
  * Author URI:        http://ays-pro.com/
  * License:           GPL-2.0+
